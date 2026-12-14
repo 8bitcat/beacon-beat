@@ -8,3 +8,8 @@
 - 2026-12-14 Musiken: 15 låtar (meny + 14 banlåtar) i fyra stilar enligt konceptet: Ö 1 Sillholmen sjömansvisor (4, gratis), Ö 2 Dimskär folkrock (4, låses upp med stjärnor eller Startpaket Lotsen), Ö 3 Stormnatten mörkare synth (6, låtpaketet eller stjärnor). Ö 4 Valfjärden syns i dimman som «kommer snart» (hör till passet).
 - 2026-12-14 Röster: Orpheus-repliker för Grim hoppas över i 1.0, eftersom grafikkortskön är lång (rad 30). Grims repliker blir textbubblor; mistluren och fyrens klang bär stämningen.
 - 2026-12-14 Ljudet: 25 ljud från Stable Audio (träffar i tre klangsteg, miss, mistlur, åska, skepp räddat, hav och storm som slingor m.m.), kön gpu:30 med kedjan ai-ljud/bb_kedja.sh.
+- 2026-12-14 Köpens priser: närmaste Apple-nivå till konceptets kronor. Lotsen $1.49 = 19 kr (22 kr saknas, 19 ligger närmare än 29), Stormnatten $1.99 = 29 kr, Fyrmästarens pass $5.99 = 79 kr. Alla tre är engångsköp (passet förnyas inte, så det blir ett vanligt engångsköp och inte ett abonnemang).
+- 2026-12-14 Kategori Games → Music, Casual. Åldersgräns 4+. Gratis, alla länder utom Kina.
+- 2026-12-14 Kompisservern räknar dagens storm som poäng (fältet tips = poäng, ledtradar = försök) och sparar dagens bästa; push bara första gången per dag.
+- 2026-12-14 Grims repliker visas som textbubblor; första låten är guiden (Grim + tips för tryck, håll, svep), sedan guiden i fem steg som kan hoppas över och öppnas från Inställningar → Så spelar du.
+- 2026-12-14 Takttest (Inställningar → Takt) mäter ljud- och skärmfördröjning med tio tryck och sparar en förskjutning i ms; ± 5 ms finjusterar.

@@ -125,9 +125,9 @@ export function rollNick() { S.nick = NICK_A[Math.floor(Math.random() * NICK_A.l
 // ---------- köpen ----------
 // usd = reservpriset som visas tills StoreKit har svarat (StoreKit visar spelarens egen valuta)
 export const PRODUCTS = {
-  pass: { once: true, usd: '$6.99', icon: 'trophy' },
-  stormnatten: { once: true, usd: '$2.99', icon: 'daily' },
-  lotsen: { once: true, usd: '$1.99', icon: 'ship' },
+  pass: { once: true, usd: '$5.99', icon: 'trophy' },
+  stormnatten: { once: true, usd: '$1.99', icon: 'daily' },
+  lotsen: { once: true, usd: '$1.49', icon: 'ship' },
 };
 export const ORDER = ['pass', 'stormnatten', 'lotsen'];
 function readKop() { try { const k = JSON.parse(localStorage.getItem(KOP_KEY) || '{}'); return { own: k.own || {}, tx: k.tx || [] }; } catch { return { own: {}, tx: [] }; } }

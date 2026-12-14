@@ -1,8 +1,7 @@
 # Beacon Beat – the English App Store page (en-US, primary language)
 
 Read by `node asc/asc-app.mjs` (the code blocks under each bold heading). The Swedish page is `app/appstore.md`.
-Written 2026-12-13 from KONCEPT.md. The game session corrects **Description** and **Notes** when the real button names
-and screens are final, then runs `node asc/asc-app.mjs version` and `granskning`.
+Written 2026-12-14 from KONCEPT.md and the finished game.
 
 **Name** (max 30)
 ```
@@ -11,41 +10,41 @@ Beacon Beat
 
 **Subtitle** (max 30)
 ```
-Cozy Frog Curling League
+Rhythm Lighthouse Storm Game
 ```
 
 **Promotional Text** (max 170)
 ```
-Every winter the marsh freezes over and the frog clans gather for the Pond League. Aim, curl, sweep with your finger and lead the Reedbank frogs to the Moon-Ice Cup.
+A storm is rolling in and the ships can't see the rocks. Flash the lighthouse in time with the music, guide every ship home and build up the harbour on Herring Holm.
 ```
 
 **Description** (max 4,000)
 ```
-Every winter the Reedmarsh freezes over, and the frog clans gather for the Pond League with polished river stones. You are the new captain of Reedbank – the worst team in the league – and your job is to take them all the way to the Moon-Ice Cup.
+You are the apprentice of Grim, the grumpy old lighthouse keeper on Herring Holm. When the storm comes, only the music in the lighthouse can show the ships the way: every beat you hit becomes a flash of light across the black waves.
 
-AIM, CURL AND SWEEP
-Pull the stone back to aim, set the curl with an arc and let go. While the stone glides, rub the screen and your frogs sweep the ice in front of it: sweep hard to carry it further and straighter, stop to let it curl. Simple to learn, and every shot feels different.
+TAP, HOLD AND SWIPE IN TIME
+Glowing buoys float along a rope towards the lifebuoy. Tap when they arrive, hold the blue ones, swipe the red ones. Every hit flashes the lamp towards a ship, and a long combo makes the beam stronger. Miss too many and a ship drifts onto the rocks.
 
-READ THE HOUSE
-Your rival frog throws back. Stones knock each other around the house, guards block the way and one good shot can turn an end. After four ends the stones closest to the button score.
+SAVE THE SHIPS, BUILD THE HARBOUR
+Every song guides a small fleet through the storm. Saved ships bring cargo, and the cargo builds the harbour piece by piece: a pier, a fishing shed, a cottage, a smokehouse, an inn where the sailors sing your songs, all the way to a proper keeper's house.
 
-EIGHT FROZEN PONDS
-Climb the league table pond by pond. Every pond has its own ice: snow patches, cracks, wind and ice that leans. Every pond brings a new rival with their own style.
+ISLANDS FULL OF MUSIC
+Sail the sea chart from island to island. Herring Holm plays sea shanties and folk tunes, Mist Skerry has folk rock and foghorns, and Storm Night is dark synth with thunder. Stars from each song open the next island.
 
-COLLECT STONES AND SWEEPERS
-Win stones with their own feel – heavy granite, quartz that curls more, light slate – and new sweeper frogs who sweep better.
+TODAY'S STORM
+Every day a new storm with the same song and the same buoys for everyone. Compare your score with friends, keep your lamp streak lit and take the daily gift.
 
-COME BACK EVERY DAY
-The daily ice challenge is the same for everyone: get your stone behind a guard and compare with your friends. A chest with a new stone opens when you play three matches, and your streak forgives a missed day.
+FAIR TIMING
+Notes follow the music's own clock, and a short timing test in the settings tunes the game to your phone and headphones.
 
-Cozy winter pixel art: frogs in knitted hats and scarves, stones with reed handles, cattail brooms and lanterns along the rink. Calm winter folk music.
+Moody 16-bit pixel art: a red and white lighthouse on a rocky island, big dark waves, ships as silhouettes in the fog and a sweeping beam of light.
 
-Free to play, with no ads and no tracking. Every pond and every cup can be won with skill. Optional purchases make the road shorter: the Club Starter Pack, the Winter Cup season pass and the Whole Clubhouse.
+Free to play with no ads and no tracking. Every island can be opened with stars. Optional one-time purchases open islands sooner: the Pilot's Starter Pack, Storm Night and the Lighthouse Master's Pass.
 ```
 
 **Keywords** (max 100, commas without spaces – words already in the name and subtitle are indexed anyway)
 ```
-curling game,winter sports,ice,stones,sweep,broom,rink,bonspiel,pixel,retro,frozen,lake,sport,cute
+music,tap,beat,tiles,rhythm,songs,ships,sea,ocean,shanty,folk,synth,pixel,retro,harbour,keeper
 ```
 
 **Support URL**
@@ -65,17 +64,17 @@ https://8bitcat.github.io/beacon-beat/
 
 **Notes**
 ```
-1) No account or login. The game opens on the league map over the frozen ponds of the Reedmarsh. Tap the next pond to play a match against that pond's rival team.
+1) No account or login. The first launch goes straight into the first song with a short guide from Grim (the lighthouse keeper). After that the game opens on the sea chart: the big red PLAY button starts the next song, and each lifebuoy on the chart is a song.
 
-2) How to play (portrait, one hand): drag the stone back to aim and set the power, then set the curl with the arc and let go. While the stone glides, rub the screen to make your frogs sweep (it carries the stone further and straighter). The rival frog throws after you. After four ends the stones closest to the centre of the house score. Winning gives trophies and a new stone, and the next pond unlocks.
+2) How to play (portrait, one hand, sound on): buoys move along the rope at the bottom towards the lifebuoy on the right. Tap anywhere when a buoy reaches it, hold your finger on blue buoys until their rope has passed, swipe on red buoys. Each song has a few ships; hitting enough of a ship's notes saves it. The result shows stars, a grade and cargo. Stars open the next islands. "How to play" in the settings shows the guide again, and "Timing" calibrates audio latency.
 
-3) Purpose and audience: a cozy curling sports game for all ages (4+). Frogs on frozen ponds. No violence, no chat, no user generated content, no gambling, no loot boxes with paid currency (the chest opens by playing three matches and cannot be bought).
+3) Purpose and audience: a rhythm music game for all ages (4+). No violence, no chat, no user generated content, no gambling, no loot boxes. All music and sound is our own.
 
-4) In-app purchases (shop on the start screen): Club Starter Pack (non-consumable: the quartz stone that curls more, a fast sweeper frog and 3 rematch tickets; also offered once in the game's own box after the 3rd match, valid 72 hours), Winter Cup season pass (non-renewing subscription, 30 days: double rewards from chests and the daily challenge, plus an exclusive moonstone), The Whole Clubhouse (non-consumable: every stone and sweeper forever and a longer aiming line; offered in the shop when the 4th pond is unlocked). Every pond and cup can be won without paying. Restore purchases is in the shop and in the settings.
+4) In-app purchases (Shop tab on the sea chart), all non-consumable: Pilot's Starter Pack (opens the 2nd island, Mist Skerry, at once and gives 300 cargo for the harbour; also offered once in the game's own box after a few songs, valid 72 hours), Storm Night (opens the 3rd island with 6 songs), Lighthouse Master's Pass (opens every island now and later and doubles harbour cargo). Every island can also be opened with stars without paying. Restore purchases is in the shop and in the settings.
 
-5) Friends: no accounts. Each install gets a random six-digit code and a nickname from a built-in list; players cannot type names or messages. Adding a friend's code compares daily challenge results. Data is stored on our own server beaconbeat.8bitcat.io and can be removed from the settings.
+5) Friends: no accounts. Each install gets a random six-digit code and a nickname from a built-in list; players cannot type names or messages. Adding a friend's code compares today's storm scores. Data is stored on our own server beaconbeat.8bitcat.io and can be erased from the settings ("Reset my lighthouse code").
 
-6) Notifications: the game asks for permission only after the first won match, with its own explanation first. Local reminders (a new daily challenge, a rival wants a rematch) at most twice a day, never at night. If allowed, the push token, language and time zone are sent to beaconbeat.8bitcat.io, which can send "a friend is playing" at most once a day. Turned off in the settings.
+6) Notifications: the game asks for permission only after the first song with stars, with its own explanation first. Local reminders (today's storm, the lamp streak) at most twice a day, never at night. If allowed, the push token, language and time zone are sent to beaconbeat.8bitcat.io, which can send "a friend played today's storm" at most once a day. Turned off in the settings.
 
 7) Anonymous statistics (no tracking, no IDFA, no ATT): a random install id and game events go to stats.8bitcat.io to measure retention.
 ```

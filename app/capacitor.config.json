@@ -2,13 +2,13 @@
   "appId": "io.eightbitcat.beaconbeat",
   "appName": "Beacon Beat",
   "webDir": "www",
-  "backgroundColor": "#12111f",
+  "backgroundColor": "#0d1b2a",
   "ios": {
     "contentInset": "never",
     "scrollEnabled": false,
     "allowsLinkPreview": false,
     "preferredContentMode": "mobile",
-    "backgroundColor": "#12111f"
+    "backgroundColor": "#0d1b2a"
   },
   "plugins": {
     "CapacitorUpdater": {
@@ -29,7 +29,7 @@
       ]
     },
     "LocalNotifications": {
-      "iconColor": "#f2b134"
+      "iconColor": "#ffd23f"
     }
   }
 }

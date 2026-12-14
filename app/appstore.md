@@ -1,7 +1,7 @@
 # Beacon Beat – svenska App Store-sidan (sv)
 
 Läses av `node asc/asc-app.mjs` (kodblocken under varje fetstilt rubrik). Engelska sidan (huvudspråk) är
-`app/appstore-en.md`, där också granskningsnoterna står. Skriven 2026-12-13 ur KONCEPT.md.
+`app/appstore-en.md`, där också granskningsnoterna står. Skriven 2026-12-14 ur KONCEPT.md och det färdiga spelet.
 
 **Name** (max 30)
 ```
@@ -10,41 +10,41 @@ Beacon Beat
 
 **Subtitle** (max 30)
 ```
-Mysig curlingliga med grodor
+Rytmspel med fyr och storm
 ```
 
 **Promotional Text** (max 170)
 ```
-Varje vinter fryser Vassmyren och grodklanerna samlas till Damm-ligan. Sikta, skruva, svep med fingret och led Reedbank hela vägen till Månisens pokal.
+En storm drar in och skeppen ser inte klipporna. Blinka fyren i takt med musiken, lotsa hem varje skepp och bygg upp hamnen på Sillholmen.
 ```
 
 **Description** (max 4 000)
 ```
-Varje vinter fryser Vassmyren, och grodklanerna samlas till Damm-ligan med slipade flodstenar. Du är ny lagledare för Reedbank – det sämsta laget i ligan – och ska ta laget hela vägen till Månisens pokal.
+Du är lärling hos Grim, den tvära gamla fyrvaktaren på Sillholmen. När stormen kommer kan bara musiken i fyren visa skeppen vägen: varje slag du träffar blir en ljussignal över de svarta vågorna.
 
-SIKTA, SKRUVA OCH SVEP
-Dra stenen bakåt för att sikta, ställ in skruven med en båge och släpp. Medan stenen glider gnuggar du skärmen, och dina grodor sveper isen framför den: svep hårt så går den längre och rakare, sluta så skruvar den. Lätt att lära sig, och varje kast känns olika.
+TRYCK, HÅLL OCH SVEP I TAKT
+Lysande bojar flyter längs ett rep mot livbojen. Tryck när de kommer fram, håll kvar på de blå, svep på de röda. Varje träff blinkar lampan mot ett skepp, och en lång combo gör ljuskäglan starkare. Missar du för många driver skeppet mot klipporna.
 
-LÄS BOET
-Motståndarens groda kastar tillbaka. Stenarna knuffar varandra i boet, vaktstenar står i vägen och ett bra kast kan vända en omgång. Efter fyra omgångar räknas stenarna närmast mitten.
+RÄDDA SKEPPEN, BYGG HAMNEN
+Varje låt lotsar en liten flotta genom stormen. Räddade skepp ger last, och lasten bygger hamnen bit för bit: en brygga, en sjöbod, en stuga, ett rökeri, en krog där sjömännen sjunger dina låtar, ända fram till en riktig fyrvaktargård.
 
-ÅTTA FRUSNA DAMMAR
-Klättra i ligatabellen damm för damm. Varje damm har sin egen is: snöfläckar, sprickor, vind och is som lutar. Varje damm har en ny motståndare med egen stil.
+ÖAR FULLA AV MUSIK
+Segla sjökortet från ö till ö. Sillholmen spelar sjömansvisor och folkmusik, Dimskär folkrock och mistlurar, och Stormnatten mörk synth med åska. Stjärnor från låtarna öppnar nästa ö.
 
-SAMLA STENAR OCH SOPARGRODOR
-Vinn stenar med egna egenskaper – tung granit, kvarts som skruvar mer, lätt skiffer – och nya sopargrodor som sveper bättre.
+DAGENS STORM
+Varje dag en ny storm med samma låt och samma bojar för alla. Jämför poängen med dina vänner, håll lampsviten tänd och ta dagens gåva.
 
-KOM TILLBAKA VARJE DAG
-Dagens isutmaning är samma för alla: få in stenen bakom en vaktsten och jämför med dina vänner. En kista med en ny sten öppnas när du spelat tre matcher, och serien förlåter en missad dag.
+RÄTTVIS TAKT
+Tonerna följer musikens egen klocka, och ett kort takttest i inställningarna ställer in spelet efter din telefon och dina hörlurar.
 
-Mysig vinterpixelgrafik: grodor i stickade mössor och halsdukar, stenar med handtag av vass, borstar av kaveldun och lyktor längs banan. Lugn vinterfolkmusik.
+Stämningsfull 16-bitars pixelgrafik: en röd och vit fyr på en klippö, stora mörka vågor, skepp som siluetter i dimman och en ljuskägla som sveper i takt.
 
-Gratis att spela, utan annonser och utan spårning. Alla dammar och pokaler går att vinna med skicklighet. Köpen gör vägen kortare: Klubbstartpaketet, säsongspasset Vinterpokalen och Hela klubbhuset.
+Gratis att spela, utan annonser och utan spårning. Alla öar går att öppna med stjärnor. Frivilliga engångsköp öppnar öarna snabbare: Startpaket Lotsen, Stormnatten och Fyrmästarens pass.
 ```
 
 **Keywords** (max 100, kommatecken utan mellanslag – ord i namn och undertitel indexeras ändå)
 ```
-curlingspel,vintersport,is,sten,stenar,sopa,kvast,pixel,retro,frusen,sjö,sport,gulligt,vinter
+musikspel,musik,takt,låtar,trumma,skepp,hav,sjömansvisa,folkmusik,synth,pixel,retro,hamn,tryck
 ```
 
 **Support URL**

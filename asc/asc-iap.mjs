@@ -17,7 +17,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846888541';   // Beacon Beat
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 1242×2208 (spelsessionen tar den)
-const REVIEW = 'Open the shop with the SHOP button at the bottom of the start screen. Club Starter Pack (non-consumable): the quartz stone that curls more, a fast sweeper frog and 3 rematch tickets; it is also offered once in the game\'s own box after the 3rd match. Winter Cup (non-renewing subscription, 30 days): double rewards from chests and the daily ice challenge for 30 days and an exclusive moonstone; the end date is shown in the shop. The Whole Clubhouse (non-consumable): every stone and sweeper frog forever and a longer aiming line. Every pond and cup can be won without paying. Restore purchases is in the shop and in the settings.';
+const REVIEW = 'Open the shop with the Shop button at the bottom of the sea chart (the start screen). All three are non-consumable. Pilot\'s Starter Pack: opens the 2nd island (Mist Skerry) at once and gives 300 cargo for the harbour; it is also offered once in the game\'s own box after a few songs, valid 72 hours. Storm Night: opens the 3rd island with 6 songs. Lighthouse Master\'s Pass: opens every island now and in later updates and doubles the cargo for the harbour. Every island can also be opened with stars without paying. Restore purchases is in the shop and in the settings.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -43,12 +43,12 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 // ---------- köpen (1.0, betalplanen i KONCEPT.md). Namn ≤ 30, beskrivning ≤ 45 tecken. kr = målpris i Sverige. ----------
 const PFX = 'io.eightbitcat.beaconbeat.';
 const PRODUKTER = [
-  { sku: PFX + 'klubbstart', typ: 'NON_CONSUMABLE', kr: 29, loc: {
-    'en-US': ['Club Starter Pack', 'Quartz stone, fast sweeper, 3 rematches'], sv: ['Klubbstartpaketet', 'Kvartssten, snabb sopargroda, 3 revanscher'] } },
-  { sku: PFX + 'vinterpokalen', typ: 'NON_RENEWING_SUBSCRIPTION', kr: 39, loc: {
-    'en-US': ['Winter Cup Season Pass', 'Double rewards for 30 days and a moonstone'], sv: ['Vinterpokalen säsongspass', 'Dubbla belöningar i 30 dagar och en månsten'] } },
-  { sku: PFX + 'klubbhuset', typ: 'NON_CONSUMABLE', kr: 79, loc: {
-    'en-US': ['The Whole Clubhouse', 'Every stone and sweeper, longer aim line'], sv: ['Hela klubbhuset', 'Alla stenar och sopargrodor för alltid'] } },
+  { sku: PFX + 'lotsen', typ: 'NON_CONSUMABLE', kr: 22, loc: {
+    'en-US': ['Pilot\'s Starter Pack', 'Mist Skerry at once and 300 cargo'], sv: ['Startpaket Lotsen', 'Dimskär direkt och 300 last till hamnen'] } },
+  { sku: PFX + 'stormnatten', typ: 'NON_CONSUMABLE', kr: 29, loc: {
+    'en-US': ['Storm Night', 'A dark island with 6 new songs'], sv: ['Stormnatten', 'En mörk ö med 6 nya låtar'] } },
+  { sku: PFX + 'pass', typ: 'NON_CONSUMABLE', kr: 79, loc: {
+    'en-US': ['Lighthouse Master\'s Pass', 'Every island, now and later, double cargo'], sv: ['Fyrmästarens pass', 'Alla öar nu och sedan, dubbel last'] } },
 ];
 for (const P of PRODUKTER) {
   P.namn = P.loc['en-US'][0];   // referensnamnet i App Store Connect
@@ -57,7 +57,7 @@ for (const P of PRODUKTER) {
 // USD-nivån vars svenska pris (Apples omräkning) ligger närmast kronpriset; vid lika väljs den lägre
 async function prispunkt(id, kr) {
   const usa = await alla(`/v2/inAppPurchases/${id}/pricePoints?filter[territory]=USA&limit=200`);
-  const kand = usa.filter((p) => +p.attributes.customerPrice >= kr / 16 && +p.attributes.customerPrice <= kr / 6 && /\.99$/.test(p.attributes.customerPrice));
+  const kand = usa.filter((p) => +p.attributes.customerPrice >= kr / 16 && +p.attributes.customerPrice <= kr / 6 && /\.(99|49)$/.test(p.attributes.customerPrice));
   let bast = null;
   for (const p of kand) {
     const eq = await call('GET', `/v1/inAppPurchasePricePoints/${p.id}/equalizations?filter[territory]=SWE&limit=5`);
@@ -129,6 +129,17 @@ if (cmd === 'bild') {
     const bild = await tyst404(call('GET', `/v2/inAppPurchases/${iap.id}/appStoreReviewScreenshot`));
     if (bild?.data) { await call('DELETE', `/v1/inAppPurchaseAppStoreReviewScreenshots/${bild.data.id}`); console.log(`- gammal bild borttagen (${bild.data.attributes.assetDeliveryState?.state})`); }
     console.log(iap.attributes.productId, await laddaUppBild(iap.id, fil));
+  }
+}
+// byt pris på ett köp som inte är ute än: node asc/asc-iap.mjs pris <del av produkt-id> <kr>
+if (cmd === 'pris') {
+  const filt = process.argv[3], kr = +process.argv[4];
+  if (!filt || !kr) throw new Error('node asc/asc-iap.mjs pris <del av produkt-id> <kr>');
+  for (const iap of (await befintliga()).filter((x) => x.attributes.productId.includes(filt))) {
+    if (!['MISSING_METADATA', 'READY_TO_SUBMIT', 'DEVELOPER_ACTION_NEEDED'].includes(iap.attributes.state)) { console.log(`${iap.attributes.productId} är ${iap.attributes.state} – priset ändras inte här`); continue; }
+    const { p: pt, sek, usd } = await prispunkt(iap.id, kr);
+    await call('POST', '/v1/inAppPurchasePriceSchedules', { data: { type: 'inAppPurchasePriceSchedules', relationships: { inAppPurchase: { data: { type: 'inAppPurchases', id: iap.id } }, baseTerritory: { data: { type: 'territories', id: 'USA' } }, manualPrices: { data: [{ type: 'inAppPurchasePrices', id: '${p0}' }] } } }, included: [{ type: 'inAppPurchasePrices', id: '${p0}', attributes: { startDate: null }, relationships: { inAppPurchasePricePoint: { data: { type: 'inAppPurchasePricePoints', id: pt.id } } } }] });
+    console.log(`✓ ${iap.attributes.productId}: $${usd} = ${sek} kr i Sverige (mål ${kr} kr)`);
   }
 }
 if (cmd === 'not') {
