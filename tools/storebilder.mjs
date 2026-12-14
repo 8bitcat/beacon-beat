@@ -2,7 +2,8 @@
 //   node tools/storebilder.mjs [en|sv] [iphone69|iphone65|ipad]
 //   → app/store/skarmbilder/<en|sv>/iphone69-N.png (1320×2868), iphone65-N.png (1242×2688), ipad-N.png (2064×2752)
 //   node tools/storebilder.mjs iap  → app/store/iap/granskning.jpg (butiken, 1242×2208)
-// Bilderna: 1 sikte i en match, 2 svepning, 3 ligakartan, 4 vinst, 5 stenarna, 6 dagens is med kompisar.
+// Bilderna: 1 en låt på Sillholmen (fyren blinkar mot skeppet), 2 Stormnatten med blixt, 3 sjökortet, 4 resultatet,
+// 5 hamnen, 6 dagens storm med kompisar.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,9 +16,9 @@ const SPRAK = IAP ? ['en'] : process.argv[2] ? [process.argv[2]] : ['en', 'sv'];
 const ENHET = { iphone69: { vp: [440, 956], dpr: 3 }, iphone65: { vp: [414, 896], dpr: 3 }, ipad: { vp: [1032, 1376], dpr: 2 }, iap: { vp: [414, 736], dpr: 3 } };
 const ENHETER = IAP ? ['iap'] : process.argv[3] ? [process.argv[3]] : ['iphone69', 'iphone65', 'ipad'];
 const VANNER = { kod: '482915', vanner: [
-  { kod: '222333', namn: 'Frosty Toad', rang: 5, streak: 9, inne: true, idag: { stjarnor: 3, tips: 3 } },
-  { kod: '555111', namn: 'Mossy Lantern', rang: 3, streak: 4, inne: false, idag: { stjarnor: 2, tips: 11 } },
-  { kod: '777444', namn: 'Pip Puddle', rang: 2, streak: 0, inne: false, idag: null },
+  { kod: '222333', namn: 'Salty Gull', rang: 21, streak: 9, inne: true, idag: { stjarnor: 3, tips: 48320 } },
+  { kod: '555111', namn: 'Misty Puffin', rang: 14, streak: 4, inne: false, idag: { stjarnor: 2, tips: 35110 } },
+  { kod: '777444', namn: 'Rusty Anchor', rang: 6, streak: 0, inne: false, idag: null },
 ] };
 const fel = [];
 const srv = await startServer(PORT);
@@ -28,13 +29,17 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   pg.on('pageerror', (e) => fel.push(`${lang} ${enh}: ${e.message}`));
   await pg.route('**/stats.8bitcat.io/**', (r) => r.fulfill({ status: 204, body: '' }));
   await pg.route('**/beaconbeat.8bitcat.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(VANNER) }));
-  // en spelare en bit in i ligan: tre dammar vunna, några stenar, en svit och dagens gåva redan tagen
+  // en spelare en bit in i spelet: Sillholmen klar, Dimskär påbörjad, fem byggnader, en svit och dagens gåva tagen
   await pg.addInitScript(() => {
     const d = new Date(), idag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    localStorage.setItem('beacon.save', JSON.stringify({ v: 1, wins: { 0: 1, 1: 1, 2: 1 }, matches: 6, stones: { river: 1, slate: 1, granite: 1, basalt: 1 }, sweepers: { pip: 1, bramble: 1 }, stone: 'granite', sweeper: 'bramble', chest: { n: 2, ready: 0, opened: 1 }, gift: { i: 3, last: idag }, streak: { n: 5, last: idag, best: 5, freeze: '' }, days: [idag], daily: { [idag]: { done: 1, stars: 2, best: 4, tries: 2 } }, seen: { first: 1, tut1: 1 }, offer: 1 }));
+    const b = (score, stars, acc, ships) => ({ score, stars, acc, ships, plays: 2 });
+    localStorage.setItem('beacon.save', JSON.stringify({ v: 1,
+      best: { s1_lugna: b(41200, 3, 0.95, 6), s1_sill: b(52800, 3, 0.94, 8), s1_nordan: b(48100, 2, 0.86, 7), s1_vals: b(50300, 2, 0.84, 9), s2_dimljus: b(39900, 2, 0.83, 7) },
+      cargo: 310, cargoTotal: 1100, built: 5, plays: 14, sessions: 6, ships: 60, gift: { i: 4, last: idag }, streak: { n: 6, last: idag, best: 6, freeze: '' },
+      freezes: 1, days: [idag], daily: { [idag]: { done: true, score: 42650, stars: 2, tries: 2 } }, nick: 'Brave Lantern', seen: { first: 1, intro: 1, guide: 1 }, offer: 1, offset: 0 }));
   });
   await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}${enh.startsWith('iphone') || IAP ? '&notch' : ''}`);
-  await pg.waitForFunction(() => window.__bb?.ready, null, { timeout: 20000 });
+  await pg.waitForFunction(() => window.__bb?.ready, null, { timeout: 30000 });
   await pg.waitForTimeout(600);
   const ev = (f, a) => pg.evaluate(f, a);
   const mapp = IAP ? path.join(ROOT, 'app', 'store', 'iap') : path.join(ROOT, 'app', 'store', 'skarmbilder', lang);
@@ -46,45 +51,44 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   }
   let n = 0;
   const bild = async (vanta = 400) => { await pg.waitForTimeout(vanta); await pg.screenshot({ path: path.join(mapp, `${enh}-${++n}.png`) }); };
-  // logiska koordinater (216×400) → sidans pixlar
-  const px = (lx, ly) => ev(([x, y]) => { const v = window.__bb.V, r = document.querySelector('canvas').getBoundingClientRect(); return [r.left + x * r.width / v.W, r.top + y * r.height / v.H]; }, [lx, ly]);
-
-  // 1. matchen på Mistmere (vind): fyra stenar i spel, siktet dras
-  await ev(() => { window.__bb.G.modal = null; window.__bb.startMatch(3, { seed: 7 }); });
-  await pg.waitForFunction(() => window.__bb.currentMatch()?.phase === 'aim', null, { timeout: 15000 });
+  // låtsasspelaren: träffar tonerna i takt (samma väg som fingret i rytm.js)
   await ev(async () => {
-    const { newStone } = await import('./js/fysik.js'), { STONES } = await import('./js/data.js'), M = window.__bb.currentMatch();
-    const typ = (id) => STONES.find((s) => s.id === id);
-    const put = (team, id, x, y) => { const s = newStone(team, typ(id), x, y); s.thrown = true; M.stones.push(s); };
-    put('opp', 'river', 9, 44); put('me', 'granite', -5, 56); put('opp', 'river', -16, 70); put('me', 'granite', 3, 128);
-    M.thrown = { me: 2, opp: 2 }; M.spin = -0.6;
+    const sp = await import('./js/spel.js'), ry = await import('./js/rytm.js');
+    window.__auto = setInterval(() => {
+      const R = sp.currentRun(); if (!R || R.state !== 'play' || R.paused) return;
+      const st = sp.songNow(); if (st == null) return;
+      for (const nt of R.run.notes) {
+        if (nt.res || nt.t - st > 0.012 || nt.t - st < -0.05) continue;
+        ry.press(R.run, nt.t); if (nt.type === 'swipe') ry.swipe(R.run); if (nt.type !== 'hold') ry.release(R.run, nt.t + 0.05);
+      }
+      if (R.run.holding && R.run.holding.end <= st) ry.release(R.run, R.run.holding.end);
+    }, 8);
   });
-  await pg.waitForTimeout(3600);   // tränarens pratbubbla hinner försvinna
-  const [ax, ay] = await px(108, 250), [bx, by] = await px(104, 292);
-  await pg.mouse.move(ax, ay); await pg.mouse.down(); await pg.mouse.move(bx, by, { steps: 10 });
-  await bild(300);
-  // 2. kastet glider och grodorna sveper
-  await pg.mouse.up();
-  const [s1x, s1y] = await px(70, 300), [s2x, s2y] = await px(150, 312);
-  const t0 = Date.now();
-  while (Date.now() - t0 < 1500) { await pg.mouse.move(s1x, s1y); await pg.mouse.down(); await pg.mouse.move(s2x, s2y, { steps: 2 }); await pg.mouse.move(s1x, s1y, { steps: 2 }); await pg.mouse.up(); }
-  await pg.mouse.move(s1x, s1y); await pg.mouse.down(); await pg.mouse.move(s2x, s2y, { steps: 2 });
-  await bild(0);
-  await pg.mouse.up();
-  // 3. ligakartan
-  await ev(() => { const p = window.__bb; p.G.modal = null; p.G.go('home'); });
-  await bild(800);
-  // 4. vinst mot Tiltwater
-  await ev(() => { const p = window.__bb; p.G.modal = 'result'; p.G.mdata = { win: true, first: true, me: 5, opp: 2, pondIdx: 3, ends: [{ team: 'me', n: 2 }, { team: 'opp', n: 1 }, { team: 'me', n: 1 }, { team: 'me', n: 2 }] }; });
-  await bild();
-  // 5. stenarna
-  await ev(() => { const p = window.__bb; p.G.modal = 'stones'; p.G.mdata = {}; });
-  await bild();
-  // 6. dagens is med kompisarnas resultat
-  await ev(() => { const p = window.__bb; const d = new Date(), idag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; p.G.modal = 'daily'; p.G.mdata = { ch: p.dailyChallenge(idag) }; });
-  await bild(1200);
+  // ljuset i fullt sken just när bilden tas
+  const blixt = () => ev(() => { const R = window.__bb.currentRun(); if (R) { R.flash = 1; } });
+  const spela = async (id, sek) => {
+    await ev((i) => { const b = window.__bb; b.G.modal = null; b.startRun(b.SONGS.find((s) => s.id === i)); }, id);
+    await pg.waitForFunction(() => window.__bb.currentRun()?.state === 'play', null, { timeout: 20000 });
+    await pg.waitForTimeout(sek * 1000);
+  };
+  // 1. Sillvisan: combo, skeppet i ljuset
+  await spela('s1_sill', 16); await blixt(); await bild(60);
+  // 2. Stormnatten: blixt och regn
+  await spela('s3_blixt', 14); await ev(() => { const R = window.__bb.currentRun(); R.lightning = 0.8; R.flash = 1; }); await bild(40);
+  // 3. sjökortet (Dimskär)
+  await ev(() => { const b = window.__bb; b.quitRun(); b.goHome(); });
+  await bild(700);
+  // 4. resultatet
+  await ev(() => { const b = window.__bb; b.G.modal = 'result'; b.G.mdata = { song: b.SONGS.find((s) => s.id === 's2_mistlur'), r: { grade: 'S', stars: 3, score: 61840, saved: 10, ships: 10, acc: 0.96, maxCombo: 118 }, res: { newBest: true }, cargo: 100, t0: -9 }; });
+  await bild(500);
+  // 5. hamnen
+  await ev(() => { const b = window.__bb; b.G.modal = 'harbor'; b.G.mdata = {}; });
+  await bild(500);
+  // 6. dagens storm med kompisarna
+  await ev(() => { const b = window.__bb; b.G.modal = 'daily'; b.G.mdata = {}; });
+  await bild(1500);
   console.log(`✓ ${lang} ${enh}: ${n} bilder`);
   await pg.close();
 }
 await br.close(); srv.close();
-console.log(fel.length ? fel.join('\n') : 'inga fel');
+console.log(fel.length ? 'FEL:\n' + fel.join('\n') : 'inga sidfel');

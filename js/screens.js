@@ -260,7 +260,10 @@ function harborScene(c, x, y, w, h) {
   // ön: en kulle som sluttar ner mot bryggan till vänster
   for (let xx = 0; xx < w; xx++) {
     const top = Math.round(y + h * 0.36 + Math.sin(xx * 0.04) * 4 + Math.sin(xx * 0.11) * 2 + Math.max(0, 34 - xx) * 0.9);
-    rect(c, x + xx, top, 1, y + h - top, (xx >> 3) % 5 === 0 ? PAL.grn2 : PAL.grn1);
+    rect(c, x + xx, top, 1, y + h - top, PAL.grn1);
+    const low = Math.round(y + h * 0.62 + Math.sin(xx * 0.07) * 3);
+    if (low > top) rect(c, x + xx, low, 1, y + h - low, PAL.grn2);
+    if (((xx * 37) % 23) === 0) rect(c, x + xx, top + 4 + (xx % 7), 2, 1, PAL.grn2);
     rect(c, x + xx, top, 1, 1, PAL.grn0);
   }
   sea(c, y + h * 0.8, y + h + 20, G.t, 0.15);
