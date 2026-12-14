@@ -28,7 +28,16 @@ MUSIK = {
     's3_klippan': ('ut-musik/varldsherravaldet.wav', 110),
     's3_aska':    ('ut-santa/musik/race_1.wav', 150),
     's3_gryning': ('ut-musik/uppgangen.wav', 90),
+    # 1.1 Valfjärden
+    's4_valsang':   ('ut-dg/musik/grotta_1.wav', 88),
+    's4_norrsken':  ('ut-cst/musik/e10_meny_1.wav', 96),
+    's4_isflak':    ('ut-pizza/musik/dag_2.wav', 112),
+    's4_djupet':    ('ut-musik/kronan.wav', 105),
+    's4_fjordkung': ('ut-musik/marschen.wav', 100),
 }
+# --bara s4_valsang,s4_isflak … gör bara de låtarna (inga effekter, ingen menymusik). Kartorna s2_dimljus och s2_lotsen
+# är halverade för hand (BESLUT.md), så kör inte hela skriptet igen utan att halvera dem på nytt.
+BARA = sys.argv[sys.argv.index('--bara') + 1].split(',') if '--bara' in sys.argv else None
 MENY = 'ut-sea/musik/meny_2_slinga.wav'
 
 SFX = {
@@ -68,13 +77,14 @@ def koda_musik(src, dst, slinga=False):
 mus = os.path.join(ROOT, 'audio', 'music'); sfx = os.path.join(ROOT, 'audio', 'sfx')
 os.makedirs(mus, exist_ok=True); os.makedirs(sfx, exist_ok=True)
 
-for namn, kalla in SFX.items():
+for namn, kalla in ({} if BARA else SFX).items():
     spel, fil = kalla.split('/')
     shutil.copyfile(os.path.join(G, spel, 'audio', 'sfx', fil + '.m4a'), os.path.join(sfx, namn + '.m4a'))
 print(f'✓ {len(SFX)} effekter')
 
-koda_musik(os.path.join(AI, MENY), os.path.join(mus, 'meny.m4a'), slinga=True)
+if not BARA: koda_musik(os.path.join(AI, MENY), os.path.join(mus, 'meny.m4a'), slinga=True)
 for lid, (kalla, bpm) in MUSIK.items():
+    if BARA and lid not in BARA: continue
     dst = os.path.join(mus, lid + '.m4a')
     koda_musik(os.path.join(AI, kalla), dst)
     r = subprocess.run([os.path.join(AI, 'venv-ace', 'Scripts', 'python.exe'), os.path.join(AI, 'bb_beat.py'), dst, lid,
