@@ -21,3 +21,10 @@
 - 2026-12-14 13:10 Kontrolltornet «Pusha alla»: GPU-kön (gpu:30, ~10 jobb före) ska inte stoppa inskicket. Rekommenderat val: 1.0 skickas in med reservljud, AI-musik och AI-effekter som vår lokala AI redan gjort till andra 8bitcat-spel (tools/reservljud.py: havslåtarna från Survive the Sea till ön 1, folk/rock till ön 2, synth och episkt till Stormnatten, Santa Surfers race som svåraste). Varje låt har en riktig beatkarta (bb_beat.py). Spelets egna sjömansvisor och effekter (bb_kedja.sh) släpps som självuppdatering när de är gjorda.
 - 2026-12-14 Butikstexten säger nu «varje ö har sin egen musik» i stället för specifika genrer, så att den stämmer både med reservmusiken och med de egna låtarna (2.3.1).
 - 2026-12-14 1.0 (2) inskickad till App Review (inskick b3a0241f) med pass, lotsen och stormnatten, AFTER_APPROVAL.
+
+## 2026-12-14 21:50 — Egen AI-musik som går i takt (Carl: «du måste skapa ai musik som allting går i beats med»)
+- Taktkoll `ai-ljud/bb_takt.py` mäter varje tagning: tempot högst 4 % från promptens bpm, jämna slag (spridning ≤ 4 %), träff ≥ 4 och slag genom ≥ 85 % av låten. Kartan måste ha ≥ 90 % av slagen inom 25 ms från ett trumslag i den kodade filen.
+- Reservmusiken i 1.0 (2) klarar inte kraven, bara Blixten gör det fullt ut. Andelen kartslag på trummorna: Klippan 60 %, Lugna vatten 79 %, Lotsen 80 %. Den ersätts av egen AI-musik som självuppdatering.
+- `bb_kedja.sh`: 20 låtar (+ Valfjärden). Prompterna ber om fast tempo och trummor från första sekunden. Underkänns båda tagningarna görs tagning 3–6.
+- `bb_valj.py` var en okopplad kopia från Pebblepond. Nu väljer den bästa takttagning, kodar hela låten (ingen slinga) och mäter kartan med bb_beat på filen spelet spelar. Provat i en skrapmapp på s3_blixt: den jämna tagningen valdes och den ojämna underkändes, och 98 % av kartans slag låg på trummorna.
+- Efter kedjan: `bb_valj.py auto` → `bb_takt.py spel` (måste säga GODKÄND) → kartkoll → `tools/slapp.mjs` (självuppdatering).
