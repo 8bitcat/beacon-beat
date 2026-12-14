@@ -29,7 +29,7 @@ SAVE THE SHIPS, BUILD THE HARBOUR
 Every song guides a small fleet through the storm. Saved ships bring cargo, and the cargo builds the harbour piece by piece: a pier, a fishing shed, a cottage, a smokehouse, an inn where the sailors sing your songs, all the way to a proper keeper's house.
 
 ISLANDS FULL OF MUSIC
-Sail the sea chart from island to island. Herring Holm plays sea shanties and folk tunes, Mist Skerry has folk rock and foghorns, and Storm Night is dark synth with thunder. Stars from each song open the next island.
+Sail the sea chart from island to island. Each island has its own music, from calm sea songs on Herring Holm to dark, thundering tracks on Storm Night. Stars from each song open the next island.
 
 TODAY'S STORM
 Every day a new storm with the same song and the same buoys for everyone. Compare your score with friends, keep your lamp streak lit and take the daily gift.

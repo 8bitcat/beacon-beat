@@ -29,7 +29,7 @@ RÄDDA SKEPPEN, BYGG HAMNEN
 Varje låt lotsar en liten flotta genom stormen. Räddade skepp ger last, och lasten bygger hamnen bit för bit: en brygga, en sjöbod, en stuga, ett rökeri, en krog där sjömännen sjunger dina låtar, ända fram till en riktig fyrvaktargård.
 
 ÖAR FULLA AV MUSIK
-Segla sjökortet från ö till ö. Sillholmen spelar sjömansvisor och folkmusik, Dimskär folkrock och mistlurar, och Stormnatten mörk synth med åska. Stjärnor från låtarna öppnar nästa ö.
+Segla sjökortet från ö till ö. Varje ö har sin egen musik, från lugna havslåtar på Sillholmen till mörka, mullrande låtar i Stormnatten. Stjärnor från låtarna öppnar nästa ö.
 
 DAGENS STORM
 Varje dag en ny storm med samma låt och samma bojar för alla. Jämför poängen med dina vänner, håll lampsviten tänd och ta dagens gåva.
