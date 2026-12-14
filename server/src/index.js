@@ -120,8 +120,7 @@ async function kompisPush(env, namn, tips, lista) {
   return res;
 }
 // kom tillbaka-push (cron): en gång efter 3 dagar utan besök, en gång efter 7, sedan tyst
-async function tillbaka(env, nu) {
-  const hub = hubOf(env);
+async function tillbaka(env, nu, hub = hubOf(env)) {
   await hub.rensa(nu);
   const lista = await hub.plan(nu, null);
   const res = await Promise.all(lista.map((p) => skickaPush(env, p.token, text('tillbaka', p.sprak), 'tillbaka')));
@@ -230,7 +229,6 @@ export default {
     if (sok === '/bort') return svar(await hub.bort(id));
     return svar({ ok: false, fel: 'okänd adress' }, 404);
   },
-  async scheduled(ev, env, ctx) { ctx.waitUntil(tillbaka(env, ev.scheduledTime || Date.now())); },
 };
 
 // ---------- Hubben: allt i en SQLite-Durable Object ----------
@@ -248,6 +246,12 @@ export class Hub extends DurableObject {
       CREATE INDEX IF NOT EXISTS spelare_sedd ON spelare (sedd);
       CREATE INDEX IF NOT EXISTS spelare_token ON spelare (token);
       CREATE TABLE IF NOT EXISTS vanner (a TEXT NOT NULL, b TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (a, b));`);
+    // Kom tillbaka-varvet går på hubbens larm var 20:e minut i stället för en cron (kontot har nått gratisnivåns fem cron).
+    ctx.blockConcurrencyWhile(async () => { if (!(await ctx.storage.getAlarm())) await ctx.storage.setAlarm(Date.now() + 60_000); });
+  }
+  async alarm() {
+    try { await tillbaka(this.env, Date.now(), this); }
+    finally { await this.ctx.storage.setAlarm(Date.now() + 20 * 60_000); }
   }
   rader(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
   rad(q, ...a) { return this.rader(q, ...a)[0] || null; }

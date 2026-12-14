@@ -1,6 +1,6 @@
 # Beacon Beat – servern
 
-`https://beaconbeat.8bitcat.io` · Cloudflare Worker `beaconbeat` + en SQLite-Durable Object (`Hub`) + en cron.
+`https://beaconbeat.8bitcat.io` · Cloudflare Worker `beaconbeat` + en SQLite-Durable Object (`Hub`) med ett larm (ingen cron: kontot har nått gratisnivåns fem).
 Gratisnivån, ingen kostnad. Koden: [src/index.js](src/index.js). Klienten: [../js/vanner.js](../js/vanner.js).
 
 Servern gör tre saker: kompisar via sexsiffrig kod, dagens resultat (så att kompisar kan jämföra) och push
@@ -51,7 +51,7 @@ Pushens data: `{ djup: 'dagens', typ: 'van' | 'tillbaka' }`, titel «Beacon Beat
 - **Kompispush** (vid `/dag`): till kompisar som har pushkod och inte seglat dagens storm.
   «{namn} got {stjarnor} stars in today's storm. Your turn at the lamp!» / «{namn} fick {stjarnor} stjärnor i dagens
   storm. Din tur vid lampan!». Högst en per mottagare och dag (mottagarens datum), aldrig 22–08 i mottagarens tid.
-- **Kom tillbaka** (cron var 20:e minut): en gång efter 3 dagar utan besök och en gång efter 7, sedan tyst tills
+- **Kom tillbaka** (hubbens larm var 20:e minut): en gång efter 3 dagar utan besök och en gång efter 7, sedan tyst tills
   spelaren öppnar spelet igen. Skickas 17–20 i mottagarens tid, högst 40 per varv.
   «A storm tonight! Ships are out in the dark, and the lighthouse needs you.» / «Storm i natt! Skepp är ute i
   mörkret, och fyren behöver dig.»
@@ -89,8 +89,8 @@ node server/test.mjs                                    # mot https://beaconbeat
 QM_SERVER=http://127.0.0.1:8787 QM_TEST_NYCKEL=… node server/test.mjs   # mot `npx wrangler dev` (TEST_NYCKEL i .dev.vars)
 ```
 
-Testet skapar låtsasinstallationer, provar alla vägar och städar bort dem med `/bort`. Kompispushen och cronens
+Testet skapar låtsasinstallationer, provar alla vägar och städar bort dem med `/bort`. Kompispushen och larmets
 plan torrkörs med testnyckeln (`C:\Users\palss\.secrets\beaconbeat-test.txt`): `POST /dag` med `{ nyckel, torr:true }`
-svarar med vilka som skulle fått push och texten, och `POST /test/tillbaka { nyckel, nu, koder:[…] }` kör cronens
+svarar med vilka som skulle fått push och texten, och `POST /test/tillbaka { nyckel, nu, koder:[…] }` kör larmets
 plan vid tiden `nu` för de uppräknade koderna. `POST /test/skicka { nyckel, token }` skickar en riktig push; med en
 påhittad kod ska Apple svara `BadDeviceToken`, vilket visar att nyckeln och JWT:n godtas.
