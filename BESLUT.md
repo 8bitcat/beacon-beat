@@ -15,3 +15,4 @@
 - 2026-12-14 Takttest (Inställningar → Takt) mäter ljud- och skärmfördröjning med tio tryck och sparar en förskjutning i ms; ± 5 ms finjusterar.
 - 2026-12-14 Bygge 1 går till TestFlight utan AI-musik (ljudjobbet gpu:30 har ~15 jobb före sig i KO.md). Spelet faller då tillbaka på syntade takter. Inskicket väntar på musiken och görs med bygge 2, eftersom ett rytmspel utan musik riskerar avslag enligt 2.1.
 - 2026-12-14 Kompisserverns kom tillbaka-push går på Durable Objectets larm var 20:e minut i stället för en cron: Cloudflare-kontot har nått gratisnivåns fem cron-triggers, och en uppgradering vore en ny kostnad.
+- 2026-12-14 07:15 Kontrolltornet «Pusha alla»: inskicket väntar fortfarande på AI-musiken (gpu:30, ~12 jobb före i KO.md, ~8–10 h). Rekommenderat val: vänta på musiken. Ett avslag (2.1/2.3.1: rytmspel som beskrivs med 15 sjömanslåtar men bara piper) kostar mer tid än kön. Bygge 2 och inskick körs direkt när ljudkedjan är klar, utan att fråga.
