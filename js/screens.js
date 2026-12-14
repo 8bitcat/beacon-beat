@@ -377,7 +377,7 @@ const PTEXT = {
   stormnatten: { name: ['Storm Night', 'Stormnatten'], what: ['Open Storm Night now: six dark synth songs with thunder and black waves.', 'Öppna Stormnatten nu: sex mörka synthlåtar med åska och svarta vågor.'] },
   lotsen: { name: ['Pilot\'s Starter Pack', 'Startpaket Lotsen'], what: ['Open Mist Skerry now and get 300 cargo for the harbour.', 'Öppna Dimskär direkt och få 300 last till hamnen.'] },
   valfjarden: { name: ['Whale Fjord', 'Valfjärden'], what: ['Open Whale Fjord now: five of the hardest songs, whales and the northern lights.', 'Öppna Valfjärden nu: fem av de svåraste låtarna, valar och norrsken.'] },
-  norrsken: { name: ['Northern Lights Lamp', 'Norrskenslampan'], what: ['Every lamp glass now and the shifting northern lights beam. Only looks, no shortcut.', 'Alla lampglas nu och norrskensljuset som skiftar färg. Bara utseende, ingen genväg.'] },
+  norrsken: { name: ['Northern Lights Lamp', 'Norrskenslampan'], what: ['All six lamp glasses now and the shifting northern lights. Looks only.', 'Alla sex lampglas nu och norrskensljuset som skiftar. Bara utseende.'] },
 };
 let busy = false;
 async function doBuy(k) {
@@ -395,20 +395,22 @@ M.shop = (c, d) => {
   const r = modal(c, 244, 340, L(['Shop', 'Butik']), G.close);
   let y = r.y;
   if (d.pitch || passPitch()) y += para(c, d.pitch || L(['A week at the lamp! The master\'s pass opens every island for good.', 'En vecka vid lampan! Fyrmästarens pass öppnar alla öar för gott.']), r.x + 2, y, r.w - 4, { color: PAL.red2, align: 'c' }) * LINE + 4;
+  // raden växer med beskrivningen (tre rader ger plats för knappen under)
+  const hojd = (k) => (k === 'pass' ? 78 : 74) + (textW(L(PTEXT[k].what)) > (r.w - 48) * 2 - 10 ? 12 : 0);
   // fem köp sedan 1.1: listan rullar, och ett markerat köp (från ett lås) rullas fram
-  const y0 = y, listH = r.y + r.h - 50 - y0, hs = ORDER.map((k) => (k === 'pass' ? 78 : 74) + 6);
+  const y0 = y, listH = r.y + r.h - 50 - y0, hs = ORDER.map((k) => hojd(k) + 6);
   if (d.mark && !d.rullad) { d.rullad = 1; const i = ORDER.indexOf(d.mark); scrollTo('shop', hs.slice(0, Math.max(0, i)).reduce((a, b) => a + b, 0)); }
   const off = scroll(c, 'shop', r.x, y0, r.w, listH, hs.reduce((a, b) => a + b, 0) + 30);
   y -= off;
   for (const k of ORDER) {
-    const big = k === 'pass', h = big ? 78 : 74, mark = d.mark === k, own = owns(k);
+    const big = k === 'pass', h = hojd(k), mark = d.mark === k, own = owns(k);
     if (y > y0 + listH || y + h < y0) { y += h + 6; continue; }
     panel(c, r.x, y, r.w - 2, h, mark || big ? 'night' : 'sea', false);
     if (mark) { rect(c, r.x - 1, y - 1, r.w, 1, PAL.lamp); rect(c, r.x - 1, y + h, r.w, 1, PAL.lamp); }
     if (k === 'pass') { spr(c, 'fyren', r.x + 10, y + 8); glow(c, r.x + 16, y + 12, 12, PAL.lamp, 1); }
     else if (k === 'stormnatten') { for (let q = 0; q < 4; q++) rect(c, r.x + 14 + q * 2 - (q > 1 ? 3 : 0), y + 10 + q * 4, 3, 5, PAL.lamp); spr(c, 'skepp', r.x + 6, y + 30); }
     else if (k === 'valfjarden') { spr(c, 'd_val', r.x + 8, y + 10); for (let q = 0; q < 24; q += 2) rect(c, r.x + 4 + q, y + 34 + Math.sin(q * 0.3 + G.t) * 2, 2, 3, `hsla(${140 + q * 5},80%,60%,0.6)`); }
-    else if (k === 'norrsken') { const [a, b] = lampCol(G.t); icon(c, 'lamp', r.x + 8, y + 10); glow(c, r.x + 16, y + 16, 12, a, 1); rect(c, r.x + 14, y + 34, 4, 4, b); }
+    else if (k === 'norrsken') { const [a] = lampCol(G.t); glow(c, r.x + 16, y + 18, 14, a, 1.2); icon(c, 'lamp', r.x + 8, y + 10); for (let q = 0; q < 3; q++) lins(c, r.x + 8 + q * 8, y + 40, 3, ['rubin', 'smaragd', 'safir'][q]); }
     else { spr(c, 'skepp', r.x + 6, y + 8); icon(c, 'cargo', r.x + 10, y + 30); }
     if (PRODUCTS[k].nytt && !own) nyMarke(c, r.x + r.w - 30, y + 4);
     text(c, productName(k), r.x + 40, y + 6, { color: PAL.lamp });

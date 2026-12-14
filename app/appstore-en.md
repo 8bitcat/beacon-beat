@@ -13,6 +13,18 @@ Beacon Beat
 Rhythm Lighthouse Storm Game
 ```
 
+**What's New** (max 4000, shown from 1.1)
+```
+New world open: Whale Fjord!
+• Five new songs in an icy fjord under the northern lights, with whales swimming by.
+• The lamp room: collect six lamp glasses that colour the light. All six give the Northern Lights lamp and 300 cargo.
+• Friends at the lighthouse: the gull, the cat, the seal, the puffin and the whale move in as you play.
+• Four new buildings in the harbour.
+• Northern Lights Week, Dec 20–Jan 6: save 20 ships a day for extra cargo and the Pearl glass.
+• Game Center with leaderboards and achievements.
+• New music that stays fully in time with the lighthouse.
+```
+
 **Promotional Text** (max 170)
 ```
 A storm is rolling in and the ships can't see the rocks. Flash the lighthouse in time with the music, guide every ship home and build up the harbour on Herring Holm.
@@ -29,7 +41,9 @@ SAVE THE SHIPS, BUILD THE HARBOUR
 Every song guides a small fleet through the storm. Saved ships bring cargo, and the cargo builds the harbour piece by piece: a pier, a fishing shed, a cottage, a smokehouse, an inn where the sailors sing your songs, all the way to a proper keeper's house.
 
 ISLANDS FULL OF MUSIC
-Sail the sea chart from island to island. Each island has its own music, from calm sea songs on Herring Holm to dark, thundering tracks on Storm Night. Stars from each song open the next island.
+Sail the sea chart from island to island. Each island has its own music, from calm sea songs on Herring Holm to dark, thundering tracks on Storm Night and nordic folk under the northern lights in Whale Fjord. Stars from each song open the next island.
+
+Collect lamp glasses that colour the light, meet the animals that live by the lighthouse and compete in Game Center.
 
 TODAY'S STORM
 Every day a new storm with the same song and the same buoys for everyone. Compare your score with friends, keep your lamp streak lit and take the daily gift.
@@ -39,7 +53,7 @@ Notes follow the music's own clock, and a short timing test in the settings tune
 
 Moody 16-bit pixel art: a red and white lighthouse on a rocky island, big dark waves, ships as silhouettes in the fog and a sweeping beam of light.
 
-Free to play with no ads and no tracking. Every island can be opened with stars. Optional one-time purchases open islands sooner: the Pilot's Starter Pack, Storm Night and the Lighthouse Master's Pass.
+Free to play with no ads and no tracking. Every island can be opened with stars. Optional one-time purchases open islands sooner: the Pilot's Starter Pack, Storm Night, Whale Fjord, the Northern Lights Lamp and the Lighthouse Master's Pass.
 ```
 
 **Keywords** (max 100, commas without spaces – words already in the name and subtitle are indexed anyway)
@@ -70,7 +84,7 @@ https://8bitcat.github.io/beacon-beat/
 
 3) Purpose and audience: a rhythm music game for all ages (4+). No violence, no chat, no user generated content, no gambling, no loot boxes. All music and sound is our own.
 
-4) In-app purchases (Shop tab on the sea chart), all non-consumable: Pilot's Starter Pack (opens the 2nd island, Mist Skerry, at once and gives 300 cargo for the harbour; also offered once in the game's own box after a few songs, valid 72 hours), Storm Night (opens the 3rd island with 6 songs), Lighthouse Master's Pass (opens every island now and later and doubles harbour cargo). Every island can also be opened with stars without paying. Restore purchases is in the shop and in the settings.
+4) In-app purchases (Shop tab on the sea chart), all non-consumable: Pilot's Starter Pack (opens the 2nd island, Mist Skerry, at once and gives 300 cargo for the harbour; also offered once in the game's own box after a few songs, valid 72 hours), Storm Night (opens the 3rd island with 6 songs), Whale Fjord (new in 1.1: opens the 4th island with 5 songs), Northern Lights Lamp (new in 1.1: gives all six lamp glasses and the Northern Lights lamp colour at once; all of them can also be collected by playing), Lighthouse Master's Pass (opens every island now and later and doubles harbour cargo). Game Center (1.1): leaderboards and achievements; the button is in the Lamp tab. Every island can also be opened with stars without paying. Restore purchases is in the shop and in the settings.
 
 5) Friends: no accounts. Each install gets a random six-digit code and a nickname from a built-in list; players cannot type names or messages. Adding a friend's code compares today's storm scores. Data is stored on our own server beaconbeat.8bitcat.io and can be erased from the settings ("Reset my lighthouse code").
 

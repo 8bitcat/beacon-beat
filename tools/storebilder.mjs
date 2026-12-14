@@ -45,9 +45,15 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   const mapp = IAP ? path.join(ROOT, 'app', 'store', 'iap') : path.join(ROOT, 'app', 'store', 'skarmbilder', lang);
   fs.mkdirSync(mapp, { recursive: true });
   if (IAP) {
+    // granskning.jpg: butiken överst (1.0-köpen). granskning-11.jpg: butiken bläddrad till 1.1-köpen (Valfjärden, Norrskenslampan)
     await ev(() => { const p = window.__bb; p.G.go('home'); p.G.modal = 'shop'; p.G.mdata = {}; });
     await pg.waitForTimeout(700); await pg.screenshot({ path: path.join(mapp, 'granskning.jpg'), type: 'jpeg', quality: 92 });
-    console.log('✓ app/store/iap/granskning.jpg'); await pg.close(); continue;
+    await ev(() => { const p = window.__bb; p.G.modal = 'shop'; p.G.mdata = { mark: 'norrsken' }; });
+    await pg.waitForTimeout(900); await pg.screenshot({ path: path.join(mapp, 'granskning-11.jpg'), type: 'jpeg', quality: 92 });
+    await ev(() => { const p = window.__bb; p.G.modal = null; }); await pg.waitForTimeout(100);
+    await ev(() => { const p = window.__bb; p.G.modal = 'shop'; p.G.mdata = { mark: 'valfjarden' }; });
+    await pg.waitForTimeout(900); await pg.screenshot({ path: path.join(mapp, 'granskning-val.jpg'), type: 'jpeg', quality: 92 });
+    console.log('✓ app/store/iap/granskning.jpg + granskning-11.jpg + granskning-val.jpg'); await pg.close(); continue;
   }
   let n = 0;
   const bild = async (vanta = 400) => { await pg.waitForTimeout(vanta); await pg.screenshot({ path: path.join(mapp, `${enh}-${++n}.png`) }); };

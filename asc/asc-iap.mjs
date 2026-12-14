@@ -49,6 +49,11 @@ const PRODUKTER = [
     'en-US': ['Storm Night', 'A dark island with 6 new songs'], sv: ['Stormnatten', 'En mörk ö med 6 nya låtar'] } },
   { sku: PFX + 'pass', typ: 'NON_CONSUMABLE', kr: 79, loc: {
     'en-US': ['Lighthouse Master\'s Pass', 'Every island, now and later, double cargo'], sv: ['Fyrmästarens pass', 'Alla öar nu och sedan, dubbel last'] } },
+  // 1.1 (expansion E4): samma prisnivåer som spelets butik ($1.99 som Stormnatten, $1.49 som Lotsen)
+  { sku: PFX + 'valfjarden', typ: 'NON_CONSUMABLE', kr: 29, bild: 'granskning-val.jpg', review: 'New in 1.1. Open the shop with the Shop button at the bottom of the sea chart; Whale Fjord is near the top (marked NEW). It opens the 4th island, Whale Fjord, with 5 songs at once. The island can also be opened with stars without paying. Restore purchases is in the shop and in the settings.', loc: {
+    'en-US': ['Whale Fjord', 'A northern island with 5 new songs'], sv: ['Valfjärden', 'En nordlig ö med 5 nya låtar'] } },
+  { sku: PFX + 'norrsken', typ: 'NON_CONSUMABLE', kr: 22, bild: 'granskning-11.jpg', review: 'New in 1.1. Open the shop with the Shop button at the bottom of the sea chart and scroll down to Northern Lights Lamp (marked NEW). It is cosmetic only: it gives all six lamp glasses (they colour the lighthouse beam, chosen in the Lamp tab) and the shifting northern lights colour. All of them can also be collected by playing. Restore purchases is in the shop and in the settings.', loc: {
+    'en-US': ['Northern Lights Lamp', 'All six lamp glasses and the aurora light'], sv: ['Norrskenslampan', 'Alla sex lampglas och norrskensljuset'] } },
 ];
 for (const P of PRODUKTER) {
   P.namn = P.loc['en-US'][0];   // referensnamnet i App Store Connect
@@ -156,7 +161,7 @@ if (cmd === 'allt') {
   for (const P of PRODUKTER) {
     let iap = list.find((x) => x.attributes.productId === P.sku);
     if (!iap) {
-      const attributes = { name: P.namn, productId: P.sku, inAppPurchaseType: P.typ, ...(REVIEW ? { reviewNote: REVIEW } : {}) };
+      const attributes = { name: P.namn, productId: P.sku, inAppPurchaseType: P.typ, reviewNote: P.review || REVIEW };
       iap = (await call('POST', '/v2/inAppPurchases', { data: { type: 'inAppPurchases', attributes, relationships: { app: { data: { type: 'apps', id: APP } } } } })).data;
       console.log(`+ skapad: ${P.sku} (${iap.id}, ${P.typ})`);
     } else console.log(`✓ finns: ${P.sku} (${iap.id})`);
@@ -180,9 +185,10 @@ if (cmd === 'allt') {
     const avail = await tyst404(call('GET', `/v2/inAppPurchases/${id}/inAppPurchaseAvailability`));
     if (!avail?.data) { await call('POST', '/v1/inAppPurchaseAvailabilities', { data: { type: 'inAppPurchaseAvailabilities', attributes: { availableInNewTerritories: true }, relationships: { inAppPurchase: { data: { type: 'inAppPurchases', id } }, availableTerritories: { data: terr.map((t) => ({ type: 'territories', id: t.id })) } } } }); console.log(`  + ${terr.length} länder (inte Kina)`); }
     // granskningsbilden, när den finns
-    if (fs.existsSync(BILD)) {
+    const egen = P.bild ? path.join(STORE, 'iap', P.bild) : BILD;
+    if (fs.existsSync(egen)) {
       const bild = await tyst404(call('GET', `/v2/inAppPurchases/${id}/appStoreReviewScreenshot`));
-      if (!bild?.data) console.log('  + granskningsbild:', await laddaUppBild(id, BILD));
+      if (!bild?.data) console.log('  + granskningsbild:', await laddaUppBild(id, egen));
     }
   }
   console.log('--- läget nu:');

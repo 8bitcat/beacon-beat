@@ -39,8 +39,8 @@ const TEXT = {
     sv: (n, t) => `${n} fick ${t} ${t === 1 ? 'stjärna' : 'stjärnor'} i dagens storm. Din tur vid lampan!`,
   },
   tillbaka: {
-    en: () => 'A storm tonight! Ships are out in the dark, and the lighthouse needs you.',
-    sv: () => 'Storm i natt! Skepp är ute i mörkret, och fyren behöver dig.',
+    en: () => 'New world open! Whale Fjord waits under the northern lights, and the lighthouse needs you.',
+    sv: () => 'Ny värld öppen! Valfjärden väntar under norrskenet, och fyren behöver dig.',
   },
 };
 const text = (typ, sprak, ...a) => (TEXT[typ][sprak] || TEXT[typ].en)(...a);

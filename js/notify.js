@@ -8,6 +8,7 @@ import { L, LANG } from './i18n.js';
 import { S, streakNow, today } from './state.js';
 import { vanner } from './vanner.js';
 import { nick, totalStars } from './state.js';
+import { ISLANDS } from './data.js';
 
 const KEY = 'beacon.notis';
 const plugins = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins || {} : {}; } catch { return {}; } };
@@ -38,10 +39,12 @@ const at = (daysAhead, h, m = 0) => { const d = new Date(); d.setDate(d.getDate(
 export function plan(now = Date.now()) {
   const out = [], solved = S.streak.last === today(), sn = streakNow(), h = Math.min(20, Math.max(9, N.hour | 0));
   const dayNo = Math.floor(now / DAY);
+  // 1.1: så länge spelaren inte har spelat i Valfjärden lockar kom tillbaka-notiserna med den nya världen (E6)
+  const valNy = !ISLANDS.find((o) => o.id === 'val')?.songs.some((x) => S.best[x.id]);
   if (sn >= 2) out.push({ id: IDS.streak, prio: 0, t: at(solved ? 1 : 0, 20, 15), body: L(['Your lamp streak of {0} nights goes out tonight. One song is enough to keep it lit.', 'Din lampsvit på {0} nätter slocknar i kväll. En låt räcker för att hålla den tänd.'], sn) });
   out.push({ id: IDS.knock, prio: 1, t: at(1, h, 5), body: L(KNOCKS[(dayNo + 1) % KNOCKS.length]) });
-  out.push({ id: IDS.back3, prio: 2, t: at(3, h, 5), body: L(['Grim has kept the lamp lit for three nights. The ships are asking for you.', 'Grim har hållit lampan tänd i tre nätter. Skeppen frågar efter dig.']) });
-  out.push({ id: IDS.back7, prio: 2, t: at(7, h, 5), body: L(['The lighthouse has been dark for a week. One song lights it again.', 'Fyren har varit mörk i en vecka. En låt tänder den igen.']) });
+  out.push({ id: IDS.back3, prio: 2, t: at(3, h, 5), body: valNy ? L(['New world open! Whale Fjord waits under the northern lights. Grim is keeping the lamp lit.', 'Ny värld öppen! Valfjärden väntar under norrskenet. Grim håller lampan tänd.']) : L(['Grim has kept the lamp lit for three nights. The ships are asking for you.', 'Grim har hållit lampan tänd i tre nätter. Skeppen frågar efter dig.']) });
+  out.push({ id: IDS.back7, prio: 2, t: at(7, h, 5), body: valNy ? L(['New world open! The lighthouse has been dark for a week, and Whale Fjord is waiting.', 'Ny värld öppen! Fyren har varit mörk i en vecka, och Valfjärden väntar.']) : L(['The lighthouse has been dark for a week. One song lights it again.', 'Fyren har varit mörk i en vecka. En låt tänder den igen.']) });
   for (const n of out) { n.t = allowed(n.t); n.title = 'Beacon Beat'; }
   const perDay = new Map(), keep = [];
   for (const n of out.sort((a, b) => a.prio - b.prio)) { const d = new Date(n.t).toDateString(), k = perDay.get(d) || 0; if (k < 2) { perDay.set(d, k + 1); keep.push(n); } }
