@@ -1,0 +1,154 @@
+// Sparläget (beacon.save) och köpen (beacon.kop, för sig så att inget i spelet kan ta bort ett köp).
+import { ISLANDS, SONGS, BUILDINGS, NICK_A, NICK_B, CARGO_PER_SHIP } from './data.js';
+
+const KEY = 'beacon.save', KOP_KEY = 'beacon.kop';
+const fresh = () => ({
+  v: 1, best: {}, cargo: 0, cargoTotal: 0, built: 0, plays: 0, sessions: 0, ships: 0,
+  gift: { i: 0, last: '' }, streak: { n: 0, last: '', best: 0, freeze: '' }, freezes: 0,
+  daily: {}, days: [], nick: '', seen: {}, offer: 0, offset: 0, t0: Date.now(), last: null,
+});
+function read() { try { const s = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; s.gift = { ...fresh().gift, ...s.gift }; s.streak = { ...fresh().streak, ...s.streak }; return s; } catch { return fresh(); } }
+export const S = read();
+export const isNew = !localStorage.getItem(KEY);
+export function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* ingen lagring */ } }
+
+const pad = (n) => String(n).padStart(2, '0');
+export const dateStr = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+let fake = null;
+try { const q = new URLSearchParams(location.search).get('dag'); if (/^\d{4}-\d\d-\d\d$/.test(q || '')) fake = q; } catch { /* ok */ }
+export const today = () => fake || dateStr();
+export const addDays = (date, n) => { const d = new Date(date + 'T12:00:00'); d.setDate(d.getDate() + n); return dateStr(d); };
+const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+export function weekOf(date) { const d = new Date(date + 'T12:00:00'); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day + 3); const w1 = new Date(d.getFullYear(), 0, 4); return `${d.getFullYear()}-W${pad(1 + Math.round(((d - w1) / 864e5 - 3 + ((w1.getDay() + 6) % 7)) / 7))}`; }
+export function markDay() { const t = today(); if (!S.days.includes(t)) { S.days.push(t); if (S.days.length > 400) S.days.shift(); persist(); } }
+
+// ---------- stjärnor och öar ----------
+export const starsOf = (id) => S.best[id]?.stars || 0;
+export const totalStars = () => SONGS.reduce((n, s) => n + starsOf(s.id), 0);
+export const maxStars = (ii) => ISLANDS[ii].songs.length * 3;
+export const islandStars = (ii) => ISLANDS[ii].songs.reduce((n, s) => n + starsOf(s.id), 0);
+// en ö är öppen med stjärnor, med sitt köp eller med passet
+export function islandOpen(ii) {
+  const is = ISLANDS[ii];
+  if (!is || is.soon) return false;
+  if (ii === 0 || owns('pass')) return true;
+  if (is.pack && owns(is.pack)) return true;
+  return totalStars() >= is.need;
+}
+// en låt är spelbar när ön är öppen och förra låten på ön är spelad (första låten på varje ö är alltid öppen)
+export function songOpen(song) {
+  if (!islandOpen(song.ii)) return false;
+  if (song.k === 0 || owns('pass')) return true;
+  return !!S.best[ISLANDS[song.ii].songs[song.k - 1].id];
+}
+// nästa låt att spela: den första öppna utan stjärnor, annars den första öppna med under tre stjärnor
+export function nextSong() {
+  const open = SONGS.filter(songOpen);
+  return open.find((s) => !S.best[s.id]) || open.find((s) => starsOf(s.id) < 3) || open[open.length - 1] || SONGS[0];
+}
+export const islandDone = (ii) => ISLANDS[ii].songs.every((s) => !!S.best[s.id]);
+
+// ---------- last och hamnen ----------
+export const cargoMul = () => (owns('pass') ? 2 : 1);
+export const cargoFor = (ships, daily = false) => Math.round(ships * CARGO_PER_SHIP * cargoMul() * (daily ? 1.5 : 1));
+export function addCargo(n) { S.cargo += n; S.cargoTotal += n; persist(); }
+export const nextBuilding = () => BUILDINGS[S.built] || null;
+export const canBuild = () => !!nextBuilding() && S.cargo >= nextBuilding().cost;
+export function build() { const b = nextBuilding(); if (!b || S.cargo < b.cost) return null; S.cargo -= b.cost; S.built++; persist(); return b; }
+
+// ---------- resultat ----------
+// → { first, newBest, starsUp, opened: [ö-index som öppnades nu] }
+export function saveResult(song, r) {
+  const before = ISLANDS.map((_, i) => islandOpen(i));
+  const prev = S.best[song.id];
+  const first = !prev;
+  const rec = prev ? { ...prev } : { score: 0, stars: 0, acc: 0, ships: 0, plays: 0 };
+  const newBest = r.score > rec.score;
+  const starsUp = Math.max(0, r.stars - rec.stars);
+  rec.plays++; rec.score = Math.max(rec.score, r.score); rec.stars = Math.max(rec.stars, r.stars); rec.acc = Math.max(rec.acc, r.acc); rec.ships = Math.max(rec.ships, r.saved);
+  S.best[song.id] = rec; S.plays++; S.ships += r.saved;
+  persist();
+  const opened = ISLANDS.map((_, i) => i).filter((i) => !before[i] && islandOpen(i));
+  return { first, newBest, starsUp, opened };
+}
+
+// ---------- sviten (dagar i rad med minst en låt). Förlåtande: ett frysskydd i veckan, plus sparade frysskydd ----------
+function gapCover(s, t) {
+  // hur många missade dagar som kan täckas: veckans gratis frysskydd + de sparade
+  return (s.freeze !== weekOf(t) ? 1 : 0) + (S.freezes | 0);
+}
+export function streakNow() {
+  const t = today(), s = S.streak;
+  if (!s.last) return 0;
+  const gap = dayDiff(s.last, t) - 1;
+  if (gap <= 0) return s.n;
+  return gap <= gapCover(s, t) ? s.n : 0;
+}
+export const playedToday = () => S.streak.last === today();
+export function bumpStreak() {
+  const t = today(), s = S.streak;
+  if (s.last === t) return { n: s.n };
+  let froze = 0;
+  const gap = s.last ? dayDiff(s.last, t) - 1 : 99;
+  if (gap === 0) s.n++;
+  else if (gap > 0 && gap <= gapCover(s, t)) {
+    s.n++; froze = gap;
+    let left = gap;
+    if (s.freeze !== weekOf(t)) { s.freeze = weekOf(t); left--; }
+    S.freezes = Math.max(0, (S.freezes | 0) - left);
+  } else s.n = 1;
+  s.last = t; s.best = Math.max(s.best, s.n); persist();
+  return { n: s.n, froze, milestone: [3, 7, 14, 30, 50, 100].includes(s.n) ? s.n : 0 };
+}
+
+// ---------- dagens gåva: sju kort, ett per dag man kommer. En missad dag tar inte bort något ----------
+// dag 5 är en sjökista (slumpad last), dag 7 den största (last + frysskydd)
+export const GIFTS = [{ cargo: 20 }, { cargo: 30 }, { cargo: 20, freeze: 1 }, { cargo: 40 }, { chest: 1 }, { cargo: 50 }, { cargo: 150, freeze: 1 }];
+export const giftReady = () => S.gift.last !== today();
+export function takeGift() {
+  if (!giftReady()) return null;
+  const g = GIFTS[S.gift.i % 7], day = (S.gift.i % 7) + 1;
+  const bonus = Math.min(1, streakNow() * 0.1);   // +10 % per dag i rad, högst +100 %
+  let cargo = g.chest ? 60 + Math.floor(Math.random() * 5) * 10 : g.cargo;
+  cargo = Math.round(cargo * (1 + bonus));
+  addCargo(cargo);
+  if (g.freeze) S.freezes = Math.min(3, (S.freezes | 0) + g.freeze);
+  S.gift.i++; S.gift.last = today();
+  persist();
+  return { ...g, day, cargo, bonus };
+}
+
+// ---------- smeknamn ----------
+export function nick() { if (!S.nick) rollNick(); return S.nick; }
+export function rollNick() { S.nick = NICK_A[Math.floor(Math.random() * NICK_A.length)] + ' ' + NICK_B[Math.floor(Math.random() * NICK_B.length)]; persist(); return S.nick; }
+
+// ---------- köpen ----------
+// usd = reservpriset som visas tills StoreKit har svarat (StoreKit visar spelarens egen valuta)
+export const PRODUCTS = {
+  pass: { once: true, usd: '$6.99', icon: 'trophy' },
+  stormnatten: { once: true, usd: '$2.99', icon: 'daily' },
+  lotsen: { once: true, usd: '$1.99', icon: 'ship' },
+};
+export const ORDER = ['pass', 'stormnatten', 'lotsen'];
+function readKop() { try { const k = JSON.parse(localStorage.getItem(KOP_KEY) || '{}'); return { own: k.own || {}, tx: k.tx || [] }; } catch { return { own: {}, tx: [] }; } }
+export const kop = readKop();
+export function persistKop() { try { localStorage.setItem(KOP_KEY, JSON.stringify(kop)); } catch { /* ok */ } }
+let unlockAll = false;
+try { unlockAll = !window.Capacitor?.isNativePlatform?.() && new URLSearchParams(location.search).has('allt'); } catch { /* ok */ }
+if (unlockAll) { kop.own.pass = true; kop.own.stormnatten = true; kop.own.lotsen = true; }
+export const owns = (k) => !!kop.own[k];
+export function grantProduct(k) {
+  const p = PRODUCTS[k];
+  if (!p) return false;
+  if (p.once && kop.own[k]) return false;
+  kop.own[k] = true;
+  persistKop();
+  // Startpaket Lotsen: 300 last till hamnen direkt (en gång per köp, även efter en återställning räknas den inte igen)
+  if (k === 'lotsen' && !S.seen.lotsenLast) { S.seen.lotsenLast = 1; addCargo(300); }
+  return true;
+}
+export function revokeProduct(k) { if (kop.own[k]) { delete kop.own[k]; persistKop(); } }
+// Startpaket Lotsen erbjuds i 72 timmar (efter session 3 eller när första ön är klar). Det går alltid att köpa i butiken.
+export const offerLeft = () => (S.offer ? Math.max(0, S.offer + 72 * 3600e3 - Date.now()) : 0);
+// Fyrmästarens pass lyfts fram i butiken från sjunde speldagen
+export const passPitch = () => S.days.length >= 7 && !owns('pass');

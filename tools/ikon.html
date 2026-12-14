@@ -1,0 +1,33 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="game"></canvas><canvas id="ut"></canvas>
+<script type="module">
+// Appikonen och startbilden ritas med spelets egna sprites (tools/ikon.mjs sparar dem).
+import { PAL, rect, disc, sprite, rnd } from '../js/gfx.js';
+const ut = document.getElementById('ut');
+function ikon() {
+  const S = 128, k = document.createElement('canvas'); k.width = k.height = S; const c = k.getContext('2d');
+  rect(c, 0, 0, S, S, PAL.ice1);
+  for (let i = 0; i < 700; i++) rect(c, Math.floor(rnd(i * 3 + 1) * S), Math.floor(rnd(i * 7 + 2) * S), 1, 1, rnd(i) > 0.55 ? PAL.white : PAL.ice2);
+  const hx = 66, hy = 48;
+  disc(c, hx, hy, 47, PAL.blue2); disc(c, hx, hy, 46, PAL.blue1); disc(c, hx, hy, 31, PAL.ice1); disc(c, hx, hy, 30, PAL.white);
+  disc(c, hx, hy, 16, PAL.berry2); disc(c, hx, hy, 15, PAL.berry1); disc(c, hx, hy, 5, PAL.white);
+  // stenen
+  const sx = 80, sy = 66;
+  disc(c, sx + 2, sy + 4, 21, 'rgba(31,45,68,0.35)'); disc(c, sx, sy, 22, PAL.ink0); disc(c, sx, sy, 20, '#69738a'); disc(c, sx - 2, sy - 2, 16, '#a3acba');
+  rect(c, sx - 12, sy - 12, 6, 2, '#d6dde6'); rect(c, sx - 12, sy - 10, 2, 3, '#d6dde6');
+  rect(c, sx - 4, sy - 13, 8, 18, PAL.ink0); rect(c, sx - 2, sy - 11, 4, 14, PAL.red1); rect(c, sx - 2, sy - 11, 4, 2, PAL.red0);
+  rect(c, sx - 3, sy + 2, 18, 6, PAL.ink0); rect(c, sx - 1, sy + 4, 14, 2, PAL.red1);
+  // grodan som jublar
+  const f = sprite('frog', 4); c.imageSmoothingEnabled = false; c.drawImage(f, 2, 70, 56, 56);
+  // snökant
+  for (let x = 0; x < S; x++) { const h = 3 + Math.round(2 * Math.sin(x * 0.3) + rnd(x) * 2); rect(c, x, S - h, 1, h, PAL.white); }
+  ut.width = ut.height = 1024; const g = ut.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(k, 0, 0, 1024, 1024);
+  return ut.toDataURL('image/png');
+}
+function splash() {
+  const S = 2732; ut.width = ut.height = S; const g = ut.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.fillStyle = PAL.ink1; g.fillRect(0, 0, S, S);
+  g.drawImage(sprite('frog', 0), S / 2 - 160, S / 2 - 160, 320, 320);
+  return ut.toDataURL('image/png');
+}
+window.__ut = { ikon, splash };
+</script></body></html>

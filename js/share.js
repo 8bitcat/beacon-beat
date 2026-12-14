@@ -1,0 +1,58 @@
+// Delningsbilden för dagens storm: fyren, stjärnorna och poängen.
+// I appen delas bilden med iOS delningsruta (Filesystem + Share) om de finns, annars med webbvyns navigator.share.
+import { PAL, spr, sky, sea, beam, glow } from './gfx.js';
+import { text } from './font.js';
+import { L } from './i18n.js';
+import { streakNow } from './state.js';
+import { APP_STORE_ID } from './config.js';
+
+export function shareText(r) {
+  const rec = r.rec || {}, st = '★'.repeat(rec.stars || 0) + '☆'.repeat(3 - (rec.stars || 0));
+  return L(["Beacon Beat – today's storm #{0}\n{1}  {2} points on {3}\nCan you guide more ships home?", 'Beacon Beat – dagens storm #{0}\n{1}  {2} poäng på {3}\nKan du lotsa hem fler skepp?'], r.n, st, rec.score | 0, L(r.song.name)) + `\nhttps://apps.apple.com/app/id${APP_STORE_ID}`;
+}
+export function shareCanvas(r) {
+  const W = 216, H = 216, k = document.createElement('canvas'); k.width = W; k.height = H;
+  const c = k.getContext('2d'); c.imageSmoothingEnabled = false;
+  const rec = r.rec || {};
+  sky(c, 0, 110, 1.3, 0.8);
+  sea(c, 110, H, 1.3, 0.8);
+  beam(c, 170, 72, 40, 96, 30, 1.1);
+  spr(c, 'fyren', 160, 60);
+  glow(c, 168, 66, 16, PAL.lamp, 1.6);
+  spr(c, 'skepp', 30, 100);
+  text(c, 'BEACON BEAT', W / 2, 10, { align: 'c', scale: 2, color: PAL.lamp, outline: PAL.ink0 });
+  text(c, L(["Today's storm #{0}", 'Dagens storm #{0}'], r.n), W / 2, 32, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
+  text(c, L(r.song.name), W / 2, 44, { align: 'c', color: PAL.sea4, outline: PAL.ink0 });
+  for (let i = 0; i < 3; i++) text(c, i < (rec.stars | 0) ? '★' : '☆', W / 2 - 30 + i * 22, 140, { color: i < (rec.stars | 0) ? PAL.lamp : PAL.paper3, scale: 2, outline: PAL.ink0 });
+  text(c, L(['{0} points', '{0} poäng'], rec.score | 0), W / 2, 166, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
+  const sn = streakNow();
+  if (sn > 1) text(c, L(['{0} nights in a row', '{0} nätter i rad'], sn), W / 2, 180, { align: 'c', color: PAL.red0, outline: PAL.ink0 });
+  text(c, L(['Can you guide more ships home?', 'Kan du lotsa hem fler skepp?']), W / 2, 196, { align: 'c', color: PAL.lamp, outline: PAL.ink0 });
+  const big = document.createElement('canvas'); big.width = W * 5; big.height = H * 5;
+  const b = big.getContext('2d'); b.imageSmoothingEnabled = false; b.drawImage(k, 0, 0, W * 5, H * 5);
+  return big;
+}
+export async function shareResult(r) {
+  const cv = shareCanvas(r), msg = shareText(r);
+  try { window.stats8?.h('dela'); } catch { /* ok */ }
+  const P = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null;
+  try {
+    if (P?.Filesystem && P?.Share) {
+      const data = cv.toDataURL('image/png').split(',')[1];
+      const f = await P.Filesystem.writeFile({ path: 'beaconbeat-storm.png', data, directory: 'CACHE' });
+      await P.Share.share({ text: msg, files: [f.uri] });
+      return true;
+    }
+    const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+    const file = new File([blob], 'beaconbeat-storm.png', { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) { await navigator.share({ text: msg, files: [file] }); return true; }
+    if (navigator.share) { await navigator.share({ text: msg }); return true; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'beaconbeat-storm.png'; a.click();
+    return true;
+  } catch { return false; }
+}
+export async function shareInvite(link, code) {
+  const msg = L(['Keep the light with me in Beacon Beat! My lighthouse code: {0}', 'Håll ljuset med mig i Beacon Beat! Min fyrkod: {0}'], code);
+  const P = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null;
+  try { if (P?.Share) await P.Share.share({ text: msg, url: link }); else if (navigator.share) await navigator.share({ text: msg, url: link }); else await navigator.clipboard?.writeText(msg + ' ' + link); return true; } catch { return false; }
+}
