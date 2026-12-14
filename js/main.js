@@ -104,10 +104,10 @@ function boot() {
   // första starten går rakt in i första låten med Grims guide (ingen inloggning, inga frågor)
   if (isNew && !S.seen.first) { S.seen.first = 1; persist(); G.st8('intro_start'); startRun(SONGS[0], { tutorial: true }); }
   else { music('meny'); ambience('amb_hav'); }
-  // djuplänk beaconbeat://v/<kod> lägger till en kompis
+  // djuplänk beaconbeat://v/<kod> lägger till en kompis; beaconbeat://event öppnar Norrskensveckan (App Store-händelsen)
   try {
     const App = window.Capacitor?.Plugins?.App;
-    App?.addListener?.('appUrlOpen', async (e) => { const k = vanner.kodUrLank?.(e?.url || ''); if (!k) return; const res = await vanner.laggTill(k); if (res?.ok) { say1(L(['Friend added!', 'Kompis tillagd!'])); G.show('friends'); } });
+    App?.addListener?.('appUrlOpen', async (e) => { if (/^beaconbeat:\/\/event/.test(e?.url || '')) { G.show('event'); return; } const k = vanner.kodUrLank?.(e?.url || ''); if (!k) return; const res = await vanner.laggTill(k); if (res?.ok) { say1(L(['Friend added!', 'Kompis tillagd!'])); G.show('friends'); } });
   } catch { /* ok */ }
 }
 boot();
