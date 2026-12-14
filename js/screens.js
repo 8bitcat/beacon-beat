@@ -2,15 +2,17 @@
 // gåva, sviten, butiken, erbjudandet, kompisar, inställningar, kalibreringen, guiden, fler spel, notisfrågan och pausen.
 import { V, PAL, rect, panel, spr, disc, glow, icon, rnd, sea, sky, rain, fog, hash } from './gfx.js';
 import { text, para, textW, LINE } from './font.js';
-import { hit, button, iconButton, modal, scroll, endScroll, pointer } from './ui.js';
+import { hit, button, iconButton, modal, scroll, endScroll, scrollTo, pointer } from './ui.js';
 import { G, say1 } from './app.js';
 import { L, LANG, setLang } from './i18n.js';
 import { play, music, ambience, musicOn, soundOn, setMusic, setSfx, ctxNow, heardAt } from './sound.js';
-import { ISLANDS, SONGS, BUILDINGS, GRIM, MORE } from './data.js';
+import { ISLANDS, SONGS, BUILDINGS, GRIM, MORE, GLAS, DJUR, EVENT, NORRSKEN, SAMLING_LAST } from './data.js';
+import { hasGlas, glasCount, samlingKlar, hasNorrsken, hasDjur, djurCount, lampCol, valjLampa, valjDjur, eventNu, eventDagar, eventKlartIdag, nytt, sett } from './samling.js';
+import { gcVisa, gcFinns } from './gamecenter.js';
 import {
   S, persist, today, starsOf, totalStars, maxStars, islandStars, islandOpen, songOpen, nextSong, islandDone,
   nextBuilding, canBuild, build, cargoMul, streakNow, giftReady, takeGift, GIFTS, nick, rollNick, owns, ORDER, PRODUCTS,
-  offerLeft, passPitch,
+  offerLeft, passPitch, dayShips,
 } from './state.js';
 import { buy, restore, priceText, canBuy } from './shop.js';
 import { askOnce, declineAsk, notisOn, setNotis } from './notify.js';
@@ -39,7 +41,7 @@ let view = -1;                                   // vilken ö sjökortet visar (
 const shownIsland = () => (view >= 0 ? view : nextSong().ii);
 function islandShape(c, ii, cx, cy, rx, ry, open) {
   const seed = hash('ö' + ii);
-  const land = ii === 2 ? [PAL.rock1, PAL.rock0, PAL.rock2] : ii === 1 ? [PAL.grn2, PAL.rock0, PAL.rock1] : [PAL.grn1, PAL.grn0, PAL.grn2];
+  const land = ii === 3 ? [PAL.rock0, PAL.paper, PAL.paper1] : ii === 2 ? [PAL.rock1, PAL.rock0, PAL.rock2] : ii === 1 ? [PAL.grn2, PAL.rock0, PAL.rock1] : [PAL.grn1, PAL.grn0, PAL.grn2];
   const sand = PAL.rope0;
   // grunt vatten runt ön (sjökortets streckade djupkurva)
   for (let a = 0; a < 64; a++) { const an = a / 64 * Math.PI * 2; if (a % 2) rect(c, cx + Math.cos(an) * (rx + 10), cy + Math.sin(an) * (ry + 8), 1, 1, PAL.sea3); }
@@ -56,6 +58,7 @@ function islandShape(c, ii, cx, cy, rx, ry, open) {
   // fyren på varje ö (Sillholmens är röd och vit, de andra mörkare)
   spr(c, 'fyren', cx - 6, cy - 30);
   glow(c, cx, cy - 26, 14, PAL.lamp, 0.8 + Math.sin(G.t * 3) * 0.3);
+  if (ii === 3) { spr(c, 'd_val', cx + rx * 0.9, cy + ry * 0.7 + Math.sin(G.t * 1.3) * 1); }
   if (ii === 0) for (let i = 0; i < Math.min(S.built, 6); i++) rect(c, cx - 16 + i * 6, cy + 6 + (i % 2) * 3, 4, 3, i % 2 ? PAL.red1 : PAL.wood0);
 }
 function nodePos(n, k, x, y, w, h) {
@@ -85,17 +88,18 @@ export function drawHome(c) {
   panel(c, mx, my, mw, mh, 'chart');
   // kompassros i hörnet
   const kx = mx + mw - 22, ky = my + mh - 22;
-  for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2, l = i % 2 ? 5 : 10; for (let r = 2; r < l; r++) rect(c, kx + Math.cos(an) * r, ky + Math.sin(an) * r, 1, 1, i === 6 ? PAL.red1 : PAL.paper4); }
-  text(c, 'N', kx, ky - 17, { align: 'c', color: PAL.red2 });
+  if (!eventNu()) for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2, l = i % 2 ? 5 : 10; for (let r = 2; r < l; r++) rect(c, kx + Math.cos(an) * r, ky + Math.sin(an) * r, 1, 1, i === 6 ? PAL.red1 : PAL.paper4); }
+  if (!eventNu()) text(c, 'N', kx, ky - 17, { align: 'c', color: PAL.red2 });
   // rubriken: ön och stjärnorna, pilar till de andra öarna
   text(c, islandName(ii), V.W / 2, my + 8, { align: 'c', color: PAL.ink1, scale: 1 });
   if (!is.soon) { const s = `★ ${islandStars(ii)}/${maxStars(ii)}`; text(c, s, V.W / 2, my + 19, { align: 'c', color: PAL.lamp3 }); }
   if (ii > 0) button(c, mx + 6, my + 6, 22, 20, '<', () => { view = ii - 1; }, { kind: 'paper' });
-  if (ii < ISLANDS.length - 1) button(c, mx + mw - 28, my + 6, 22, 20, '>', () => { view = ii + 1; }, { kind: 'paper', dot: ii + 1 < ISLANDS.length && islandOpen(ii + 1) && !ISLANDS[ii + 1].songs.some((s) => S.best[s.id]) });
+  if (ii < ISLANDS.length - 1) button(c, mx + mw - 28, my + 6, 22, 20, '>', () => { view = ii + 1; }, { kind: 'paper', dot: ii + 1 < ISLANDS.length && ((islandOpen(ii + 1) && !ISLANDS[ii + 1].songs.some((s) => S.best[s.id])) || ISLANDS.slice(ii + 1).some((q) => q.nytt && nytt('o_' + q.id))) });
   // ön och låtarna runt den
   const ax = mx + 8, ay = my + 28, aw = mw - 16, ah = mh - 40;
   islandShape(c, ii, ax + aw / 2, ay + ah / 2 + 6, aw * 0.26, ah * 0.2, open);
   if (ii === 1 && open) fog(c, ax, ay + ah * 0.2, aw, ah * 0.6, t, 0.12);
+  if (ii === 3) { sett('o_val'); for (let xx = 0; xx < aw; xx += 2) { const yy = ay + 6 + Math.sin(xx * 0.05 + t * 0.8) * 5 + Math.sin(xx * 0.013) * 6; rect(c, ax + xx, yy, 2, 6, `hsla(${130 + Math.sin(xx * 0.02 + t * 0.5) * 50},80%,60%,0.35)`); } }
   // ett litet skepp som seglar runt på kartan
   const su = (t * 0.03) % 1;
   spr(c, 'skepp', ax + 6 + su * (aw - 30), ay + ah - 18 + Math.sin(t * 2) * 1, { alpha: 0.9 });
@@ -119,6 +123,7 @@ export function drawHome(c) {
     const bw = Math.min(190, mw - 30), bh = is.soon ? 64 : 78, bx = V.W / 2 - bw / 2, by = ay + ah / 2 - bh / 2;
     panel(c, bx, by, bw, bh, 'night');
     icon(c, 'lock', bx + 8, by + 8);
+    if (is.nytt) nyMarke(c, bx + bw - 26, by - 6);
     if (is.soon) {
       text(c, L(['Coming soon', 'Kommer snart']), bx + 28, by + 12, { color: PAL.lamp });
       para(c, L(is.about), bx + 8, by + 28, bw - 16, { color: PAL.sea4 });
@@ -129,7 +134,13 @@ export function drawHome(c) {
       text(c, productName(is.pack), V.W / 2, by + 33, { align: 'c', color: PAL.paper1 });
     }
   }
-  if (passPitch() && open) button(c, mx + 6, my + mh - 28, 86, 20, L(['Master pass', 'Fyrpasset']), () => G.show('shop', { mark: 'pass' }), { kind: 'brass', icon: 'trophy' });
+  const pby = my + mh - 28;
+  // Norrskensveckan: dagens uppdrag syns nere till höger på sjökortet (där kompassen annars står) medan händelsen pågår
+  if (eventNu()) {
+    const ok = eventKlartIdag();
+    button(c, mx + mw - 6 - 104, pby, 104, 20, ok ? L(['Aurora ✓ today', 'Norrsken ✓ i dag']) : L(['Aurora {0}/{1}', 'Norrsken {0}/{1}'], Math.min(dayShips(), EVENT.mal), EVENT.mal), () => G.show('event'), { kind: 'sea', icon: 'ship', dot: !ok && dayShips() === 0 });
+  }
+  if (passPitch() && open) button(c, mx + 6, pby, 86, 20, L(['Master pass', 'Fyrpasset']), () => G.show('shop', { mark: 'pass' }), { kind: 'brass', icon: 'trophy' });
 
   // ---- spela-knappen ----
   const by = bot - 110, bx = V.cx + 6, bw = V.cw - 12;
@@ -143,17 +154,26 @@ export function drawHome(c) {
   hit(bx, by + 50, bw, 16, () => G.show('harbor'));
 
   // ---- flikraden: dagens storm, hamnen, butiken, kompisar ----
-  const ry = bot - 42, gw = Math.floor((V.cw - 12 - 9) / 4);
+  const ry = bot - 42, gw = Math.floor((V.cw - 12 - 12) / 5);
   const done = !!S.daily[today()]?.done;
   [['daily', L(['Storm', 'Storm']), () => G.show('daily'), !done, 'sea'],
+    ['lamp', L(['Lamp', 'Lampan']), () => { sett('fyren'); G.show('fyren'); }, false, 'brass', nytt('fyren')],
     ['harbor', L(['Harbour', 'Hamnen']), () => G.show('harbor'), canBuild(), 'brass'],
-    ['shop', L(['Shop', 'Butik']), () => G.show('shop'), offerLeft() > 0 && !owns('lotsen'), 'brass'],
-    ['friends', L(['Friends', 'Vänner']), () => G.show('friends'), false, 'brass']].forEach(([ic, lab, fn, d, kind], i) => {
+    ['shop', L(['Shop', 'Butik']), () => { sett('butik'); G.show('shop'); }, offerLeft() > 0 && !owns('lotsen'), 'brass', nytt('butik')],
+    ['friends', L(['Friends', 'Vänner']), () => G.show('friends'), false, 'brass']].forEach(([ic, lab, fn, d, kind, ny], i) => {
     const x = V.cx + 6 + i * (gw + 3);
     button(c, x, ry, gw, 36, '', fn, { kind, dot: d });
     icon(c, ic, x + gw / 2 - 8, ry + 3);
     text(c, lab, x + gw / 2, ry + 21, { align: 'c', color: kind === 'sea' ? PAL.paper : PAL.ink1 });
+    if (ny) nyMarke(c, x + gw - 18, ry - 6);
   });
+}
+
+// «NY»-märket (1.1, E6): en liten röd lapp som blinkar
+function nyMarke(c, x, y) {
+  const s = L(['NEW', 'NY']), w = textW(s) + 6;
+  rect(c, x - 1, y - 1, w + 2, 11, PAL.ink0); rect(c, x, y, w, 9, Math.floor(G.t * 2) % 2 ? PAL.red1 : PAL.red0);
+  text(c, s, x + 3, y + 1, { color: PAL.paper });
 }
 
 // ---------- rutorna ----------
@@ -250,10 +270,14 @@ function drawBuilding(c, i, x, y) {
   else if (b === 'varv') { rect(c, x - 2, y - 1, 22, 2, PAL.wood2); spr(c, 'bat', x + 2, y - 8); rect(c, x, y - 14, 1, 13, PAL.wood2); rect(c, x + 18, y - 14, 1, 13, PAL.wood2); rect(c, x, y - 14, 19, 1, PAL.wood2); }
   else if (b === 'marknad') { for (let k = 0; k < 3; k++) { const sx = x + k * 8; for (let q = 0; q < 7; q++) rect(c, sx + q, y - 9, 1, 3, q % 2 ? PAL.paper : [PAL.red1, PAL.sea2, PAL.grn1][k]); rect(c, sx, y - 6, 1, 6, PAL.wood2); rect(c, sx + 6, y - 6, 1, 6, PAL.wood2); rect(c, sx + 1, y - 3, 5, 2, PAL.wood0); } }
   else if (b === 'kapell') { house(12, 12, PAL.paper, PAL.ink3); rect(c, x + 4, y - 24, 4, 8, PAL.paper); rect(c, x + 5, y - 28, 2, 4, PAL.ink3); rect(c, x + 5, y - 22, 2, 2, PAL.brass1); }
+  else if (b === 'utkik') { rect(c, x + 3, y - 22, 6, 22, PAL.wood1); rect(c, x + 3, y - 22, 1, 22, PAL.wood2); rect(c, x, y - 26, 12, 4, PAL.ink1); rect(c, x + 1, y - 29, 10, 3, PAL.red1); rect(c, x + 5, y - 25, 2, 2, PAL.lamp); }
+  else if (b === 'isbod') { house(12, 8, PAL.sea4, PAL.paper, { win: false }); for (let k = 0; k < 3; k++) rect(c, x + 14 + k * 3, y - 3 - (k % 2) * 3, 3, 3, PAL.foam); }
+  else if (b === 'raddning') { house(14, 10, PAL.red1, PAL.paper1); rect(c, x + 3, y - 7, 8, 2, PAL.paper); rect(c, x + 6, y - 9, 2, 6, PAL.paper); spr(c, 'bat', x + 16, y - 6); }
+  else if (b === 'museum') { house(20, 12, PAL.paper2, PAL.sea2); for (let k = 0; k < 4; k++) rect(c, x + 2 + k * 5, y - 10, 2, 9, PAL.paper); rect(c, x + 8, y - 19, 4, 3, PAL.lamp); glow(c, x + 10, y - 18, 6, PAL.lamp, 0.6); }
   else if (b === 'fyrgard') { house(20, 13, PAL.paper1, PAL.red1); rect(c, x + 22, y - 20, 1, 20, PAL.ink1); for (let q = 0; q < 6; q++) rect(c, x + 23, y - 20 + q, 5 + Math.round(Math.sin(G.t * 5 + q) * 1), 1, q < 3 ? PAL.red1 : PAL.paper); }
 }
 // platserna i hamnen (från bryggan och uppåt) i en ruta 200 × 96
-const SPOTS = [[16, 86], [52, 72], [86, 68], [122, 64], [156, 72], [36, 56], [96, 52], [134, 48], [66, 44], [170, 54]];
+const SPOTS = [[16, 86], [52, 72], [86, 68], [122, 64], [156, 72], [36, 56], [96, 52], [134, 48], [66, 44], [170, 54], [114, 38], [148, 40], [44, 42], [80, 34]];
 function harborScene(c, x, y, w, h) {
   c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
   sky(c, y, y + h, G.t, 0.1);
@@ -292,7 +316,7 @@ M.harbor = (c) => {
   bar(c, r.x, y, r.w, S.cargo / nb.cost, PAL.rope0);
   text(c, `${Math.min(S.cargo, nb.cost)}/${nb.cost}`, r.x + r.w / 2, y + 10, { align: 'c', color: PAL.ink2 });
   y += 24;
-  if (canBuild()) button(c, r.x + 8, y, r.w - 16, 28, L(['BUILD: {0}', 'BYGG: {0}'], L(nb.name)), () => { const b = build(); if (!b) return; play('bygga'); G.st8('bygg_' + (S.built)); G.close(); G.show('reward', { icon: 'harbor', title: L(b.name), body: L(['Built! {0}', 'Byggt! {0}'], L(b.about)) }); }, { kind: 'green', icon: 'harbor' });
+  if (canBuild()) button(c, r.x + 8, y, r.w - 16, 28, L(['BUILD: {0}', 'BYGG: {0}'], L(nb.name)), () => { const b = build(); if (!b) return; play('bygga'); G.st8('bygg_' + (S.built)); G.close(); G.show('reward', { icon: 'harbor', title: L(b.name), body: L(['Built! {0}', 'Byggt! {0}'], L(b.about)) }); G.kolla?.(); }, { kind: 'green', icon: 'harbor' });
   else para(c, L(['Save {0} more cargo. Every ship you guide home brings {1}.', 'Spara {0} last till. Varje skepp du lotsar hem ger {1}.'], nb.cost - S.cargo, 10 * cargoMul()), r.x + 2, y, r.w - 4, { color: PAL.ink3, align: 'c' });
 };
 
@@ -328,7 +352,7 @@ M.gift = (c) => {
     const parts = [L(['{0} cargo', '{0} last'], g.cargo)];
     if (g.bonus) parts[0] += L([' (streak +{0}%)', ' (sviten +{0}%)'], Math.round(g.bonus * 100));
     if (g.freeze) parts.push(L(['a storm shield', 'ett stormskydd']));
-    G.show('reward', { icon: g.chest ? 'chest' : 'cargo', title: L(['Day {0}', 'Dag {0}'], g.day), body: parts.join(L([' and ', ' och '])) });
+    G.show('reward', { icon: g.chest ? 'chest' : 'cargo', title: L(['Day {0}', 'Dag {0}'], g.day), body: parts.join(L([' and ', ' och '])) }); G.kolla?.();
   }, { kind: 'red', icon: 'gift' });
   else text(c, L(['Come back tomorrow!', 'Kom tillbaka i morgon!']), r.x + r.w / 2, r.y + r.h - 18, { align: 'c', color: PAL.ink3 });
 };
@@ -339,6 +363,8 @@ M.reward = (c, d) => {
   for (let i = 0; i < 14; i++) { const a = G.t * 2 + i * 0.45; rect(c, r.x + r.w / 2 + Math.cos(a) * (40 + (i % 3) * 6), r.y + 30 + Math.sin(a) * 22, 2, 2, [PAL.red1, PAL.lamp, PAL.sea2, PAL.grn1][i % 4]); }
   glow(c, r.x + r.w / 2, r.y + 30, 30, PAL.lamp, 1.2);
   if (d.island != null) { spr(c, 'fyren', r.x + r.w / 2 - 6, r.y + 8); }
+  else if (d.glas) lins(c, r.x + r.w / 2, r.y + 30, 10, d.glas);
+  else if (d.djur) spr(c, 'd_' + d.djur, r.x + r.w / 2 - 8, r.y + 20);
   else icon(c, d.icon || 'gift', r.x + r.w / 2 - 8, r.y + 22);
   text(c, d.title || '', r.x + r.w / 2, r.y + 52, { align: 'c', color: PAL.red2 });
   para(c, d.body || '', r.x + 4, r.y + 66, r.w - 8, { color: PAL.ink1, align: 'c' });
@@ -350,6 +376,8 @@ const PTEXT = {
   pass: { name: ['Lighthouse Master\'s Pass', 'Fyrmästarens pass'], what: ['Every island now and every new island later, and double cargo for the harbour.', 'Alla öar nu och varje ny ö som kommer, och dubbel last till hamnen.'] },
   stormnatten: { name: ['Storm Night', 'Stormnatten'], what: ['Open Storm Night now: six dark synth songs with thunder and black waves.', 'Öppna Stormnatten nu: sex mörka synthlåtar med åska och svarta vågor.'] },
   lotsen: { name: ['Pilot\'s Starter Pack', 'Startpaket Lotsen'], what: ['Open Mist Skerry now and get 300 cargo for the harbour.', 'Öppna Dimskär direkt och få 300 last till hamnen.'] },
+  valfjarden: { name: ['Whale Fjord', 'Valfjärden'], what: ['Open Whale Fjord now: five of the hardest songs, whales and the northern lights.', 'Öppna Valfjärden nu: fem av de svåraste låtarna, valar och norrsken.'] },
+  norrsken: { name: ['Northern Lights Lamp', 'Norrskenslampan'], what: ['Every lamp glass now and the shifting northern lights beam. Only looks, no shortcut.', 'Alla lampglas nu och norrskensljuset som skiftar färg. Bara utseende, ingen genväg.'] },
 };
 let busy = false;
 async function doBuy(k) {
@@ -367,20 +395,30 @@ M.shop = (c, d) => {
   const r = modal(c, 244, 340, L(['Shop', 'Butik']), G.close);
   let y = r.y;
   if (d.pitch || passPitch()) y += para(c, d.pitch || L(['A week at the lamp! The master\'s pass opens every island for good.', 'En vecka vid lampan! Fyrmästarens pass öppnar alla öar för gott.']), r.x + 2, y, r.w - 4, { color: PAL.red2, align: 'c' }) * LINE + 4;
+  // fem köp sedan 1.1: listan rullar, och ett markerat köp (från ett lås) rullas fram
+  const y0 = y, listH = r.y + r.h - 50 - y0, hs = ORDER.map((k) => (k === 'pass' ? 78 : 74) + 6);
+  if (d.mark && !d.rullad) { d.rullad = 1; const i = ORDER.indexOf(d.mark); scrollTo('shop', hs.slice(0, Math.max(0, i)).reduce((a, b) => a + b, 0)); }
+  const off = scroll(c, 'shop', r.x, y0, r.w, listH, hs.reduce((a, b) => a + b, 0) + 30);
+  y -= off;
   for (const k of ORDER) {
     const big = k === 'pass', h = big ? 78 : 74, mark = d.mark === k, own = owns(k);
+    if (y > y0 + listH || y + h < y0) { y += h + 6; continue; }
     panel(c, r.x, y, r.w - 2, h, mark || big ? 'night' : 'sea', false);
     if (mark) { rect(c, r.x - 1, y - 1, r.w, 1, PAL.lamp); rect(c, r.x - 1, y + h, r.w, 1, PAL.lamp); }
     if (k === 'pass') { spr(c, 'fyren', r.x + 10, y + 8); glow(c, r.x + 16, y + 12, 12, PAL.lamp, 1); }
     else if (k === 'stormnatten') { for (let q = 0; q < 4; q++) rect(c, r.x + 14 + q * 2 - (q > 1 ? 3 : 0), y + 10 + q * 4, 3, 5, PAL.lamp); spr(c, 'skepp', r.x + 6, y + 30); }
+    else if (k === 'valfjarden') { spr(c, 'd_val', r.x + 8, y + 10); for (let q = 0; q < 24; q += 2) rect(c, r.x + 4 + q, y + 34 + Math.sin(q * 0.3 + G.t) * 2, 2, 3, `hsla(${140 + q * 5},80%,60%,0.6)`); }
+    else if (k === 'norrsken') { const [a, b] = lampCol(G.t); icon(c, 'lamp', r.x + 8, y + 10); glow(c, r.x + 16, y + 16, 12, a, 1); rect(c, r.x + 14, y + 34, 4, 4, b); }
     else { spr(c, 'skepp', r.x + 6, y + 8); icon(c, 'cargo', r.x + 10, y + 30); }
+    if (PRODUCTS[k].nytt && !own) nyMarke(c, r.x + r.w - 30, y + 4);
     text(c, productName(k), r.x + 40, y + 6, { color: PAL.lamp });
     para(c, L(PTEXT[k].what), r.x + 40, y + 18, r.w - 48, { color: PAL.paper });
     if (k === 'lotsen' && offerLeft() > 0 && !own) text(c, L(['Offer: {0} left', 'Erbjudande: {0} kvar'], tStr(offerLeft())), r.x + 40, y + h - 38, { color: PAL.red0 });
     button(c, r.x + 40, y + h - 26, r.w - 48, 22, own ? L(['✓ Unlocked', '✓ Upplåst']) : priceText(k), () => doBuy(k), { kind: own ? 'night' : 'red', disabled: own, onDisabled: () => {} });
     y += h + 6;
   }
-  para(c, L(['One-time purchases. No ads, no tracking. Every island can be opened with stars, without paying.', 'Engångsköp. Inga annonser, ingen spårning. Alla öar går att öppna med stjärnor, utan att betala.']), r.x + 2, y, r.w - 4, { color: PAL.ink3, align: 'c' });
+  endScroll(c);
+  para(c, L(['One-time purchases. No ads, no tracking. Every island can be opened with stars, without paying.', 'Engångsköp. Inga annonser, ingen spårning. Alla öar går att öppna med stjärnor, utan att betala.']), r.x + 2, r.y + r.h - 46, r.w - 4, { color: PAL.ink3, align: 'c' });
   button(c, r.x + 30, r.y + r.h - 22, r.w - 60, 20, L(['Restore purchases', 'Återställ köp']), async () => restoreSay(await restore()), { kind: 'paper', icon: 'restore' });
 };
 // Startpaket Lotsen, spelets egen ruta i 72 timmar
@@ -392,6 +430,72 @@ M.offer = (c) => {
   para(c, L(['Grim\'s old pilot charts: sail to Mist Skerry right away, and 300 cargo to start building the harbour.', 'Grims gamla lotskartor: segla till Dimskär direkt, och 300 last att börja bygga hamnen med.']), r.x + 2, r.y + 52, r.w - 4, { color: PAL.ink1, align: 'c' });
   text(c, L(['Offer ends in {0}', 'Erbjudandet slutar om {0}'], tStr(offerLeft())), r.x + r.w / 2, r.y + r.h - 46, { align: 'c', color: PAL.red2 });
   button(c, r.x + 10, r.y + r.h - 32, r.w - 20, 26, priceText('lotsen'), () => doBuy('lotsen'), { kind: 'red' });
+};
+
+// ---------- 1.1: lanterninen (lampglasen och djuren vid fyren) ----------
+// ett lampglas: en rund lins i glasets färg (norrskenet byter färg)
+function lins(c, x, y, r, id, dim = false) {
+  const col = id === NORRSKEN.id ? [`hsl(${(G.t * 60) % 360},85%,60%)`, `hsl(${(G.t * 60 + 40) % 360},100%,85%)`] : (GLAS.find((g) => g.id === id) || GLAS[0]).col;
+  disc(c, x, y, r + 1, PAL.ink0); disc(c, x, y, r, dim ? PAL.paper3 : col[0]); if (!dim) { disc(c, x - r * 0.3, y - r * 0.3, r * 0.4, col[1]); glow(c, x, y, r + 6, col[0], 0.5); }
+}
+const KORT_GLAS = { guld: ['Gold', 'Guld'], rubin: ['Ruby', 'Rubin'], smaragd: ['Emerald', 'Smaragd'], safir: ['Sapphire', 'Safir'], ametist: ['Amethyst', 'Ametist'], parla: ['Pearl', 'Pärla'], norrsken: ['Aurora', 'Norrsken'] };
+const KORT_DJUR = { mas: ['Gull', 'Måsen'], katt: ['Cat', 'Katten'], sal: ['Seal', 'Sälen'], lunne: ['Puffin', 'Lunnen'], val: ['Whale', 'Valen'] };
+const kortGlas = (id) => L(KORT_GLAS[id]);
+export const glasName = (id) => L(id === NORRSKEN.id ? NORRSKEN.name : (GLAS.find((g) => g.id === id) || GLAS[0]).name);
+export const djurName = (id) => L((DJUR.find((d) => d.id === id) || DJUR[0]).name);
+M.fyren = (c) => {
+  const r = modal(c, 240, gcFinns() ? 316 : 290, L(['The lamp room', 'Lanterninen']), G.close);
+  let y = r.y;
+  // lampglasen: samlingen
+  text(c, L(['Lamp glass {0}/{1}', 'Lampglas {0}/{1}'], glasCount(), GLAS.length), r.x + 2, y, { color: PAL.red2 });
+  text(c, samlingKlar() ? L(['Complete!', 'Komplett!']) : L(['All six: northern lights + {0} cargo', 'Alla sex: norrsken + {0} last'], SAMLING_LAST), r.x + r.w - 2, y, { align: 'r', color: samlingKlar() ? PAL.grn2 : PAL.ink3 });
+  y += 14;
+  const items = [...GLAS.map((g) => g.id), NORRSKEN.id], cw = Math.floor(r.w / 4);
+  items.forEach((id, i) => {
+    const x = r.x + (i % 4) * cw + cw / 2, yy = y + Math.floor(i / 4) * 42 + 14;
+    const own = id === NORRSKEN.id ? hasNorrsken() : hasGlas(id), on = S.lampa === id;
+    if (on) { rect(c, x - 16, yy - 15, 32, 38, PAL.lamp2); rect(c, x - 15, yy - 14, 30, 36, PAL.paper); }
+    lins(c, x, yy, 9, id, !own);
+    if (!own) icon(c, 'lock', x - 8, yy - 8, { alpha: 0.85 });
+    text(c, kortGlas(id), x, yy + 13, { align: 'c', color: own ? PAL.ink1 : PAL.paper4 });
+    hit(x - 16, yy - 15, 32, 38, () => {
+      if (own) { valjLampa(id); play('klick'); say1(L(['The lamp now shines with {0}.', 'Lampan lyser nu med {0}.'], glasName(id).toLowerCase())); }
+      else say1(id === NORRSKEN.id ? L(['Collect all six glasses, or get the Northern Lights Lamp in the shop.', 'Samla alla sex glasen, eller ta Norrskenslampan i butiken.']) : L((GLAS.find((g) => g.id === id)).how));
+    });
+  });
+  y += 92;
+  // djuren vid fyren
+  rect(c, r.x, y, r.w, 1, PAL.paper3); y += 6;
+  text(c, L(['Friends at the lighthouse {0}/{1}', 'Djuren vid fyren {0}/{1}'], djurCount(), DJUR.length), r.x + 2, y, { color: PAL.red2 });
+  y += 14;
+  const dw = Math.floor(r.w / 5);
+  DJUR.forEach((d, i) => {
+    const x = r.x + i * dw + dw / 2, own = hasDjur(d.id), on = S.djurVal === d.id;
+    if (on) { rect(c, x - 20, y - 2, 40, 40, PAL.lamp2); rect(c, x - 19, y - 1, 38, 38, PAL.paper); }
+    spr(c, 'd_' + d.id, x - 8, y + 2, own ? {} : { swap: { k: PAL.paper4, w: PAL.paper3, g: PAL.paper3, G: PAL.paper4, a: PAL.paper3, f: PAL.paper2, Y: PAL.paper3, r: PAL.paper3, o: PAL.paper3, y: PAL.paper3, i: PAL.paper2, s: PAL.paper2 } });
+    text(c, L(KORT_DJUR[d.id]), x, y + 24, { align: 'c', color: own ? PAL.ink1 : PAL.paper4 });
+    hit(x - 20, y - 2, 40, 40, () => { if (own) { valjDjur(d.id); play('klick'); say1(S.djurVal === d.id ? L(['{0}: {1}', '{0}: {1}'], L(d.name), L(d.about)) : L(['No friend on the gallery.', 'Inget djur på galleriet.'])); } else say1(L(d.how)); });
+  });
+  y += 46;
+  para(c, L(['Tap a glass or a friend you have to use it. The friend sits by the lighthouse while you play.', 'Tryck på ett glas eller ett djur du har för att välja det. Djuret sitter vid fyren när du spelar.']), r.x + 2, y, r.w - 4, { color: PAL.ink3, align: 'c' });
+  if (gcFinns()) button(c, r.x + 10, r.y + r.h - 50, r.w - 20, 22, 'Game Center', () => gcVisa(), { kind: 'sea', icon: 'trophy' });
+  button(c, r.x + 10, r.y + r.h - 24, r.w - 20, 22, L(['Shop', 'Butik']), () => { G.close(); G.show('shop', { mark: 'norrsken' }); }, { kind: 'brass', icon: 'shop' });
+};
+
+// Norrskensveckan (händelsen i spelet, 1.1)
+M.event = (c) => {
+  const r = modal(c, 226, 218, L(EVENT.name), G.close, 'night');
+  for (let xx = 0; xx < r.w; xx += 2) { const yy = r.y + 8 + Math.sin(xx * 0.06 + G.t) * 5; rect(c, r.x + xx, yy, 2, 8, `hsla(${130 + Math.sin(xx * 0.03 + G.t * 0.6) * 60},80%,60%,0.5)`); }
+  spr(c, 'd_val', r.x + r.w / 2 - 8, r.y + 24);
+  para(c, L(EVENT.about, EVENT.mal, EVENT.last), r.x + 4, r.y + 46, r.w - 8, { color: PAL.paper, align: 'c' });
+  const n = Math.min(dayShips(), EVENT.mal);
+  text(c, L(['Ships saved today', 'Räddade skepp i dag']), r.x + 4, r.y + 96, { color: PAL.sea4 });
+  bar(c, r.x + 4, r.y + 108, r.w - 8, n / EVENT.mal, PAL.lamp);
+  text(c, eventKlartIdag() ? L(['Done for today! +{0} cargo', 'Klart för i dag! +{0} last'], EVENT.last) : `${n}/${EVENT.mal}`, r.x + r.w / 2, r.y + 120, { align: 'c', color: PAL.lamp });
+  text(c, L(['Days done: {0}/{1}', 'Klarade dagar: {0}/{1}'], Math.min(eventDagar(), EVENT.dagar), EVENT.dagar), r.x + 4, r.y + 138, { color: PAL.paper1 });
+  lins(c, r.x + r.w - 18, r.y + 142, 7, 'parla', !hasGlas('parla'));
+  text(c, L(['Until {0}', 'Till {0}'], EVENT.end.slice(5).split('-').reverse().join('/')), r.x + 4, r.y + 152, { color: PAL.sea3 });
+  button(c, r.x + 10, r.y + r.h - 30, r.w - 20, 26, L(['PLAY', 'SPELA']), () => { G.close(); view = -1; playNext(); }, { kind: 'red', icon: 'play' });
 };
 
 // ---------- dagens storm ----------

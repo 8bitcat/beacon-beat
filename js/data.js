@@ -30,7 +30,17 @@ export const ISLANDS = [
       { id: 's3_aska', name: ['Thunderbeat', 'Åskans takt'], style: ['storm synth rock', 'stormsynthrock'], bpm: 140, meter: 4, diff: 5, ships: 12 },
       { id: 's3_gryning', name: ['Dawn', 'Gryning'], style: ['dawn synth', 'gryningssynth'], bpm: 108, meter: 4, diff: 3, ships: 10 },
     ] },
-  { id: 'val', name: ['Whale Fjord', 'Valfjärden'], need: 999, pack: 'pass', soon: true, sea: 0.4, songs: [],
+  // 1.1: Valfjärden, den första utbyggnaden (E1). Svårare än Stormnatten, med valar och norrsken.
+  { id: 'val', name: ['Whale Fjord', 'Valfjärden'], need: 28, pack: 'valfjarden', sea: 0.55, nytt: '1.1',
+    about: ['A deep fjord under the northern lights. Whales sing below the ice, and the songs are the hardest yet.', 'En djup fjord under norrskenet. Valar sjunger under isen, och låtarna är de svåraste hittills.'],
+    songs: [
+      { id: 's4_valsang', name: ['Whale Song', 'Valsången'], style: ['nordic folk', 'nordisk folkmusik'], bpm: 100, meter: 4, diff: 3, ships: 10 },
+      { id: 's4_norrsken', name: ['Northern Lights', 'Norrsken'], style: ['aurora synth', 'norrskenssynth'], bpm: 96, meter: 4, diff: 3, ships: 10 },
+      { id: 's4_isflak', name: ['Ice Floes', 'Isflak'], style: ['folk rock', 'folkrock'], bpm: 112, meter: 4, diff: 4, ships: 12 },
+      { id: 's4_djupet', name: ['The Deep', 'Djupet'], style: ['epic folk', 'episk folk'], bpm: 105, meter: 4, diff: 4, ships: 12 },
+      { id: 's4_fjordkung', name: ['King of the Fjord', 'Fjordkungen'], style: ['viking march', 'vikingamarsch'], bpm: 100, meter: 4, diff: 5, ships: 14 },
+    ] },
+  { id: 'sal', name: ['Seal Rocks', 'Sälskären'], need: 999, pack: 'pass', soon: true, sea: 0.4, songs: [],
     about: ['New songs are on their way. The Lighthouse Master\'s Pass gets every new island.', 'Nya låtar är på väg. Fyrmästarens pass får varje ny ö.'] },
 ];
 export const SONGS = ISLANDS.flatMap((is, ii) => is.songs.map((s, k) => ({ ...s, island: is.id, ii, k })));
@@ -48,7 +58,41 @@ export const BUILDINGS = [
   { id: 'marknad', name: ['Market', 'Marknad'], cost: 780, about: ['Traders come from every island.', 'Handlare kommer från alla öar.'] },
   { id: 'kapell', name: ['Chapel', 'Kapell'], cost: 1000, about: ['A white chapel with a bell for foggy days.', 'Ett vitt kapell med en klocka för dimmiga dagar.'] },
   { id: 'fyrgard', name: ['Keeper\'s House', 'Fyrvaktargården'], cost: 1300, about: ['A proper home for Grim, and for you.', 'Ett riktigt hem åt Grim, och åt dig.'] },
+  // 1.1 (E2): fyra byggnader till, dyrare, för den som har spelat ut ön
+  { id: 'utkik', name: ['Whale Lookout', 'Valutkiken'], cost: 1600, nytt: '1.1', about: ['A tall tower to spot whales in the fjord.', 'Ett högt torn att spana efter valar i fjorden från.'] },
+  { id: 'isbod', name: ['Ice House', 'Isboden'], cost: 2000, nytt: '1.1', about: ['Ice from the fjord keeps the herring fresh all summer.', 'Is från fjorden håller sillen färsk hela sommaren.'] },
+  { id: 'raddning', name: ['Rescue Station', 'Sjöräddningen'], cost: 2500, nytt: '1.1', about: ['A fast boat ready for every storm.', 'En snabb båt redo för varje storm.'] },
+  { id: 'museum', name: ['Lighthouse Museum', 'Fyrmuseet'], cost: 3200, nytt: '1.1', about: ['Old lamps, charts and Grim\'s stories, for every visitor.', 'Gamla lampor, sjökort och Grims historier, för varje besökare.'] },
 ];
+
+// 1.1 (E3): fyrens lampglas, en samling. Glaset färgar ljuskäglan. Hela samlingen ger norrskensljuset + last.
+// how: vad som ger glaset (kollas i samling.js)
+export const GLAS = [
+  { id: 'guld', name: ['Gold glass', 'Guldglaset'], col: ['#ffd23f', '#fff3b0'], how: ['From the start.', 'Från början.'] },
+  { id: 'rubin', name: ['Ruby glass', 'Rubinglaset'], col: ['#ff5a66', '#ffc2c6'], how: ['Play every song on Herring Holm.', 'Spela alla låtar på Sillholmen.'] },
+  { id: 'smaragd', name: ['Emerald glass', 'Smaragdglaset'], col: ['#6fe07a', '#d4ffd0'], how: ['Play every song on Mist Skerry.', 'Spela alla låtar på Dimskär.'] },
+  { id: 'safir', name: ['Sapphire glass', 'Safirglaset'], col: ['#5ab4ff', '#d2ecff'], how: ['Play every song on Storm Night.', 'Spela alla låtar i Stormnatten.'] },
+  { id: 'ametist', name: ['Amethyst glass', 'Ametistglaset'], col: ['#b98cff', '#ecdcff'], how: ['Play every song in Whale Fjord.', 'Spela alla låtar i Valfjärden.'] },
+  { id: 'parla', name: ['Pearl glass', 'Pärlglaset'], col: ['#f4f1ff', '#ffffff'], how: ['Sail into 7 daily storms, or finish the Northern Lights Week.', 'Segla in i 7 dagliga stormar, eller klara Norrskensveckan.'] },
+];
+export const NORRSKEN = { id: 'norrsken', name: ['Northern lights beam', 'Norrskensljuset'] };
+export const SAMLING_LAST = 300;
+
+// 1.1 (E2): djuren vid fyren. Ett i taget sitter på galleriet när du spelar.
+export const DJUR = [
+  { id: 'mas', name: ['Gull', 'Måsen'], how: ['Collect 10 stars.', 'Samla 10 stjärnor.'], about: ['Steals herring, but always comes back.', 'Snor sill, men kommer alltid tillbaka.'] },
+  { id: 'katt', name: ['Ship\'s cat', 'Skeppskatten'], how: ['Build the Cottage.', 'Bygg Stugan.'], about: ['Keeps the mice away from the cargo.', 'Håller mössen borta från lasten.'] },
+  { id: 'sal', name: ['Seal', 'Sälen'], how: ['Play every song on Mist Skerry.', 'Spela alla låtar på Dimskär.'], about: ['Sleeps on the rock below the lighthouse.', 'Sover på klippan under fyren.'] },
+  { id: 'lunne', name: ['Puffin', 'Lunnefågeln'], how: ['Keep the lamp lit 7 nights in a row.', 'Håll lampan tänd 7 nätter i rad.'], about: ['Small, proud and very orange.', 'Liten, stolt och väldigt orange.'] },
+  { id: 'val', name: ['Whale', 'Valen'], how: ['Get a star on every song in Whale Fjord.', 'Ta en stjärna på varje låt i Valfjärden.'], about: ['Sings along when the beam sweeps the fjord.', 'Sjunger med när ljuset sveper över fjorden.'] },
+];
+
+// 1.1 (E5): händelsen som lanserar utbyggnaden. Dagens uppdrag ger last, tre klarade dagar ger Pärlglaset.
+export const EVENT = {
+  id: 'norrsken26', start: '2026-12-20', end: '2027-01-06', mal: 20, last: 100, dagar: 3,
+  name: ['Northern Lights Week', 'Norrskensveckan'],
+  about: ['The aurora is out over the fjord. Save {0} ships a day for {1} cargo. Three days give the Pearl glass.', 'Norrskenet lyser över fjorden. Rädda {0} skepp om dagen för {1} last. Tre dagar ger Pärlglaset.'],
+};
 export const CARGO_PER_SHIP = 10;
 
 // Grims repliker (textbubblor). Grim är gammal, vänlig och lite tvär.

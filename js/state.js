@@ -6,8 +6,10 @@ const fresh = () => ({
   v: 1, best: {}, cargo: 0, cargoTotal: 0, built: 0, plays: 0, sessions: 0, ships: 0,
   gift: { i: 0, last: '' }, streak: { n: 0, last: '', best: 0, freeze: '' }, freezes: 0,
   daily: {}, days: [], nick: '', seen: {}, offer: 0, offset: 0, t0: Date.now(), last: null,
+  // 1.1: lampglasen, valt glas, djuren vid fyren, valt djur, händelsen och dagens räddade skepp
+  glas: { guld: 1 }, lampa: 'guld', djur: {}, djurVal: '', event: {}, dag: { d: '', ships: 0 },
 });
-function read() { try { const s = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; s.gift = { ...fresh().gift, ...s.gift }; s.streak = { ...fresh().streak, ...s.streak }; return s; } catch { return fresh(); } }
+function read() { try { const s = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; s.gift = { ...fresh().gift, ...s.gift }; s.streak = { ...fresh().streak, ...s.streak }; s.glas = { guld: 1, ...s.glas }; s.dag ||= { d: '', ships: 0 }; s.event ||= {}; s.djur ||= {}; return s; } catch { return fresh(); } }
 export const S = read();
 export const isNew = !localStorage.getItem(KEY);
 export function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* ingen lagring */ } }
@@ -52,6 +54,9 @@ export const islandDone = (ii) => ISLANDS[ii].songs.every((s) => !!S.best[s.id])
 export const cargoMul = () => (owns('pass') ? 2 : 1);
 export const cargoFor = (ships, daily = false) => Math.round(ships * CARGO_PER_SHIP * cargoMul() * (daily ? 1.5 : 1));
 export function addCargo(n) { S.cargo += n; S.cargoTotal += n; persist(); }
+// dagens räddade skepp (Norrskensveckans uppdrag)
+export function addDayShips(n) { const t = today(); if (S.dag.d !== t) S.dag = { d: t, ships: 0 }; S.dag.ships += n; persist(); return S.dag.ships; }
+export const dayShips = () => (S.dag.d === today() ? S.dag.ships : 0);
 export const nextBuilding = () => BUILDINGS[S.built] || null;
 export const canBuild = () => !!nextBuilding() && S.cargo >= nextBuilding().cost;
 export function build() { const b = nextBuilding(); if (!b || S.cargo < b.cost) return null; S.cargo -= b.cost; S.built++; persist(); return b; }
@@ -128,14 +133,17 @@ export const PRODUCTS = {
   pass: { once: true, usd: '$5.99', icon: 'trophy' },
   stormnatten: { once: true, usd: '$1.99', icon: 'daily' },
   lotsen: { once: true, usd: '$1.49', icon: 'ship' },
+  // 1.1 (E4): paketet för den nya världen och kosmetika (samma prisnivåer som Stormnatten och Lotsen)
+  valfjarden: { once: true, usd: '$1.99', icon: 'whale', nytt: '1.1' },
+  norrsken: { once: true, usd: '$1.49', icon: 'lamp', nytt: '1.1' },
 };
-export const ORDER = ['pass', 'stormnatten', 'lotsen'];
+export const ORDER = ['pass', 'valfjarden', 'stormnatten', 'norrsken', 'lotsen'];
 function readKop() { try { const k = JSON.parse(localStorage.getItem(KOP_KEY) || '{}'); return { own: k.own || {}, tx: k.tx || [] }; } catch { return { own: {}, tx: [] }; } }
 export const kop = readKop();
 export function persistKop() { try { localStorage.setItem(KOP_KEY, JSON.stringify(kop)); } catch { /* ok */ } }
 let unlockAll = false;
 try { unlockAll = !window.Capacitor?.isNativePlatform?.() && new URLSearchParams(location.search).has('allt'); } catch { /* ok */ }
-if (unlockAll) { kop.own.pass = true; kop.own.stormnatten = true; kop.own.lotsen = true; }
+if (unlockAll) for (const k of Object.keys(PRODUCTS)) kop.own[k] = true;
 export const owns = (k) => !!kop.own[k];
 export function grantProduct(k) {
   const p = PRODUCTS[k];

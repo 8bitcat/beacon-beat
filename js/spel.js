@@ -7,6 +7,7 @@ import { hit, iconButton } from './ui.js';
 import { G } from './app.js';
 import { L } from './i18n.js';
 import { S, persist } from './state.js';
+import { lampCol, hasDjur } from './samling.js';
 import { ISLANDS, GRIM } from './data.js';
 import { loadMap, synthMap, buildChart, newRun, press, swipe, release, tick, summary, mult } from './rytm.js';
 import { loadSong, startSong, stopSong, heardAt, play, pauseAudio, resumeAudio, ambience } from './sound.js';
@@ -111,9 +112,10 @@ export function drawPlay(c, dt) {
   const idle = Math.sin(G.t * 0.7) * 0.5 + 0.5;
   const bx = R.flash > 0.05 && tgt ? tgt.x + 8 : V.cx + 10 + idle * (V.cw * 0.5), by = R.flash > 0.05 && tgt ? tgt.y + 8 : horizon + 6 + idle * 10;
   const combo = R.run ? R.run.combo : 0;
-  beam(c, LX, lampY, bx, by, 26 + Math.min(20, combo * 0.6), 0.35 + R.flash * 0.8 + Math.min(0.4, combo * 0.012));
-  drawLighthouse(c, LX, lampY, seaBot);
-  glow(c, LX, lampY, 16 + R.flash * 10 + Math.min(10, combo * 0.3), PAL.lamp, 1 + R.flash * 2);
+  const lc = lampa();
+  beam(c, LX, lampY, bx, by, 26 + Math.min(20, combo * 0.6), 0.35 + R.flash * 0.8 + Math.min(0.4, combo * 0.012), lc[1]);
+  drawLighthouse(c, LX, lampY, seaBot, lc);
+  glow(c, LX, lampY, 16 + R.flash * 10 + Math.min(10, combo * 0.3), lc[0], 1 + R.flash * 2);
   rain(c, 0, top - 20, V.W, seaBot - top + 20, G.t, R.storm, 0.3);
 
   // bandet nedanför havet: fyrens galleri med plankgolv och räcke
@@ -203,8 +205,11 @@ function drawShips(c, st, horizon, seaBot, LX) {
   }
 }
 
+// lampans färg: guldglaset ser ut som förut, de andra glasen färgar ljuset (1.1)
+const lampa = () => (S.lampa && S.lampa !== 'guld' ? lampCol(G.t) : [PAL.lamp, PAL.lamp0]);
+
 // ---------- fyren (ritad i kod: röda och vita band, galleri, lanternin och tak) ----------
-function drawLighthouse(c, x, lampY, seaBot) {
+function drawLighthouse(c, x, lampY, seaBot, lc = [PAL.lamp, PAL.lamp0]) {
   const baseY = seaBot + 2, towerTop = lampY + 9, h = baseY - towerTop;
   // klippan under fyren
   for (let i = 0; i < 4; i++) disc(c, x - 10 + i * 7, baseY + 2, 10 - i, i % 2 ? PAL.rock1 : PAL.rock0);
@@ -217,6 +222,8 @@ function drawLighthouse(c, x, lampY, seaBot) {
     rect(c, x + w - 3, y, 3, 1, band ? PAL.red2 : PAL.paper2);
     rect(c, x - w, y, 1, 1, band ? PAL.red0 : PAL.white);
   }
+  // djuret spelaren valt sitter på en sten vid fyren och hoppar till när lampan blinkar (1.1)
+  if (S.djurVal && hasDjur(S.djurVal)) { disc(c, x - 24, baseY + 3, 7, PAL.rock1); disc(c, x - 25, baseY + 2, 5, PAL.rock0); spr(c, 'd_' + S.djurVal, x - 33, baseY - 13 - (R.flash > 0.3 ? 2 : 0)); }
   // fönster och dörr
   rect(c, x - 1, towerTop + Math.round(h * 0.35), 3, 4, PAL.ink1); rect(c, x - 1, towerTop + Math.round(h * 0.62), 3, 4, PAL.ink1);
   rect(c, x - 3, baseY - 8, 6, 8, PAL.ink1); rect(c, x - 2, baseY - 7, 4, 7, PAL.wood1);
@@ -226,7 +233,7 @@ function drawLighthouse(c, x, lampY, seaBot) {
   rect(c, x - 12, towerTop - 7, 24, 1, PAL.ink0);
   // lanterninen med lampan och lärlingen
   rect(c, x - 8, lampY - 6, 16, 11, PAL.ink0);
-  rect(c, x - 7, lampY - 5, 14, 9, R.flash > 0.3 ? PAL.lamp0 : PAL.lamp);
+  rect(c, x - 7, lampY - 5, 14, 9, R.flash > 0.3 ? lc[1] : lc[0]);
   rect(c, x - 2, lampY - 3, 5, 5, PAL.white);
   rect(c, x - 7, lampY - 5, 1, 9, PAL.ink1); rect(c, x + 6, lampY - 5, 1, 9, PAL.ink1); rect(c, x - 1, lampY - 5, 1, 9, PAL.ink2);
   // lärlingen i gul regnrock vid lampan
