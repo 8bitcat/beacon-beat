@@ -232,7 +232,7 @@ export default {
   "The lamp room": "Ruang lampu",
   "Lamp glass {0}/{1}": "Kaca lampu {0}/{1}",
   "Complete!": "Lengkap!",
-  "All six: northern lights + {0} cargo": "Keenamnya: cahaya utara + {0} muatan",
+  "All six: northern lights + {0} cargo": "Semua: aurora + {0} muatan",
   "The lamp now shines with {0}.": "Lampu kini bersinar dengan {0}.",
   "Collect all six glasses, or get the Northern Lights Lamp in the shop.": "Kumpulkan keenam kaca, atau ambil Lampu Cahaya Utara di toko.",
   "Friends at the lighthouse {0}/{1}": "Sahabat di mercusuar {0}/{1}",

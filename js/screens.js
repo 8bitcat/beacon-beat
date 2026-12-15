@@ -457,7 +457,7 @@ M.fyren = (c) => {
   let y = r.y;
   // lampglasen: samlingen
   text(c, L(['Lamp glass {0}/{1}', 'Lampglas {0}/{1}'], glasCount(), GLAS.length), r.x + 2, y, { color: PAL.red2 });
-  text(c, samlingKlar() ? L(['Complete!', 'Komplett!']) : L(['All six: northern lights + {0} cargo', 'Alla sex: norrsken + {0} last'], SAMLING_LAST), r.x + r.w - 2, y, { align: 'r', color: samlingKlar() ? PAL.grn2 : PAL.ink3 });
+  text(c, fit(samlingKlar() ? L(['Complete!', 'Komplett!']) : L(['All six: northern lights + {0} cargo', 'Alla sex: norrsken + {0} last'], SAMLING_LAST), r.w - 8 - textW(L(['Lamp glass {0}/{1}', 'Lampglas {0}/{1}'], glasCount(), GLAS.length))), r.x + r.w - 2, y, { align: 'r', color: samlingKlar() ? PAL.grn2 : PAL.ink3 });
   y += 14;
   const items = [...GLAS.map((g) => g.id), NORRSKEN.id], cw = Math.floor(r.w / 4);
   items.forEach((id, i) => {
@@ -466,7 +466,7 @@ M.fyren = (c) => {
     if (on) { rect(c, x - 16, yy - 15, 32, 38, PAL.lamp2); rect(c, x - 15, yy - 14, 30, 36, PAL.paper); }
     lins(c, x, yy, 9, id, !own);
     if (!own) icon(c, 'lock', x - 8, yy - 8, { alpha: 0.85 });
-    text(c, kortGlas(id), x, yy + 13, { align: 'c', color: own ? PAL.ink1 : PAL.paper4 });
+    text(c, fit(kortGlas(id), cw - 2), x, yy + 13, { align: 'c', color: own ? PAL.ink1 : PAL.paper4 });
     hit(x - 16, yy - 15, 32, 38, () => {
       if (own) { valjLampa(id); play('klick'); say1(L(['The lamp now shines with {0}.', 'Lampan lyser nu med {0}.'], glasName(id).toLowerCase())); }
       else say1(id === NORRSKEN.id ? L(['Collect all six glasses, or get the Northern Lights Lamp in the shop.', 'Samla alla sex glasen, eller ta Norrskenslampan i butiken.']) : L((GLAS.find((g) => g.id === id)).how));
@@ -482,7 +482,7 @@ M.fyren = (c) => {
     const x = r.x + i * dw + dw / 2, own = hasDjur(d.id), on = S.djurVal === d.id;
     if (on) { rect(c, x - 20, y - 2, 40, 40, PAL.lamp2); rect(c, x - 19, y - 1, 38, 38, PAL.paper); }
     spr(c, 'd_' + d.id, x - 8, y + 2, own ? {} : { swap: { k: PAL.paper4, w: PAL.paper3, g: PAL.paper3, G: PAL.paper4, a: PAL.paper3, f: PAL.paper2, Y: PAL.paper3, r: PAL.paper3, o: PAL.paper3, y: PAL.paper3, i: PAL.paper2, s: PAL.paper2 } });
-    text(c, L(KORT_DJUR[d.id]), x, y + 24, { align: 'c', color: own ? PAL.ink1 : PAL.paper4 });
+    text(c, fit(L(KORT_DJUR[d.id]), dw), x, y + 24, { align: 'c', color: own ? PAL.ink1 : PAL.paper4 });
     hit(x - 20, y - 2, 40, 40, () => { if (own) { valjDjur(d.id); play('klick'); say1(S.djurVal === d.id ? L(['{0}: {1}', '{0}: {1}'], L(d.name), L(d.about)) : L(['No friend on the gallery.', 'Inget djur på galleriet.'])); } else say1(L(d.how)); });
   });
   y += 46;

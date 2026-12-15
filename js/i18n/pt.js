@@ -93,7 +93,7 @@ export default {
   "Keeps the mice away from the cargo.": "Mantém os ratos longe da carga.",
   "Seal": "Foca",
   "Sleeps on the rock below the lighthouse.": "Dorme na rocha embaixo do farol.",
-  "Puffin": "Papagaio-do-mar",
+  "Puffin": "Papagaio",
   "Keep the lamp lit 7 nights in a row.": "Mantenha a lâmpada acesa 7 noites seguidas.",
   "Small, proud and very orange.": "Pequeno, orgulhoso e muito laranja.",
   "Whale": "Baleia",

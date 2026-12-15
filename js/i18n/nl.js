@@ -99,7 +99,7 @@ export default {
   "Keeps the mice away from the cargo.": "Houdt de muizen weg bij de vracht.",
   "Seal": "Zeehond",
   "Sleeps on the rock below the lighthouse.": "Slaapt op de rots onder de vuurtoren.",
-  "Puffin": "Papegaaiduiker",
+  "Puffin": "Duiker",
   "Keep the lamp lit 7 nights in a row.": "Houd de lamp 7 nachten op rij aan.",
   "Small, proud and very orange.": "Klein, trots en heel oranje.",
   "Whale": "Walvis",

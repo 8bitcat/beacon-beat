@@ -3,7 +3,7 @@
 //   → app/store/skarmbilder/<en|sv>/iphone69-N.png (1320×2868), iphone65-N.png (1242×2688), ipad-N.png (2064×2752)
 //   node tools/storebilder.mjs iap  → app/store/iap/granskning.jpg (butiken, 1242×2208)
 //   node tools/storebilder.mjs --ppo [språk] [enhet] → app/store/ppo/<språk>/… : varianten till produktsidetestet (PPO):
-//     Valfjärden under norrskenet först, sedan Sillvisan, Stormnatten, resultatet, hamnen och dagens storm.
+//     sjökortet över Valfjärden (norrsken och val) och lanterninen först, sedan Sillvisan, Stormnatten, resultatet och hamnen.
 // Bilderna: 1 en låt på Sillholmen (fyren blinkar mot skeppet), 2 Stormnatten med blixt, 3 sjökortet, 4 resultatet,
 // 5 hamnen, 6 dagens storm med kompisar.
 import { chromium } from 'playwright';
@@ -60,6 +60,15 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   }
   let n = 0;
   const bild = async (vanta = 400) => { await pg.waitForTimeout(vanta); await pg.screenshot({ path: path.join(mapp, `${enh}-${++n}.png`) }); };
+  // PPO-varianten börjar med den nya världen: sjökortet över Valfjärden med norrskenet och valen, sedan lanterninen
+  if (PPO) {
+    await ev(() => { const { S, SONGS } = window.__bb; for (const s of SONGS) if (['s1', 's2', 's3'].includes(s.id.slice(0, 2))) S.best[s.id] = { score: 42000, stars: s.id.startsWith('s3') ? 2 : 3, acc: 0.9, ships: 9, plays: 2 }; S.cargo = 2600; S.built = 9; });
+    await ev(() => { const b = window.__bb; b.kolla(); b.G.modal = null; b.G.close?.(); b.G.modal = null; });
+    await bild(900);
+    await ev(() => { const G = window.__bb.G; G.modal = 'fyren'; G.mdata = {}; });
+    await bild(600);
+    await ev(() => { window.__bb.G.modal = null; });
+  }
   // låtsasspelaren: träffar tonerna i takt (samma väg som fingret i rytm.js)
   await ev(async () => {
     const sp = await import('./js/spel.js'), ry = await import('./js/rytm.js');
@@ -80,8 +89,6 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
     await pg.waitForFunction(() => window.__bb.currentRun()?.state === 'play', null, { timeout: 20000 });
     await pg.waitForTimeout(sek * 1000);
   };
-  // PPO-varianten börjar med den nya världen: Valfjärden under norrskenet
-  if (PPO) { await spela('s4_norrsken', 16); await blixt(); await bild(60); }
   // 1. Sillvisan: combo, skeppet i ljuset
   await spela('s1_sill', 16); await blixt(); await bild(60);
   // 2. Stormnatten: blixt och regn
@@ -95,9 +102,9 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   // 5. hamnen
   await ev(() => { const b = window.__bb; b.G.modal = 'harbor'; b.G.mdata = {}; });
   await bild(500);
-  // 6. dagens storm med kompisarna
+  // 6. dagens storm med kompisarna (inte i PPO-varianten: högst sex bilder)
   await ev(() => { const b = window.__bb; b.G.modal = 'daily'; b.G.mdata = {}; });
-  await bild(1500);
+  if (!PPO) await bild(1500);
   console.log(`✓ ${lang} ${enh}: ${n} bilder`);
   await pg.close();
 }

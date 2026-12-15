@@ -93,7 +93,7 @@ export default {
   "Keeps the mice away from the cargo.": "Holder musene unna lasten.",
   "Seal": "Selen",
   "Sleeps on the rock below the lighthouse.": "Sover på klippen under fyret.",
-  "Puffin": "Lundefuglen",
+  "Puffin": "Lunden",
   "Keep the lamp lit 7 nights in a row.": "Hold lampen tent 7 netter på rad.",
   "Small, proud and very orange.": "Liten, stolt og veldig oransje.",
   "Whale": "Hvalen",

@@ -99,7 +99,7 @@ export default {
   "Keeps the mice away from the cargo.": "Fareleri yükten uzak tutar.",
   "Seal": "Fok",
   "Sleeps on the rock below the lighthouse.": "Fenerin altındaki kayada uyur.",
-  "Puffin": "Deniz papağanı",
+  "Puffin": "Papağan",
   "Keep the lamp lit 7 nights in a row.": "Lambayı 7 gece üst üste yanık tut.",
   "Small, proud and very orange.": "Küçük, gururlu ve çok turuncu.",
   "Whale": "Balina",
