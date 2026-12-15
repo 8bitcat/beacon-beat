@@ -29,8 +29,12 @@ async function loadBuf(path) {
   if (missing.has(path)) return null;
   try {
     const r = await fetch(path);
-    if (!r.ok) throw 0;
-    const b = await ac.decodeAudioData(await r.arrayBuffer());
+    // iPhone-appen: Capacitors filserver svarar på ljudfiler (m4a, mp3, wav …) utan HTTP-status, så webbvyn ser
+    // status 0 och ok = false fast filen kom. Kräv därför bara att det kom data (15 dec: banorna var tysta på iPhone).
+    if (!r.ok && r.status !== 0) throw 0;
+    const ab = await r.arrayBuffer();
+    if (!ab.byteLength) throw 0;
+    const b = await ac.decodeAudioData(ab);
     bufs.set(path, b);
     return b;
   } catch { missing.add(path); return null; }
