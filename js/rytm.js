@@ -43,6 +43,8 @@ export function buildChart(song, map, opts = {}) {
     const t = beats[i], rel = i - start, bar = Math.floor(rel / meter), p = rel % meter;
     const s = map.str?.[i] ?? 0.6, h = map.half?.[i] ?? 0.4, r = rnd(seed * 7919 + i * 13);
     const tut = opts.tutorial;
+    // tyst slag (inget anslag i musiken, styrka under 0,05): ingen ton, så att varje ton landar på ett hörbart slag
+    if (map.str && s < 0.05) continue;
     // fras: var åttonde takt slutar med en hållton över resten av takten (inte i början av guiden)
     const phraseEnd = bar % 8 === 7 && p === 0;
     const holdOk = !tut || count >= 10;
