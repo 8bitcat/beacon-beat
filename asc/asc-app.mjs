@@ -314,6 +314,13 @@ async function skicka() {
     try { await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', rs.id), appEvent: rel('appEvents', ev.id) } } }); console.log(`✓ händelse med i inskicket: ${ev.attributes.referenceName}`); }
     catch (e) { console.log(`! händelsen ${ev.attributes.referenceName} kom inte med (${e.message.replace(/\s+/g, ' ').slice(0, 200)}) – skicka den efteråt med asc-event.mjs skicka`); }
   }
+  // 3c. produktsidetest (PPO, 1.2: asc/asc-ppo.mjs) som väntar på granskning: samma inskick. Ett fel stoppar inte versionen.
+  const iPpo = new Set(items.map((i) => i.relationships?.appStoreVersionExperimentV2?.data?.id).filter(Boolean));
+  for (const ex of await tyst404(alla(`/v1/apps/${app.id}/appStoreVersionExperimentsV2?limit=50`)) || []) {
+    if (!['PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'REJECTED'].includes(ex.attributes.state) || iPpo.has(ex.id)) continue;
+    try { await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', rs.id), appStoreVersionExperimentV2: rel('appStoreVersionExperiments', ex.id) } } }); console.log(`✓ produktsidetest med i inskicket: ${ex.attributes.name}`); }
+    catch (e) { console.log(`! produktsidetestet ${ex.attributes.name} kom inte med (${e.message.replace(/\s+/g, ' ').slice(0, 200)})`); }
+  }
   // 4. skicka
   await call('PATCH', `/v1/reviewSubmissions/${rs.id}`, { data: { type: 'reviewSubmissions', id: rs.id, attributes: { submitted: true } } });
   console.log(`✓ inskickad till App Review: ${v.attributes.versionString} med bygge ${b.data.attributes.version}`);
