@@ -7,6 +7,9 @@ cd "$(dirname "$0")/.."
 V="${1:-1.0}"
 python tools/fas.py "bygge" "Bygger $V hemma (xtool i WSL) och laddar upp till App Store Connect" > /dev/null || true
 export MSYS_NO_PATHCONV=1
+# WSL-bash tål inte CRLF («set: pipefail: invalid option name», 1.1 15 dec): skripten ska ha LF (.gitattributes),
+# men arbetskopian kan få CRLF av Windows-verktyg. Rensa före bygget.
+sed -i 's/\r$//' ios-linux/*.sh
 wsl.exe -d Ubuntu -- bash /mnt/d/GamesProjects/beacon-beat/ios-linux/bygg.sh beaconbeat "$V"
 node app/tools/asc-testflight.mjs --bundle io.eightbitcat.beaconbeat
 python tools/fas.py "testflight" "Bygget $V ligger i TestFlight (intern grupp, Carl inbjuden)" > /dev/null || true
