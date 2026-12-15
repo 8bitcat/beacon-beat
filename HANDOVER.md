@@ -11,6 +11,7 @@ Den här filen är för nästa session som tar över spelet. Den beskriver hur l
 | Ute i App Store | 1.0 (bygge 2, 14 dec) + självuppdateringar 1.0.1 (dela, Fler spel), 1.0.2 (egen AI-musik i takt) och 1.0.3 (musiken spelas på iPhone, 5c97e93, pushad 15 dec ~22:00) |
 | Hos Apple | 1.1 (bygge 3), inskick 44982a35, AFTER_APPROVAL, med köpen valfjarden + norrsken, Game Center och händelsen Norrskensveckan 2026. WAITING_FOR_REVIEW senast 21:13 15 dec |
 | 1.2 | Bygge 4 VALID i TestFlight (saknar musikrättningen 5c97e93). Bygge 5 = jobb `job-000170` (bygg:124) i byggkön, **PAUSAT** |
+| Server | `beaconbeat.8bitcat.io` (Cloudflare Worker + Durable Object): kompisar, dagens storm, push. `bash tools/server-deploy.sh`, test `node server/test.mjs` |
 
 ## PAUSAT 15 dec 22:25 (tornet/Carl: flytt av mappen till C:)
 
@@ -23,20 +24,10 @@ Stoppat av mig: granskningsvakten för 1.1 (loop på `asc-app.mjs inskick` → `
 3. Starta granskningsvakten för 1.1 igen (inskick 44982a35, var 30:e minut).
 4. När 1.1 är READY_FOR_SALE: `bash tools/skicka-12.sh` (kontrollerar först, kopplar senaste bygget, skickar 1.2 AFTER_APPROVAL).
 5. Köpen lotsen/stormnatten står MISSING_METADATA i asc-korning.log (ingen granskningsbild) – kolla innan 1.2 skickas.
-| Server | `beaconbeat.8bitcat.io` (Cloudflare Worker + Durable Object): kompisar, dagens storm, push. `bash tools/server-deploy.sh`, test `node server/test.mjs` |
+6. Efter godkännandet av 1.2: starta produktsidetestet (`asc/asc-ppo.mjs`), minst 14 dagar.
 
-## Pausad 2026-12-15 22:27 (tornet: flytt till C:) – här fortsätter du
-
-- **Läst i ASC 22:20:** 1.1 (bygge 3) står WAITING_FOR_REVIEW (inskick 44982a35, köpen följer med). 1.0 READY_FOR_SALE.
-  Byggen i ASC: 4 VALID (15 dec 10:15), 3, 2, 1. Kolla att bygge 4 är 1.2-bygget (`node asc/asc-app.mjs koll`),
-  annars bygg 1.2 via byggkön (se «Bygga och skicka in»).
-- **Självuppdatering 1.0.3** (musiken spelas på iPhone, `5c97e93`) är committad och pushad (`4d64d1e`).
-  Nästa 1.0.x ska plocka `ffcbdf3,af51750,5c97e93`.
-- **Nästa steg:** vänta tills 1.1 är READY_FOR_SALE (`bash tools/skicka-12.sh --torr` säger «väntar» till dess), kör sedan
-  `bash tools/skicka-12.sh`. Det skapar 1.2, fyller 15 språk, kopplar bygge och Game Center och skickar in med produktsidetestet.
-  Efter godkännandet startas PPO-testet (`asc/asc-ppo.mjs`), som ska köra i minst 14 dagar.
-- ASC-anrop går via `asc/kvot.mjs`, som följer `_lock/asc-paus.json` och gör högst ett anrop var 3:e sekund.
-- Inga bakgrundsprocesser eller vakter körs från den här sessionen.
+Opushat: commits efter `4d64d1e` (bara HANDOVER.md). Pushen 22:27 nekades eftersom gh stod på carlpalsson.
+Byt till 8bitcat (`/byt-konto`) och kör `git push`.
 
 ## Kodlinjerna
 
