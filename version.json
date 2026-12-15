@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "title": "Egen musik som går i takt",
-  "zip": "app-paket/beaconbeat-1.0.2.zip",
-  "sha256": "afca0b07412fead89d7e2d0c832dd69bf5c5c2e6f684f6e55683c0fbc1176591"
+  "version": "1.0.3",
+  "title": "Musiken spelas nu på iPhone",
+  "zip": "app-paket/beaconbeat-1.0.3.zip",
+  "sha256": "c6bc02d625b452608128c5c00dbfa475b87e5e28b27ca0481cc3ce439db8a4d9"
 }
