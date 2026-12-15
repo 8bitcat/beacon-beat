@@ -41,3 +41,17 @@
 - Slutkollen `bb_takt.py spel` är oförändrad: 90 % av kartans slag ska ligga på ett anslag, och musiken ska vara jämn.
 - Med den nya regeln har alla 9 färdiga låtar minst en godkänd tagning (s2_mistlur 1/4, övriga 2–6). Inga fler
   GPU-tagningar behövs för dem.
+
+## 2026-12-15 15:30 – 1.2: 15 språk och produktsidetest (Carl via tornet 14:00 «Bygg om och skicka in»)
+- **E1–E6 räknas som gjorda i 1.1** (Valfjärden, lanterninen, djuren, köpen, Game Center, Norrskensveckan, Nytt-märket).
+  Tornet godkände det; ingen värld 5 om inte Carl ber om den.
+- **1.1 dras inte tillbaka.** 1.2 skapas i ASC först när 1.1 är ute (en ny version går inte att skapa under granskning).
+- **Samma 15 språk som Jupiter Incident och Moon Dust:** en, sv, da, de, es, fr, id, it, nb, nl, pl, pt (pt-BR), tr, vi, ar (ar-SA).
+- **Arabiska ritas med systemets typsnitt och görs om till 1-bitars pixlar** i stället för ett eget arabiskt pixeltypsnitt
+  (sammanbundna former och läsriktningen sköts av webbläsaren). Skärmarna spegelvänds inte.
+- **Texter som inte får plats kortas** (fit() i js/font.js) och listas av tools/sprakkoll.mjs; sex översättningar kortades
+  för hand (t.ex. lunnefågeln: de «Lund», nl «Duiker», vi «Cổ Rụt»).
+- **PPO-varianten «Whale Fjord first»:** sjökortet över Valfjärden och lanterninen först, mot standardsidans storm först.
+  50 % av besökarna, en-US och sv. Skickas med 1.2 och startas när den är godkänd; minst 14 dagar.
+- **Servernotiserna på 15 språk** driftsattes 16:05 (version e0727728, SERVERTEST GODKÄNT). `npx wrangler` hängde sig
+  14:30–15:50 (D: överbelastad, många wrangler-processer); deploy-skriptet kör nu wrangler-dist/cli.js direkt med timeout.
