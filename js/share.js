@@ -46,13 +46,17 @@ export async function shareResult(r) {
     const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
     const file = new File([blob], 'beaconbeat-storm.png', { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] })) { await navigator.share({ text: msg, files: [file] }); return true; }
-    if (navigator.share) { await navigator.share({ text: msg }); return true; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'beaconbeat-storm.png'; a.click();
-    return true;
+    // utan bild: bara texten och App Store-länken (flerspel8 → delningsrutan, annars kopierad)
+    if (window.flerspel8) return (await window.flerspel8.dela({ id: APP_STORE_ID, text: shareText(r).replace(/\nhttps:\S+$/, ''), titel: 'Beacon Beat' })) !== 'avbruten';
+    return false;
   } catch { return false; }
 }
+// «Bjud in en vän»: koden står i texten och länken går till App Store (aldrig serverns webbsida). Kompisen
+// laddar ner spelet och skriver in koden under Kompisar → Lägg till kompis med kod. `link` används inte längre.
 export async function shareInvite(link, code) {
-  const msg = L(['Keep the light with me in Beacon Beat! My lighthouse code: {0}', 'Håll ljuset med mig i Beacon Beat! Min fyrkod: {0}'], code);
-  const P = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null;
-  try { if (P?.Share) await P.Share.share({ text: msg, url: link }); else if (navigator.share) await navigator.share({ text: msg, url: link }); else await navigator.clipboard?.writeText(msg + ' ' + link); return true; } catch { return false; }
+  const kod = String(code || '').replace(/^(\d{3})(\d{3})$/, '$1 $2');
+  const msg = L(['Keep the light with me in Beacon Beat! My lighthouse code: {0}', 'Håll ljuset med mig i Beacon Beat! Min fyrkod: {0}'], kod);
+  if (window.flerspel8) return (await window.flerspel8.dela({ id: APP_STORE_ID, text: msg, titel: 'Beacon Beat' })) !== 'avbruten';
+  const url = `https://apps.apple.com/app/id${APP_STORE_ID}`;
+  try { if (navigator.share) await navigator.share({ text: msg, url }); else await navigator.clipboard?.writeText(msg + ' ' + url); return true; } catch { return false; }
 }

@@ -670,23 +670,41 @@ M.guide = (c) => {
 };
 
 // ---------- fler spel ----------
+// Listan kommer från appar.8bitcat.io/flerspel (våra spel som är ute i App Store just nu, Apples ikoner) via
+// js/flerspel8.js. Utan nät: den sparade listan, annars MORE i data.js med ikonerna i img/more/<id>.jpg.
 const moreIcons = {};
-function moreIcon(id) { if (!(id in moreIcons)) { const i = new Image(); moreIcons[id] = null; i.onload = () => { moreIcons[id] = i; }; i.src = `img/more/${id}.jpg`; } return moreIcons[id]; }
+function moreIcon(src) { if (!(src in moreIcons)) { const i = new Image(); moreIcons[src] = null; i.crossOrigin = 'anonymous'; i.onload = () => { moreIcons[src] = i; }; i.onerror = () => { moreIcons[src] = false; }; i.src = src; } return moreIcons[src]; }
+const lokalIkon = new Set(MORE.map((g) => g.id));
+const reservLista = () => MORE.filter((g) => g.id !== APP_STORE_ID && (!g.bara || g.bara === LANG))
+  .map((g) => ({ id: g.id, bundle: '', namn: g[LANG] || g.en || g.sv, genre: '', ikon: '', url: `https://apps.apple.com/app/id${g.id}?pt=129555837&ct=beaconbeat-flerspel&mt=8` }));
+const fler = { list: null, hamtad: false };
+function hamtaFler() {
+  if (fler.hamtad) return; fler.hamtad = true;
+  if (!window.flerspel8) { fler.list = reservLista(); return; }
+  window.flerspel8.hamta({ app: 'beaconbeat', bundle: 'io.eightbitcat.beaconbeat', reserv: reservLista() })
+    .then((l) => { fler.list = (l || []).filter((g) => g && String(g.id) !== APP_STORE_ID); })
+    .catch(() => { fler.list = reservLista(); });
+}
 M.more = (c) => {
+  hamtaFler();
   const r = modal(c, 236, 340, L(['More games', 'Fler spel']), G.close);
-  const list = MORE.filter((g) => g.id !== APP_STORE_ID && (!g.bara || g.bara === LANG));
-  const y0 = r.y + para(c, L(['Other games and apps from 8bitcat. A tap opens the App Store.', 'Andra spel och appar från 8bitcat. Ett tryck öppnar App Store.']), r.x + 2, r.y, r.w - 4, { color: PAL.ink3 }) * LINE + 4;
+  const list = fler.list || [];
+  const y0 = r.y + para(c, L(['More games from 8bitcat. A tap opens the App Store.', 'Fler spel från 8bitcat. Ett tryck öppnar App Store.']), r.x + 2, r.y, r.w - 4, { color: PAL.ink3 }) * LINE + 4;
+  if (!fler.list) { para(c, L(['Looking for games …', 'Letar efter spel …']), r.x + 6, y0 + 20, r.w - 12, { color: PAL.ink3, align: 'c' }); return; }
   const rowH = 38, off = scroll(c, 'more', r.x, y0, r.w, r.y + r.h - y0, list.length * rowH);
   list.forEach((g, i) => {
     const yy = y0 + i * rowH - off;
     if (yy < y0 - rowH || yy > r.y + r.h) return;
     panel(c, r.x, yy, r.w - 4, rowH - 4, 'sea', false);
-    const im = moreIcon(g.id);
+    // Apples ikon; utan nät spelets egen kopia om den finns, annars bara den mörka rutan
+    let im = g.ikon ? moreIcon(g.ikon) : null;
+    if (!im && lokalIkon.has(String(g.id))) im = moreIcon(`img/more/${g.id}.jpg`);
     rect(c, r.x + 3, yy + 2, 30, 30, PAL.ink0);
     if (im) { c.save(); c.imageSmoothingEnabled = true; c.drawImage(im, r.x + 4, yy + 3, 28, 28); c.restore(); }
-    para(c, g[LANG] || g.en || g.sv, r.x + 38, yy + 6, r.w - 64, { color: PAL.paper });
+    const rader = para(c, g.namn, r.x + 38, yy + 4, r.w - 64, { color: PAL.paper });
+    if (g.genre && rader < 2) text(c, g.genre, r.x + 38, yy + 4 + LINE, { color: PAL.sea4 });
     icon(c, 'play', r.x + r.w - 24, yy + 9);
-    hit(r.x, yy, r.w - 4, rowH - 4, () => { G.st8('fler_spel_tryck'); openUrl(`https://apps.apple.com/app/id${g.id}?pt=129555837&ct=beaconbeat-flerspel&mt=8`); });
+    hit(r.x, yy, r.w - 4, rowH - 4, () => { G.st8('fler_spel_tryck'); openUrl(g.url || `https://apps.apple.com/app/id${g.id}`); });
   });
   endScroll(c);
 };
