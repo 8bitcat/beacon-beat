@@ -8,7 +8,7 @@
 // Varför: 1.0 är ute i App Store medan main redan har 1.1-koden (nya köp som Apple inte granskat än). Paketet till
 // 1.0-appen får därför bara 1.0-koden + nya audio/music och data/kartor, aldrig main:s js/.
 // 1. git worktree (frånkopplad) på <bas-commit> i ../beacon-beat-ota
-// 2. audio/music/*.m4a och data/kartor/*.json från main kopieras in, VERSION = <version>
+// 2. audio/music, audio/sfx (*.m4a) och data/kartor/*.json från main kopieras in, VERSION = <version>
 // 3. app/paket.mjs i worktree → zip, som flyttas till main:s app-paket/
 // 4. main: version.json {version, title, zip, sha256}, commit, tagg v<version>, push (8bitcat-kontot, token i miljön)
 // 1.1-appen har VERSION 1.1.0 inbyggt och tar bara paket som är nyare (js/appupdate.js nyare()).
@@ -24,7 +24,7 @@ const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio
 if (fs.existsSync(OTA)) git(ROOT, 'worktree', 'remove', '--force', OTA);
 git(ROOT, 'worktree', 'add', '--detach', OTA, BAS);
 for (const sha of PLOCKA) { git(OTA, 'cherry-pick', '-n', sha); console.log(`✓ plockade ${sha}`); }
-for (const [mapp, slut] of UTAN_LJUD ? [] : [['audio/music', '.m4a'], ['data/kartor', '.json']]) {
+for (const [mapp, slut] of UTAN_LJUD ? [] : [['audio/music', '.m4a'], ['audio/sfx', '.m4a'], ['data/kartor', '.json']]) {
   const fran = path.join(ROOT, mapp), till = path.join(OTA, mapp);
   fs.mkdirSync(till, { recursive: true });
   const filer = fs.readdirSync(fran).filter((f) => f.endsWith(slut));
@@ -41,7 +41,7 @@ fs.writeFileSync(path.join(ROOT, 'version.json'), JSON.stringify({ version: V, t
 console.log(`✓ paket ${zip} (${(fs.statSync(path.join(ROOT, zip)).size / 1e6).toFixed(1)} MB) från ${BAS}, sha256 ${sha256.slice(0, 12)}…`);
 if (!(TORR && BEHALL)) git(ROOT, 'worktree', 'remove', '--force', OTA);
 if (TORR) { console.log('TORR: ingen commit och ingen push (version.json och paketet ligger i main)'); process.exit(0); }
-git(ROOT, 'add', 'version.json', zip, ...(UTAN_LJUD ? [] : ['audio/music', 'data/kartor']));
+git(ROOT, 'add', 'version.json', zip, ...(UTAN_LJUD ? [] : ['audio/music', 'audio/sfx', 'data/kartor']));
 git(ROOT, 'commit', '-q', '-m', `chore(release): ${V}${title ? ' – ' + title : ''} (självuppdatering från ${BAS}${PLOCKA.length ? ' + ' + PLOCKA.join(',') : ''})\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`);
 git(ROOT, 'tag', `v${V}`);
 const T = execFileSync('gh', ['auth', 'token', '-u', '8bitcat'], { encoding: 'utf8' }).trim();
