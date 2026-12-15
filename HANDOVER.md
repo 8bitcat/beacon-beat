@@ -41,13 +41,16 @@ Stoppat av mig: granskningsvakten för 1.1 (loop på `asc-app.mjs inskick` → `
 ## Kodlinjerna
 
 - **1.0-linjen** = commit `9bd044d`. Självuppdateringar till 1.0-spelare byggs ALLTID med
-  `node tools/ota-fran.mjs 9bd044d <1.0.x> "titel" --plocka ffcbdf3,af51750[,ny]`.
+  `node tools/ota-fran.mjs 9bd044d <1.0.x> "titel" --plocka ffcbdf3,af51750,5c97e93[,ny]`.
   Kommandot tar 1.0-koden, plockar rättningarna och lägger på main:s ljud och kartor.
   Ta inte `tools/slapp.mjs` för 1.0: main har köp som inte finns i 1.0.
 - **main** = 1.1. Efter att 1.1 är ute byggs självuppdateringar för 1.1 från main med `tools/slapp.mjs` (version 1.1.x).
 - **Rättningar som måste med i varje 1.0.x:**
   - `ffcbdf3`: delningen går via App Store-länken, och «Fler spel» hämtas från appar.8bitcat.io.
   - `af51750`: ingen ton på tysta slag.
+  - `5c97e93`: ljudet laddas på iPhone. Capacitors iOS-filserver svarar på m4a/mp3/wav utan HTTP-status, så fetch
+    ser status 0 och `ok = false`. Utan rättningen blir banorna tysta med bara klick. Webben svarar 200, så
+    proven märker det inte: prova musiken på telefonen.
 
 ## Musiken: AI, i takt
 
