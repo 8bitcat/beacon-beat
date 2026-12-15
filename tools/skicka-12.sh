@@ -9,7 +9,7 @@ steg() { echo; echo "=== $* ==="; }
 steg "kontroller"
 node tools/i18n-nycklar.mjs --koll | tail -n 1
 node tools/butik-texter.mjs koll | tail -n 1
-ute=$(node asc/asc-app.mjs koll 2>/dev/null | grep -E "^  version 1\.1 " || true)
+ute=$(node asc/asc-app.mjs koll 2>&1 | grep -E "^  version 1\.1 " || true)
 echo "1.1: ${ute:-saknas}"
 echo "$ute" | grep -q READY_FOR_SALE || { echo "1.1 är inte ute än – väntar"; exit 2; }
 [ "${1:-}" = "--torr" ] && exit 0

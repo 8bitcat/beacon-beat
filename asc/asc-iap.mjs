@@ -28,13 +28,15 @@ function jwt() {
 }
 const API = 'https://api.appstoreconnect.apple.com';
 // 429 (för många anrop): vänta och försök igen
-async function call(method, p, body) {
+async function call(method, p, body, varv = 0) {
   for (let n = 0; ; n++) {
     const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
     const txt = await r.text();
     if (r.status === 429 && n < 8) { const w = 60 + 30 * n; console.log(`(429, väntar ${w} s)`); await new Promise((res) => setTimeout(res, w * 1000)); continue; }
     let j = null; try { j = JSON.parse(txt); } catch { /* tomt svar */ }
-    if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 700)}`); e.status = r.status; throw e; }
+    // RATE_RETRY: nyckeln delas med andra sessioner – vid 429 vänta och försök igen (högst 10 gånger)
+  if (r.status === 429 && varv < 10) { await new Promise((res) => setTimeout(res, 20000 + varv * 10000)); return call(method, p, body, varv + 1); }
+  if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 700)}`); e.status = r.status; throw e; }
     return j;
   }
 }
