@@ -71,7 +71,9 @@ async function signering(ut) {
   // App ID:ts förmågor styr vad profilen tillåter: push (aps-environment i App.entitlements) och köp i appen.
   // Utan PUSH_NOTIFICATIONS här avvisar Apple bygget med ITMS-90163 (Beacon Beat bygge 1, 13 dec).
   const har = new Set((await alla(`/v1/bundleIds/${bid.id}/bundleIdCapabilities`)).map((c) => c.attributes.capabilityType));
-  for (const typ of ['PUSH_NOTIFICATIONS', 'IN_APP_PURCHASE']) {
+  // GAME_CENTER (1.1): com.apple.developer.game-center i App.entitlements; profiler från före påslagningen blir INVALID
+  // och hoppas över nedan (bara ACTIVE används), så en ny skapas.
+  for (const typ of ['PUSH_NOTIFICATIONS', 'IN_APP_PURCHASE', 'GAME_CENTER']) {
     if (har.has(typ)) continue;
     await call('POST', '/v1/bundleIdCapabilities', { data: { type: 'bundleIdCapabilities', attributes: { capabilityType: typ }, relationships: { bundleId: rel('bundleIds', bid.id) } } });
     console.log(`förmåga påslagen på App ID: ${typ}`);
