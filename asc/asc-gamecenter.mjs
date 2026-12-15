@@ -7,6 +7,7 @@
 //                                                 ritade av tools/gamecenter-bilder.mjs); klara hoppas över, --om byter alla
 //   node asc/asc-gamecenter.mjs koppla <version>  Game Center på appversionen + topplistor/prestationer med i inskicket
 // Id:na här och i js/gamecenter.js måste vara samma. Ett vendorIdentifier kan aldrig återanvändas – byt aldrig namn.
+import { kvotVanta, kvot429 } from './kvot.mjs';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -23,11 +24,11 @@ function jwt() {
 }
 const API = 'https://api.appstoreconnect.apple.com';
 async function call(method, p, body, varv = 0) {
+  await kvotVanta();
   const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text();
   let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
-  // RATE_RETRY: nyckeln delas med andra sessioner – vid 429 vänta och försök igen (högst 10 gånger)
-  if (r.status === 429 && varv < 10) { await new Promise((res) => setTimeout(res, 20000 + varv * 10000)); return call(method, p, body, varv + 1); }
+  if (r.status === 429 && varv < 4) { kvot429('beacon-beat/asc/asc-gamecenter.mjs'); return call(method, p, body, varv + 1); }
   if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 900)}`); e.status = r.status; throw e; }
   return j;
 }

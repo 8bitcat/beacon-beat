@@ -5,6 +5,7 @@
 //   node asc/asc-event.mjs bilder <id> <mapp>    eventkortet (kort.jpg, 1920×1080) och detaljsidan (sida.jpg, 1080×1920)
 //   node asc/asc-event.mjs skicka <id>           skicka händelsen till App Review
 // Bilderna ritas av tools/event-bilder.mjs → app/store/event/<id>/<locale>/.
+import { kvotVanta, kvot429 } from './kvot.mjs';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -20,11 +21,11 @@ function jwt() {
 }
 const API = 'https://api.appstoreconnect.apple.com';
 async function call(method, p, body, varv = 0) {
+  await kvotVanta();
   const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text();
   let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
-  // RATE_RETRY: nyckeln delas med andra sessioner – vid 429 vänta och försök igen (högst 10 gånger)
-  if (r.status === 429 && varv < 10) { await new Promise((res) => setTimeout(res, 20000 + varv * 10000)); return call(method, p, body, varv + 1); }
+  if (r.status === 429 && varv < 4) { kvot429('beacon-beat/asc/asc-event.mjs'); return call(method, p, body, varv + 1); }
   if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 900)}`); e.status = r.status; throw e; }
   return j;
 }

@@ -12,6 +12,7 @@
 //   node asc/asc-app.mjs skicka      Add for Review – körs BARA när Carl sagt till
 //   --bundle <id>   annan app – bara för koll
 // App Privacy är redan satt (stats-server/tools/privacy-statistik.rb io.eightbitcat.beaconbeat lagg-till) efter asc/apple-privacy.rb satt.
+import { kvotVanta, kvot429 } from './kvot.mjs';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -37,10 +38,10 @@ function jwt() {
 }
 const API = 'https://api.appstoreconnect.apple.com';
 async function call(method, p, body, varv = 0) {
+  await kvotVanta();
   const r = await fetch(p.startsWith('http') ? p : API + p, { method, headers: { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* tomt */ }
-  // RATE_RETRY: nyckeln delas med andra sessioner – vid 429 vänta och försök igen (högst 10 gånger)
-  if (r.status === 429 && varv < 10) { await new Promise((res) => setTimeout(res, 20000 + varv * 10000)); return call(method, p, body, varv + 1); }
+  if (r.status === 429 && varv < 4) { kvot429('beacon-beat/asc/asc-app.mjs'); return call(method, p, body, varv + 1); }
   if (!r.ok) { const e = new Error(`${method} ${p} → ${r.status}: ${txt.slice(0, 900)}`); e.status = r.status; throw e; }
   return j;
 }
