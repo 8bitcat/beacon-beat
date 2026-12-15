@@ -1,0 +1,98 @@
+{
+ "appstore": {
+  "namn": "Beacon Beat",
+  "undertitel": "Rytmespil med fyr og storm",
+  "promo": "En storm trækker ind, og skibene kan ikke se klipperne. Blink med fyret i takt med musikken, lods hvert skib hjem, og byg havnen op på Sildeholm.",
+  "beskrivning": "Du er lærling hos Grim, den gnavne gamle fyrpasser på Sildeholm. Når stormen kommer, kan kun musikken i fyret vise skibene vej: Hvert slag, du rammer, bliver til et lysglimt over de sorte bølger.\n\nTRYK, HOLD OG SWIPE I TAKT\nLysende bøjer flyder langs et reb mod redningskransen. Tryk, når de når frem, hold på de blå, og swipe på de røde. Hvert træf blinker med lampen mod et skib, og en lang combo gør lyskeglen stærkere. Misser du for mange, driver et skib ind på klipperne.\n\nRED SKIBENE, BYG HAVNEN\nHver sang lodser en lille flåde gennem stormen. Reddede skibe giver last, og lasten bygger havnen stykke for stykke: en bådebro, et fiskerhus, en hytte, et røgeri, en havnekro, hvor sømændene synger dine sange, helt frem til et rigtigt fyrpasserhus.\n\nØER FULDE AF MUSIK\nSejl over søkortet fra ø til ø. Hver ø har sin egen musik, fra rolige sømandssange på Sildeholm til mørke, buldrende numre i Stormnatten og nordisk folkemusik under nordlyset i Hvalfjorden. Stjerner fra hver sang åbner den næste ø.\n\nSaml lampeglas, der farver lyset, mød dyrene, der bor ved fyret, og dyst i Game Center.\n\nDAGENS STORM\nHver dag en ny storm med den samme sang og de samme bøjer for alle. Sammenlign dine point med vennerne, hold din lampeserie tændt, og hent dagens gave.\n\nFAIR TIMING\nNoderne følger musikkens eget ur, og en kort timingtest i indstillingerne tilpasser spillet til din telefon og dine høretelefoner.\n\nStemningsfuld 16-bit pixelgrafik: et rødt og hvidt fyr på en klippeø, store mørke bølger, skibe som silhuetter i tågen og en fejende lyskegle.\n\nGratis at spille, uden reklamer og uden sporing. Alle øer kan åbnes med stjerner. Frivillige engangskøb åbner øerne hurtigere: Lodsens startpakke, Stormnatten, Hvalfjorden, Nordlyslampen og Fyrmesterens pas.",
+  "nyckelord": "musik,musikspil,beat,takt,tryk,sange,skibe,hav,sømandssang,folkemusik,synth,pixel,retro,havn,fyrtårn",
+  "nytt": "Beacon Beat taler nu 15 sprog!\n• Spil på engelsk, svensk, dansk, tysk, spansk, fransk, indonesisk, italiensk, norsk, nederlandsk, polsk, portugisisk, tyrkisk, vietnamesisk og arabisk.\n• Vælg sprog under Indstillinger. Spillet starter på din telefons sprog.\n• Pixelskriften har fået nye bogstaver til alle sprog.\n• Hvalfjorden, lamperummet og dyrevennerne venter, hvis du ikke har været der endnu."
+ },
+ "iap": {
+  "lotsen": [
+   "Lodsens startpakke",
+   "Tågeskær med det samme og 300 last"
+  ],
+  "stormnatten": [
+   "Stormnatten",
+   "En mørk ø med 6 nye sange"
+  ],
+  "pass": [
+   "Fyrmesterens pas",
+   "Alle øer, nu og senere, dobbelt last"
+  ],
+  "valfjarden": [
+   "Hvalfjorden",
+   "En nordlig ø med 5 nye sange"
+  ],
+  "norrsken": [
+   "Nordlyslampen",
+   "Alle seks lampeglas og nordlyset"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.forsta_lat": [
+   "Første signal",
+   "Spil din første sang ved fyret."
+  ],
+  "beaconbeat.ach.sillholmen": [
+   "Fyrpasser på Sildeholm",
+   "Spil alle sange på Sildeholm."
+  ],
+  "beaconbeat.ach.dimskar": [
+   "Gennem tågen",
+   "Spil alle sange på Tågeskær."
+  ],
+  "beaconbeat.ach.stormnatten": [
+   "Stormens herre",
+   "Spil alle sange i Stormnatten."
+  ],
+  "beaconbeat.ach.valfjarden": [
+   "Fjordkongen",
+   "Spil alle sange i Hvalfjorden."
+  ],
+  "beaconbeat.ach.tre_stjarnor": [
+   "Tre stjerner",
+   "Få tre stjerner på en sang."
+  ],
+  "beaconbeat.ach.lampglas": [
+   "Nordlyslampen",
+   "Saml alle seks lampeglas."
+  ],
+  "beaconbeat.ach.djur": [
+   "Lysets venner",
+   "Få alle fem dyr til at bo ved fyret."
+  ],
+  "beaconbeat.ach.svit7": [
+   "En uge ved lampen",
+   "Spil syv nætter i træk."
+  ],
+  "beaconbeat.ach.hamnen": [
+   "Havnens bygmester",
+   "Byg alle bygninger i havnen."
+  ]
+ },
+ "lb": {
+  "beaconbeat.lb.stjarnor": [
+   "Flest stjerner",
+   " stjerner",
+   " stjerne"
+  ],
+  "beaconbeat.lb.storm": [
+   "Bedste daglige storm",
+   " point",
+   " point"
+  ],
+  "beaconbeat.lb.valfjarden": [
+   "Hvalfjorden",
+   " point",
+   " point"
+  ]
+ },
+ "event": {
+  "norrsken26": [
+   "Nordlysugen",
+   "Ny verden: Hvalfjorden under nordlyset",
+   "Red 20 skibe om dagen i Hvalfjorden for ekstra last. Klar tre dage, og vind Perleglasset til din lampe."
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "appstore": {
+  "namn": "Beacon Beat",
+  "undertitel": "Jogo de ritmo na tempestade",
+  "promo": "Uma tempestade está chegando e os navios não veem as rochas. Pisque o farol no ritmo da música, guie cada navio para casa e construa o porto na Ilha do Arenque.",
+  "beskrivning": "Você é aprendiz de Grim, o velho faroleiro rabugento da Ilha do Arenque. Quando a tempestade chega, só a música do farol pode mostrar o caminho aos navios: cada batida que você acerta vira um clarão de luz sobre as ondas escuras.\n\nTOQUE, SEGURE E DESLIZE NO RITMO\nBoias brilhantes deslizam por uma corda até o salva-vidas. Toque quando elas chegarem, segure as azuis e deslize as vermelhas. Cada acerto faz a lâmpada piscar para um navio, e um combo longo deixa o facho mais forte. Erre demais e um navio vai parar nas rochas.\n\nSALVE OS NAVIOS, CONSTRUA O PORTO\nCada música guia uma pequena frota pela tempestade. Navios salvos trazem carga, e a carga constrói o porto peça por peça: um cais, um galpão de pesca, um chalé, um defumadouro, uma taverna onde os marinheiros cantam suas músicas, até chegar a uma verdadeira casa do faroleiro.\n\nILHAS CHEIAS DE MÚSICA\nNavegue pela carta náutica de ilha em ilha. Cada ilha tem sua própria música, de calmas canções de marinheiro na Ilha do Arenque a faixas sombrias e trovejantes na Noite de Tempestade e folk nórdico sob a aurora boreal no Fiorde das Baleias. As estrelas de cada música abrem a próxima ilha.\n\nColecione vidros que colorem a luz, conheça os animais que vivem perto do farol e dispute no Game Center.\n\nTEMPESTADE DE HOJE\nTodo dia uma nova tempestade, com a mesma música e as mesmas boias para todos. Compare sua pontuação com os amigos, mantenha a sequência do farol acesa e pegue o presente diário.\n\nRITMO JUSTO\nAs notas seguem o relógio da própria música, e um rápido teste de ritmo nos ajustes calibra o jogo para o seu celular e seus fones de ouvido.\n\nPixel art 16 bits cheia de clima: um farol vermelho e branco numa ilha rochosa, grandes ondas escuras, navios como silhuetas na névoa e um facho de luz que varre o mar.\n\nGrátis para jogar, sem anúncios e sem rastreamento. Todas as ilhas podem ser abertas com estrelas. Compras únicas opcionais abrem as ilhas mais cedo: o Pacote inicial do prático, Noite de Tempestade, Fiorde das Baleias, a Lâmpada Boreal e o Passe do Mestre Faroleiro.",
+  "nyckelord": "música,farol,batida,toque,canções,musical,navios,mar,oceano,marinheiro,folk,synth,pixel,retro,porto",
+  "nytt": "Beacon Beat agora fala 15 idiomas!\n• Jogue em inglês, sueco, dinamarquês, alemão, espanhol, francês, indonésio, italiano, norueguês, holandês, polonês, português, turco, vietnamita e árabe.\n• Escolha o idioma em Ajustes. O jogo começa no idioma do seu celular.\n• A fonte pixel ganhou letras novas para todos os idiomas.\n• O Fiorde das Baleias, a sala da lâmpada e os amigos animais esperam por você, se ainda não foi lá."
+ },
+ "iap": {
+  "lotsen": [
+   "Pacote inicial do prático",
+   "Ilhota da Névoa na hora e 300 de carga"
+  ],
+  "stormnatten": [
+   "Noite de Tempestade",
+   "Uma ilha sombria com 6 músicas novas"
+  ],
+  "pass": [
+   "Passe do Mestre Faroleiro",
+   "Todas as ilhas, agora e depois, carga dupla"
+  ],
+  "valfjarden": [
+   "Fiorde das Baleias",
+   "Uma ilha nórdica com 5 músicas novas"
+  ],
+  "norrsken": [
+   "Lâmpada Boreal",
+   "Todos os seis vidros e a luz da aurora"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.forsta_lat": [
+   "Primeiro sinal",
+   "Jogue sua primeira música no farol."
+  ],
+  "beaconbeat.ach.sillholmen": [
+   "Faroleiro da Ilha do Arenque",
+   "Jogue todas as músicas da Ilha do Arenque."
+  ],
+  "beaconbeat.ach.dimskar": [
+   "Através da névoa",
+   "Jogue todas as músicas da Ilhota da Névoa."
+  ],
+  "beaconbeat.ach.stormnatten": [
+   "Senhor da tempestade",
+   "Jogue todas as músicas de Noite de Tempestade."
+  ],
+  "beaconbeat.ach.valfjarden": [
+   "Rei do fiorde",
+   "Jogue todas as músicas do Fiorde das Baleias."
+  ],
+  "beaconbeat.ach.tre_stjarnor": [
+   "Três estrelas",
+   "Ganhe três estrelas em uma música."
+  ],
+  "beaconbeat.ach.lampglas": [
+   "Lâmpada Boreal",
+   "Junte todos os seis vidros da lâmpada."
+  ],
+  "beaconbeat.ach.djur": [
+   "Amigos da luz",
+   "Tenha os cinco animais morando perto do farol."
+  ],
+  "beaconbeat.ach.svit7": [
+   "Uma semana na lâmpada",
+   "Jogue sete noites seguidas."
+  ],
+  "beaconbeat.ach.hamnen": [
+   "Construtor do porto",
+   "Construa todos os prédios do porto."
+  ]
+ },
+ "lb": {
+  "beaconbeat.lb.stjarnor": [
+   "Mais estrelas",
+   " estrelas",
+   " estrela"
+  ],
+  "beaconbeat.lb.storm": [
+   "Melhor tempestade diária",
+   " pontos",
+   " ponto"
+  ],
+  "beaconbeat.lb.valfjarden": [
+   "Fiorde das Baleias",
+   " pontos",
+   " ponto"
+  ]
+ },
+ "event": {
+  "norrsken26": [
+   "Semana da Aurora",
+   "Novo mundo: Fiorde das Baleias sob a aurora",
+   "Salve 20 navios por dia no Fiorde das Baleias e ganhe carga extra. Complete três dias e ganhe o Vidro pérola."
+  ]
+ }
+}

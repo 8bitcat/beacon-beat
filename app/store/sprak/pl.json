@@ -1,0 +1,98 @@
+{
+ "appstore": {
+  "namn": "Beacon Beat",
+  "undertitel": "Gra rytmiczna: latarnia, burza",
+  "promo": "Nadciąga burza, a statki nie widzą skał. Błyskaj latarnią w rytm muzyki, prowadź każdy statek do domu i rozbuduj port na Śledziowej Wyspie.",
+  "beskrivning": "Jesteś uczniem Grima, zrzędliwego starego latarnika ze Śledziowej Wyspy. Gdy nadchodzi burza, tylko muzyka w latarni może wskazać statkom drogę: każde trafione uderzenie zmienia się w błysk światła nad czarnymi falami.\n\nSTUKAJ, PRZYTRZYMUJ I PRZESUWAJ W RYTM\nŚwiecące boje płyną po linie w stronę koła ratunkowego. Stuknij, gdy dopłyną, przytrzymaj niebieskie, przesuń czerwone. Każde trafienie błyska lampą w stronę statku, a długie combo wzmacnia snop światła. Za dużo pudeł i statek rozbije się o skały.\n\nRATUJ STATKI, BUDUJ PORT\nKażdy utwór prowadzi małą flotę przez burzę. Uratowane statki przywożą ładunek, a ładunek buduje port kawałek po kawałku: pomost, szopę rybacką, chatę, wędzarnię, karczmę, w której żeglarze śpiewają twoje piosenki, aż po prawdziwy dom latarnika.\n\nWYSPY PEŁNE MUZYKI\nPłyń po mapie morskiej od wyspy do wyspy. Każda wyspa ma własną muzykę: od spokojnych szant na Śledziowej Wyspie, przez mroczne, grzmiące utwory w Burzowej Nocy, po nordycki folk pod zorzą w Fiordzie Wielorybów. Gwiazdki z każdego utworu otwierają kolejną wyspę.\n\nZbieraj szkła lampy, które barwią światło, poznaj zwierzęta mieszkające przy latarni i rywalizuj w Game Center.\n\nDZISIEJSZA BURZA\nCodziennie nowa burza z tym samym utworem i tymi samymi bojami dla wszystkich. Porównaj wynik ze znajomymi, podtrzymuj serię lampy i odbierz codzienny prezent.\n\nUCZCIWY RYTM\nNuty podążają za zegarem samej muzyki, a krótki test rytmu w ustawieniach dopasowuje grę do twojego telefonu i słuchawek.\n\nKlimatyczna grafika pixel art w stylu 16-bit: czerwono-biała latarnia na skalistej wyspie, wielkie ciemne fale, sylwetki statków we mgle i snop światła omiatający morze.\n\nGra jest darmowa, bez reklam i bez śledzenia. Każdą wyspę można otworzyć gwiazdkami. Opcjonalne jednorazowe zakupy otwierają wyspy szybciej: Zestaw startowy pilota, Burzowa Noc, Fiord Wielorybów, Lampa zorzy i Przepustka latarnika.",
+  "nyckelord": "muzyka,rytm,beat,piosenki,stukanie,statki,morze,ocean,szanty,folk,synth,pixel,retro,port,latarnik",
+  "nytt": "Beacon Beat mówi teraz w 15 językach!\n• Graj po angielsku, szwedzku, duńsku, niemiecku, hiszpańsku, francusku, indonezyjsku, włosku, norwesku, niderlandzku, polsku, portugalsku, turecku, wietnamsku i arabsku.\n• Wybierz język w Ustawieniach. Gra uruchamia się w języku twojego telefonu.\n• Pikselowa czcionka ma nowe litery dla każdego języka.\n• Fiord Wielorybów, laterna i zwierzęcy przyjaciele czekają, jeśli jeszcze cię tam nie było."
+ },
+ "iap": {
+  "lotsen": [
+   "Zestaw startowy pilota",
+   "Mglista Skała od razu i 300 ładunku"
+  ],
+  "stormnatten": [
+   "Burzowa Noc",
+   "Mroczna wyspa z 6 nowymi utworami"
+  ],
+  "pass": [
+   "Przepustka latarnika",
+   "Każda wyspa, teraz i potem, podwójny ładunek"
+  ],
+  "valfjarden": [
+   "Fiord Wielorybów",
+   "Północna wyspa z 5 nowymi utworami"
+  ],
+  "norrsken": [
+   "Lampa zorzy",
+   "Sześć szkieł lampy i światło zorzy"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.forsta_lat": [
+   "Pierwszy sygnał",
+   "Zagraj swój pierwszy utwór przy latarni."
+  ],
+  "beaconbeat.ach.sillholmen": [
+   "Strażnik Śledziowej Wyspy",
+   "Zagraj wszystkie utwory na Śledziowej Wyspie."
+  ],
+  "beaconbeat.ach.dimskar": [
+   "Przez mgłę",
+   "Zagraj wszystkie utwory na Mglistej Skale."
+  ],
+  "beaconbeat.ach.stormnatten": [
+   "Pan burzy",
+   "Zagraj wszystkie utwory w Burzowej Nocy."
+  ],
+  "beaconbeat.ach.valfjarden": [
+   "Król fiordu",
+   "Zagraj wszystkie utwory w Fiordzie Wielorybów."
+  ],
+  "beaconbeat.ach.tre_stjarnor": [
+   "Trzy gwiazdki",
+   "Zdobądź trzy gwiazdki w jednym utworze."
+  ],
+  "beaconbeat.ach.lampglas": [
+   "Lampa zorzy",
+   "Zbierz komplet sześciu szkieł lampy."
+  ],
+  "beaconbeat.ach.djur": [
+   "Przyjaciele światła",
+   "Spraw, by każde z pięciu zwierząt zamieszkało przy latarni."
+  ],
+  "beaconbeat.ach.svit7": [
+   "Tydzień przy lampie",
+   "Zagraj siedem nocy z rzędu."
+  ],
+  "beaconbeat.ach.hamnen": [
+   "Budowniczy portu",
+   "Zbuduj wszystkie budynki w porcie."
+  ]
+ },
+ "lb": {
+  "beaconbeat.lb.stjarnor": [
+   "Najwięcej gwiazdek",
+   " gw.",
+   " gwiazdka"
+  ],
+  "beaconbeat.lb.storm": [
+   "Najlepsza dzienna burza",
+   " pkt",
+   " pkt"
+  ],
+  "beaconbeat.lb.valfjarden": [
+   "Fiord Wielorybów",
+   " pkt",
+   " pkt"
+  ]
+ },
+ "event": {
+  "norrsken26": [
+   "Tydzień zorzy",
+   "Nowy świat: Fiord Wielorybów pod zorzą",
+   "Ratuj 20 statków dziennie w Fiordzie Wielorybów, by zdobyć dodatkowy ładunek. Ukończ trzy dni i odbierz Perłowe szkło."
+  ]
+ }
+}

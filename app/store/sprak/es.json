@@ -1,0 +1,98 @@
+{
+ "appstore": {
+  "namn": "Beacon Beat",
+  "undertitel": "Juego musical: faro y tormenta",
+  "promo": "Se acerca una tormenta y los barcos no ven las rocas. Haz destellar el faro al ritmo de la música, guía cada barco a casa y construye el puerto en la Isla del Arenque.",
+  "beskrivning": "Eres el aprendiz de Grim, el viejo farero gruñón de la Isla del Arenque. Cuando llega la tormenta, solo la música del faro puede mostrar el camino a los barcos: cada golpe que aciertas se convierte en un destello de luz sobre las olas negras.\n\nTOCA, MANTÉN Y DESLIZA AL RITMO\nBoyas luminosas avanzan por una cuerda hacia el salvavidas. Toca cuando lleguen, mantén las azules y desliza las rojas. Cada acierto hace destellar la lámpara hacia un barco, y un combo largo hace el haz más fuerte. Si fallas demasiadas, un barco acaba contra las rocas.\n\nSALVA LOS BARCOS, CONSTRUYE EL PUERTO\nCada canción guía una pequeña flota a través de la tormenta. Los barcos salvados traen carga, y la carga construye el puerto pieza a pieza: un muelle, una caseta de pesca, una casita, un ahumadero, una taberna donde los marineros cantan tus canciones, hasta llegar a una auténtica casa del farero.\n\nISLAS LLENAS DE MÚSICA\nNavega por la carta náutica de isla en isla. Cada isla tiene su propia música, desde tranquilas canciones marineras en la Isla del Arenque hasta temas oscuros y atronadores en Noche de Tormenta y folk nórdico bajo la aurora boreal en el Fiordo de las Ballenas. Las estrellas de cada canción abren la siguiente isla.\n\nColecciona cristales que tiñen de color la luz, conoce a los animales que viven junto al faro y compite en Game Center.\n\nLA TORMENTA DE HOY\nCada día, una tormenta nueva con la misma canción y las mismas boyas para todos. Compara tu puntuación con tus amigos, mantén viva la racha del faro y recoge el regalo diario.\n\nRITMO JUSTO\nLas notas siguen el reloj de la propia música, y una breve prueba de ritmo en los ajustes adapta el juego a tu móvil y a tus auriculares.\n\nPixel art de 16 bits lleno de ambiente: un faro rojo y blanco en una isla rocosa, grandes olas oscuras, barcos como siluetas en la niebla y un haz de luz que barre el mar.\n\nGratis, sin anuncios y sin rastreo. Todas las islas se pueden abrir con estrellas. Las compras únicas opcionales abren las islas antes: el Pack inicial del práctico, Noche de Tormenta, el Fiordo de las Ballenas, la Lámpara Boreal y el Pase del Maestro Farero.",
+  "nyckelord": "ritmo,música,canciones,tocar,beat,barcos,mar,océano,marinero,folk,synth,pixel,retro,puerto,arcade",
+  "nytt": "¡Beacon Beat ya habla 15 idiomas!\n• Juega en inglés, sueco, danés, alemán, español, francés, indonesio, italiano, noruego, neerlandés, polaco, portugués, turco, vietnamita y árabe.\n• Elige tu idioma en Ajustes. El juego empieza en el idioma de tu móvil.\n• La fuente pixel tiene letras nuevas para cada idioma.\n• El Fiordo de las Ballenas, la sala de la lámpara y los animales amigos te esperan si aún no has ido."
+ },
+ "iap": {
+  "lotsen": [
+   "Pack inicial del práctico",
+   "Islote de la Niebla ya mismo y 300 de carga"
+  ],
+  "stormnatten": [
+   "Noche de Tormenta",
+   "Una isla oscura con 6 canciones nuevas"
+  ],
+  "pass": [
+   "Pase del Maestro Farero",
+   "Todas las islas, hoy y mañana, carga doble"
+  ],
+  "valfjarden": [
+   "Fiordo de las Ballenas",
+   "Una isla nórdica con 5 canciones nuevas"
+  ],
+  "norrsken": [
+   "Lámpara Boreal",
+   "Los seis cristales y la luz de la aurora"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.forsta_lat": [
+   "Primera señal",
+   "Juega tu primera canción en el faro."
+  ],
+  "beaconbeat.ach.sillholmen": [
+   "Farero de la Isla del Arenque",
+   "Juega todas las canciones de la Isla del Arenque."
+  ],
+  "beaconbeat.ach.dimskar": [
+   "A través de la niebla",
+   "Juega todas las canciones del Islote de la Niebla."
+  ],
+  "beaconbeat.ach.stormnatten": [
+   "Señor de la tormenta",
+   "Juega todas las canciones de Noche de Tormenta."
+  ],
+  "beaconbeat.ach.valfjarden": [
+   "Rey del fiordo",
+   "Juega todas las canciones del Fiordo de las Ballenas."
+  ],
+  "beaconbeat.ach.tre_stjarnor": [
+   "Tres estrellas",
+   "Consigue tres estrellas en una canción."
+  ],
+  "beaconbeat.ach.lampglas": [
+   "Lámpara Boreal",
+   "Reúne los seis cristales de la lámpara."
+  ],
+  "beaconbeat.ach.djur": [
+   "Amigos de la luz",
+   "Consigue que los cinco animales vivan junto al faro."
+  ],
+  "beaconbeat.ach.svit7": [
+   "Una semana en la lámpara",
+   "Juega siete noches seguidas."
+  ],
+  "beaconbeat.ach.hamnen": [
+   "Constructor del puerto",
+   "Construye todos los edificios del puerto."
+  ]
+ },
+ "lb": {
+  "beaconbeat.lb.stjarnor": [
+   "Más estrellas",
+   " estrellas",
+   " estrella"
+  ],
+  "beaconbeat.lb.storm": [
+   "Mejor tormenta diaria",
+   " puntos",
+   " punto"
+  ],
+  "beaconbeat.lb.valfjarden": [
+   "Fiordo de las Ballenas",
+   " puntos",
+   " punto"
+  ]
+ },
+ "event": {
+  "norrsken26": [
+   "Semana de la Aurora",
+   "Nuevo: Fiordo de las Ballenas bajo la aurora",
+   "Salva 20 barcos al día en el Fiordo de las Ballenas y gana carga extra. Completa tres días y gana el Cristal perla."
+  ]
+ }
+}

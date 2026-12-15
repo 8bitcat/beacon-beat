@@ -37,12 +37,39 @@ const TEXT = {
   van: {
     en: (n, t) => `${n} got ${t} ${t === 1 ? 'star' : 'stars'} in today's storm. Your turn at the lamp!`,
     sv: (n, t) => `${n} fick ${t} ${t === 1 ? 'stjärna' : 'stjärnor'} i dagens storm. Din tur vid lampan!`,
+    da: (n, t) => `${n} fik ${t} ${t === 1 ? 'stjerne' : 'stjerner'} i dagens storm. Din tur ved lampen!`,
+    de: (n, t) => `${n} hat ${t} ${t === 1 ? 'Stern' : 'Sterne'} im heutigen Sturm geholt. Du bist dran an der Lampe!`,
+    es: (n, t) => `${n} consiguió ${t} ${t === 1 ? 'estrella' : 'estrellas'} en la tormenta de hoy. ¡Te toca en la lámpara!`,
+    fr: (n, t) => `${n} a obtenu ${t} ${t === 1 ? 'étoile' : 'étoiles'} dans la tempête du jour. À toi de jouer à la lampe !`,
+    id: (n, t) => `${n} dapat ${t} bintang di badai hari ini. Giliranmu di lampu!`,
+    it: (n, t) => `${n} ha preso ${t} ${t === 1 ? 'stella' : 'stelle'} nella tempesta di oggi. Tocca a te alla lampada!`,
+    nb: (n, t) => `${n} fikk ${t} ${t === 1 ? 'stjerne' : 'stjerner'} i dagens storm. Din tur ved lampen!`,
+    nl: (n, t) => `${n} haalde ${t} ${t === 1 ? 'ster' : 'sterren'} in de storm van vandaag. Jouw beurt bij de lamp!`,
+    pl: (n, t) => `${n}: ${t} ${((t) => t === 1 ? 'gwiazdkę' : [2, 3, 4].includes(t % 10) && ![12, 13, 14].includes(t % 100) ? 'gwiazdki' : 'gwiazdek')(t)} w dzisiejszej burzy. Twoja kolej przy lampie!`,
+    pt: (n, t) => `${n} ganhou ${t} ${t === 1 ? 'estrela' : 'estrelas'} na tempestade de hoje. Sua vez na lâmpada!`,
+    tr: (n, t) => `${n} bugünkü fırtınada ${t} yıldız aldı. Lambada sıra sende!`,
+    vi: (n, t) => `${n} đã đạt ${t} sao trong cơn bão hôm nay. Đến lượt bạn bên ngọn đèn!`,
+    ar: (n, t) => `حصل ${n} على ${t} من النجوم في عاصفة اليوم. حان دورك عند المصباح!`,
   },
   tillbaka: {
     en: () => 'New world open! Whale Fjord waits under the northern lights, and the lighthouse needs you.',
     sv: () => 'Ny värld öppen! Valfjärden väntar under norrskenet, och fyren behöver dig.',
+    da: () => "Ny verden åben! Hvalfjorden venter under nordlyset. Grim holder lampen tændt.",
+    de: () => "Neue Welt offen! Der Walfjord wartet unter dem Nordlicht. Grim lässt die Lampe brennen.",
+    es: () => "¡Nuevo mundo abierto! El Fiordo de las Ballenas espera bajo la aurora boreal. Grim mantiene la lámpara encendida.",
+    fr: () => "Nouveau monde ouvert ! Le Fjord des Baleines t'attend sous l'aurore boréale. Grim garde la lampe allumée.",
+    id: () => "Dunia baru terbuka! Fjord Paus menunggu di bawah cahaya utara. Grim menjaga lampu tetap menyala.",
+    it: () => "Nuovo mondo aperto! Il Fiordo delle Balene ti aspetta sotto l'aurora boreale. Grim tiene accesa la lampada.",
+    nb: () => "Ny verden åpen! Hvalfjorden venter under nordlyset. Grim holder lampen tent.",
+    nl: () => "Nieuwe wereld open! De Walvisfjord wacht onder het noorderlicht. Grim houdt de lamp aan.",
+    pl: () => "Nowy świat otwarty! Fiord Wielorybów czeka pod zorzą. Grim pilnuje lampy.",
+    pt: () => "Novo mundo liberado! O Fiorde das Baleias espera sob a aurora boreal. Grim mantém a lâmpada acesa.",
+    tr: () => "Yeni dünya açıldı! Balina Fiyordu kuzey ışıklarının altında bekliyor. Grim lambayı yanık tutuyor.",
+    vi: () => "Thế giới mới đã mở! Vịnh Cá Voi chờ dưới cực quang. Grim đang giữ đèn sáng.",
+    ar: () => "عالم جديد مفتوح! مضيق الحيتان ينتظر تحت الشفق القطبي. غريم يبقي المصباح مضاء.",
   },
 };
+const SPRAK = Object.keys(TEXT.van); // de 15 språken (spelet skickar sitt språk vid /reg)
 const text = (typ, sprak, ...a) => (TEXT[typ][sprak] || TEXT[typ].en)(...a);
 
 // ---------- tvätt av indata ----------
@@ -195,7 +222,7 @@ export default {
     if (sok === '/reg') {
       const p = {
         namn: d.namn == null ? null : namnRen(d.namn) || null,
-        sprak: d.sprak == null ? null : String(d.sprak).toLowerCase().startsWith('sv') ? 'sv' : 'en',
+        sprak: d.sprak == null ? null : SPRAK.includes(String(d.sprak).toLowerCase().slice(0, 2)) ? String(d.sprak).toLowerCase().slice(0, 2) : 'en',
         tz: d.tz == null ? null : tzRen(d.tz),
         rang: d.rang == null ? null : rangRen(d.rang),
         streak: d.streak == null ? null : heltal(d.streak, 0, 99999),

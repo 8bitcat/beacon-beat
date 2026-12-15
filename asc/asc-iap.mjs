@@ -12,6 +12,7 @@ import fs from 'fs';
 import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { nyaSprak, ASC_LOC } from './sprak.mjs';
 
 const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR, '..', 'app', 'store');
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846888541';   // Beacon Beat
@@ -55,6 +56,8 @@ const PRODUKTER = [
   { sku: PFX + 'norrsken', typ: 'NON_CONSUMABLE', kr: 22, bild: 'granskning-11.jpg', review: 'New in 1.1. Open the shop with the Shop button at the bottom of the sea chart and scroll down to Northern Lights Lamp (marked NEW). It is cosmetic only: it gives all six lamp glasses (they colour the lighthouse beam, chosen in the Lamp tab) and the shifting northern lights colour. All of them can also be collected by playing. Restore purchases is in the shop and in the settings.', loc: {
     'en-US': ['Northern Lights Lamp', 'All six lamp glasses and the aurora light'], sv: ['Norrskenslampan', 'Alla sex lampglas och norrskensljuset'] } },
 ];
+// 1.2: de 13 övriga språken ur app/store/sprak/<spelspråk>.json
+for (const [l, T] of Object.entries(nyaSprak())) for (const P of PRODUKTER) { const t = T.iap?.[P.sku.slice(PFX.length)]; if (t) P.loc[ASC_LOC[l]] = t; }
 for (const P of PRODUKTER) {
   P.namn = P.loc['en-US'][0];   // referensnamnet i App Store Connect
   for (const [l, [n, d]] of Object.entries(P.loc)) if (!n || !d || n.length > 30 || d.length > 45) throw new Error(`fel längd (${P.sku} ${l}): "${n}" ${n?.length}/30, "${d}" ${d?.length}/45`);

@@ -1,0 +1,98 @@
+{
+ "appstore": {
+  "namn": "Beacon Beat",
+  "undertitel": "Jeu de rythme dans la tempête",
+  "promo": "Une tempête approche et les navires ne voient plus les rochers. Fais clignoter le phare en rythme, guide chaque navire au port et bâtis l'Île-aux-Harengs.",
+  "beskrivning": "Tu es l'apprenti de Grim, le vieux gardien de phare bougon de l'Île-aux-Harengs. Quand la tempête arrive, seule la musique du phare peut montrer la route aux navires : chaque note réussie devient un éclair de lumière sur les vagues noires.\n\nTOUCHE, MAINTIENS ET GLISSE EN RYTHME\nDes bouées lumineuses glissent le long d'une corde vers la bouée de sauvetage. Touche quand elles arrivent, maintiens les bleues, glisse sur les rouges. Chaque coup réussi fait clignoter la lampe vers un navire, et un long combo renforce le faisceau. Rate trop de notes et un navire dérive vers les rochers.\n\nSAUVE LES NAVIRES, BÂTIS LE PORT\nChaque chanson guide une petite flotte à travers la tempête. Les navires sauvés rapportent de la cargaison, et la cargaison bâtit le port pièce par pièce : un ponton, une cabane de pêche, une chaumière, un fumoir, une auberge où les marins chantent tes chansons, jusqu'à une vraie maison du gardien.\n\nDES ÎLES PLEINES DE MUSIQUE\nNavigue sur la carte marine d'île en île. Chaque île a sa propre musique : des chants de marins paisibles sur l'Île-aux-Harengs, des morceaux sombres et grondants dans la Nuit de tempête, du folk nordique sous l'aurore boréale au Fjord des Baleines. Les étoiles gagnées sur chaque chanson ouvrent l'île suivante.\n\nCollectionne des verres de lampe qui colorent la lumière, accueille les animaux qui vivent près du phare et défie les autres joueurs dans Game Center.\n\nLA TEMPÊTE DU JOUR\nChaque jour, une nouvelle tempête avec la même chanson et les mêmes bouées pour tous. Compare ton score avec tes amis, garde ta série allumée et prends le cadeau du jour.\n\nUN RYTHME JUSTE\nLes notes suivent l'horloge de la musique elle-même, et un court test de synchro dans les réglages adapte le jeu à ton téléphone et à tes écouteurs.\n\nUn pixel art 16 bits plein d'atmosphère : un phare rouge et blanc sur une île rocheuse, de grandes vagues sombres, des navires en silhouette dans le brouillard et un faisceau de lumière qui balaie la mer.\n\nGratuit, sans publicité et sans pistage. Chaque île peut s'ouvrir avec des étoiles. Des achats uniques facultatifs ouvrent les îles plus tôt : le Pack de départ du pilote, la Nuit de tempête, le Fjord des Baleines, la Lampe aurore boréale et le Pass du maître du phare.",
+  "nyckelord": "musique,phare,tap,tempo,chanson,bateaux,navires,mer,océan,marin,folk,synth,pixel,rétro,port,gardien",
+  "nytt": "Beacon Beat parle désormais 15 langues !\n• Joue en anglais, suédois, danois, allemand, espagnol, français, indonésien, italien, norvégien, néerlandais, polonais, portugais, turc, vietnamien et arabe.\n• Choisis ta langue dans Réglages. Le jeu démarre dans la langue de ton téléphone.\n• La police pixel a de nouvelles lettres pour chaque langue.\n• Le Fjord des Baleines, la lanterne et les amis du phare t'attendent si tu n'y es pas encore allé."
+ },
+ "iap": {
+  "lotsen": [
+   "Pack de départ du pilote",
+   "Récif des Brumes ouvert et 300 de cargaison"
+  ],
+  "stormnatten": [
+   "Nuit de tempête",
+   "Une île sombre avec 6 nouvelles chansons"
+  ],
+  "pass": [
+   "Pass du maître du phare",
+   "Toutes les îles, même futures, cargaison x2"
+  ],
+  "valfjarden": [
+   "Fjord des Baleines",
+   "Une île du Nord avec 5 nouvelles chansons"
+  ],
+  "norrsken": [
+   "Lampe aurore boréale",
+   "Les six verres et la lumière de l'aurore"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.forsta_lat": [
+   "Premier signal",
+   "Joue ta première chanson au phare."
+  ],
+  "beaconbeat.ach.sillholmen": [
+   "Gardien de l'Île-aux-Harengs",
+   "Joue toutes les chansons de l'Île-aux-Harengs."
+  ],
+  "beaconbeat.ach.dimskar": [
+   "À travers le brouillard",
+   "Joue toutes les chansons du Récif des Brumes."
+  ],
+  "beaconbeat.ach.stormnatten": [
+   "Maître de la tempête",
+   "Joue toutes les chansons de la Nuit de tempête."
+  ],
+  "beaconbeat.ach.valfjarden": [
+   "Roi du fjord",
+   "Joue toutes les chansons du Fjord des Baleines."
+  ],
+  "beaconbeat.ach.tre_stjarnor": [
+   "Trois étoiles",
+   "Obtiens trois étoiles sur une chanson."
+  ],
+  "beaconbeat.ach.lampglas": [
+   "Lampe aurore boréale",
+   "Récolte les six verres de lampe."
+  ],
+  "beaconbeat.ach.djur": [
+   "Amis de la lumière",
+   "Accueille les cinq animaux près du phare."
+  ],
+  "beaconbeat.ach.svit7": [
+   "Une semaine à la lampe",
+   "Joue sept nuits de suite."
+  ],
+  "beaconbeat.ach.hamnen": [
+   "Bâtisseur du port",
+   "Construis tous les bâtiments du port."
+  ]
+ },
+ "lb": {
+  "beaconbeat.lb.stjarnor": [
+   "Le plus d'étoiles",
+   " étoiles",
+   " étoile"
+  ],
+  "beaconbeat.lb.storm": [
+   "Meilleure tempête du jour",
+   " points",
+   " point"
+  ],
+  "beaconbeat.lb.valfjarden": [
+   "Fjord des Baleines",
+   " points",
+   " point"
+  ]
+ },
+ "event": {
+  "norrsken26": [
+   "Semaine des aurores",
+   "Nouveau monde : Fjord des Baleines sous l'aurore",
+   "Sauve 20 navires par jour au Fjord des Baleines pour plus de cargaison. Réussis trois jours et gagne le Verre nacré."
+  ]
+ }
+}

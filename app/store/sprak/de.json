@@ -1,0 +1,98 @@
+{
+ "appstore": {
+  "namn": "Beacon Beat",
+  "undertitel": "Rhythmusspiel mit Leuchtturm",
+  "promo": "Ein Sturm zieht auf, und die Schiffe sehen die Klippen nicht. Lass den Leuchtturm im Takt der Musik blinken, lotse jedes Schiff heim und bau den Hafen auf Heringsholm.",
+  "beskrivning": "Du bist Lehrling bei Grim, dem grummeligen alten Leuchtturmwärter auf Heringsholm. Wenn der Sturm kommt, kann nur die Musik im Leuchtturm den Schiffen den Weg zeigen: Jeder Schlag, den du triffst, wird zu einem Lichtsignal über den schwarzen Wellen.\n\nTIPPEN, HALTEN UND WISCHEN IM TAKT\nLeuchtende Bojen treiben an einem Seil zum Rettungsring. Tippe, wenn sie ankommen, halte die blauen und wische bei den roten. Jeder Treffer lässt die Lampe zu einem Schiff hin blinken, und eine lange Combo macht den Lichtstrahl stärker. Verpasst du zu viele, treibt ein Schiff auf die Klippen.\n\nRETTE DIE SCHIFFE, BAU DEN HAFEN\nJedes Lied lotst eine kleine Flotte durch den Sturm. Gerettete Schiffe bringen Fracht, und mit der Fracht wächst der Hafen Stück für Stück: ein Steg, eine Fischerhütte, ein Häuschen, eine Räucherei, eine Hafenkneipe, in der die Seeleute deine Lieder singen, bis hin zu einem richtigen Wärterhaus.\n\nINSELN VOLLER MUSIK\nSegle über die Seekarte von Insel zu Insel. Jede Insel hat ihre eigene Musik, von ruhigen Seemannsliedern auf Heringsholm über düstere, donnernde Stücke in der Sturmnacht bis zu nordischer Volksmusik unter dem Nordlicht im Walfjord. Sterne aus jedem Lied öffnen die nächste Insel.\n\nSammle Lampengläser, die das Licht färben, lerne die Tiere kennen, die am Leuchtturm wohnen, und tritt im Game Center an.\n\nDER TAGESSTURM\nJeden Tag ein neuer Sturm mit demselben Lied und denselben Bojen für alle. Vergleiche deine Punkte mit Freunden, lass deine Lampenserie weiter brennen und hol dir das Tagesgeschenk.\n\nFAIRES TIMING\nDie Noten folgen der eigenen Uhr der Musik, und ein kurzer Timing-Test in den Einstellungen stimmt das Spiel auf dein Handy und deine Kopfhörer ab.\n\nStimmungsvolle 16-Bit-Pixelgrafik: ein rot-weißer Leuchtturm auf einer Felseninsel, hohe dunkle Wellen, Schiffe als Silhouetten im Nebel und ein kreisender Lichtstrahl.\n\nKostenlos spielbar, ohne Werbung und ohne Tracking. Jede Insel lässt sich mit Sternen öffnen. Freiwillige Einmalkäufe öffnen die Inseln früher: das Lotsen-Startpaket, die Sturmnacht, der Walfjord, die Nordlichtlampe und der Leuchtturmmeister-Pass.",
+  "nyckelord": "musik,musikspiel,beat,tippen,lieder,schiffe,meer,seemannslied,folk,synth,pixel,retro,hafen,sturm",
+  "nytt": "Beacon Beat spricht jetzt 15 Sprachen!\n• Spiele auf Englisch, Schwedisch, Dänisch, Deutsch, Spanisch, Französisch, Indonesisch, Italienisch, Norwegisch, Niederländisch, Polnisch, Portugiesisch, Türkisch, Vietnamesisch und Arabisch.\n• Wähle deine Sprache unter Einstellungen. Das Spiel startet in der Sprache deines Handys.\n• Die Pixelschrift hat neue Buchstaben für jede Sprache.\n• Der Walfjord, der Lampenraum und die Tierfreunde warten auf dich, falls du noch nicht dort warst."
+ },
+ "iap": {
+  "lotsen": [
+   "Lotsen-Startpaket",
+   "Sofort zur Nebelschäre und 300 Fracht"
+  ],
+  "stormnatten": [
+   "Sturmnacht",
+   "Eine dunkle Insel mit 6 neuen Liedern"
+  ],
+  "pass": [
+   "Leuchtturmmeister-Pass",
+   "Jede Insel, jetzt und später, doppelte Fracht"
+  ],
+  "valfjarden": [
+   "Walfjord",
+   "Eine nördliche Insel mit 5 neuen Liedern"
+  ],
+  "norrsken": [
+   "Nordlichtlampe",
+   "Alle sechs Lampengläser und das Nordlicht"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.forsta_lat": [
+   "Erstes Signal",
+   "Spiele dein erstes Lied am Leuchtturm."
+  ],
+  "beaconbeat.ach.sillholmen": [
+   "Wärter von Heringsholm",
+   "Spiele jedes Lied auf Heringsholm."
+  ],
+  "beaconbeat.ach.dimskar": [
+   "Durch den Nebel",
+   "Spiele jedes Lied auf der Nebelschäre."
+  ],
+  "beaconbeat.ach.stormnatten": [
+   "Herr des Sturms",
+   "Spiele jedes Lied in der Sturmnacht."
+  ],
+  "beaconbeat.ach.valfjarden": [
+   "Fjordkönig",
+   "Spiele jedes Lied im Walfjord."
+  ],
+  "beaconbeat.ach.tre_stjarnor": [
+   "Drei Sterne",
+   "Hol drei Sterne bei einem Lied."
+  ],
+  "beaconbeat.ach.lampglas": [
+   "Nordlichtlampe",
+   "Sammle alle sechs Lampengläser."
+  ],
+  "beaconbeat.ach.djur": [
+   "Freunde des Lichts",
+   "Lass alle fünf Tiere am Leuchtturm wohnen."
+  ],
+  "beaconbeat.ach.svit7": [
+   "Eine Woche an der Lampe",
+   "Spiele sieben Nächte in Folge."
+  ],
+  "beaconbeat.ach.hamnen": [
+   "Hafenbaumeister",
+   "Baue jedes Gebäude im Hafen."
+  ]
+ },
+ "lb": {
+  "beaconbeat.lb.stjarnor": [
+   "Die meisten Sterne",
+   " Sterne",
+   " Stern"
+  ],
+  "beaconbeat.lb.storm": [
+   "Bester Tagessturm",
+   " Punkte",
+   " Punkt"
+  ],
+  "beaconbeat.lb.valfjarden": [
+   "Walfjord",
+   " Punkte",
+   " Punkt"
+  ]
+ },
+ "event": {
+  "norrsken26": [
+   "Nordlicht-Woche",
+   "Neue Welt: Walfjord unter dem Nordlicht",
+   "Rette 20 Schiffe am Tag im Walfjord für extra Fracht. Schaffe drei Tage und gewinne das Perlglas für deine Lampe."
+  ]
+ }
+}

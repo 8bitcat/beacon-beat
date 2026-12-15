@@ -1,0 +1,98 @@
+{
+  "appstore": {
+    "namn": "Beacon Beat",
+    "undertitel": "Game Nhịp Điệu Hải Đăng & Bão",
+    "promo": "Cơn bão đang kéo đến và tàu thuyền không thấy đá ngầm. Chớp đèn hải đăng theo nhịp nhạc, dẫn mọi con tàu về bến và xây bến cảng trên Đảo Cá Trích.",
+    "beskrivning": "Bạn là học trò của Grim, ông gác đèn già khó tính trên Đảo Cá Trích. Khi bão đến, chỉ có âm nhạc trong ngọn hải đăng mới chỉ đường được cho tàu thuyền: mỗi nhịp bạn đánh trúng trở thành một tia sáng lóe lên trên những con sóng đen.\n\nCHẠM, GIỮ VÀ VUỐT THEO NHỊP\nNhững chiếc phao phát sáng trôi dọc sợi dây về phía phao cứu sinh. Chạm khi chúng đến nơi, giữ những chiếc màu xanh, vuốt những chiếc màu đỏ. Mỗi lần trúng nhịp, đèn chớp về phía một con tàu, và combo dài khiến chùm sáng mạnh hơn. Trượt quá nhiều thì một con tàu sẽ trôi vào đá ngầm.\n\nCỨU TÀU, XÂY BẾN CẢNG\nMỗi bài hát dẫn một đội tàu nhỏ vượt qua cơn bão. Tàu được cứu mang về hàng hóa, và hàng hóa xây bến cảng từng chút một: cầu tàu, lán cá, nhà nhỏ, lò hun khói, quán trọ nơi thủy thủ hát những bài của bạn, cho đến một ngôi nhà gác đèn đúng nghĩa.\n\nNHỮNG HÒN ĐẢO ĐẦY ÂM NHẠC\nGiong buồm theo hải đồ từ đảo này sang đảo khác. Mỗi đảo có âm nhạc riêng, từ những khúc ca biển êm đềm trên Đảo Cá Trích đến những bản nhạc u tối, ầm vang ở Đêm Bão và nhạc dân gian Bắc Âu dưới cực quang ở Vịnh Cá Voi. Sao từ mỗi bài hát mở ra hòn đảo tiếp theo.\n\nSưu tầm kính đèn để tô màu ánh sáng, gặp gỡ những con vật sống bên ngọn hải đăng và tranh tài trên Game Center.\n\nBÃO HÔM NAY\nMỗi ngày một cơn bão mới với cùng bài hát và cùng những chiếc phao cho tất cả mọi người. So điểm với bạn bè, giữ chuỗi đèn luôn sáng và nhận quà hôm nay.\n\nCĂN NHỊP CÔNG BẰNG\nNốt nhạc đi theo đồng hồ riêng của bản nhạc, và một bài kiểm tra căn nhịp ngắn trong Cài đặt sẽ chỉnh trò chơi theo điện thoại và tai nghe của bạn.\n\nĐồ họa pixel 16-bit đầy không khí: ngọn hải đăng đỏ trắng trên hòn đảo đá, những con sóng lớn tối màu, tàu thuyền như những bóng mờ trong sương và chùm sáng quét qua mặt biển.\n\nChơi miễn phí, không quảng cáo và không theo dõi. Mọi hòn đảo đều có thể mở bằng sao. Các gói mua một lần tùy chọn giúp mở đảo sớm hơn: Gói Khởi Đầu Hoa Tiêu, Đêm Bão, Vịnh Cá Voi, Đèn Cực Quang và Thẻ Trưởng Hải Đăng.",
+    "nyckelord": "âm nhạc,bài hát,trống,chạm,beat,tiles,tàu,biển,đại dương,thủy thủ,dân gian,synth,pixel,retro,cảng",
+    "nytt": "Beacon Beat giờ đã có 15 ngôn ngữ!\n• Chơi bằng tiếng Anh, Thụy Điển, Đan Mạch, Đức, Tây Ban Nha, Pháp, Indonesia, Ý, Na Uy, Hà Lan, Ba Lan, Bồ Đào Nha, Thổ Nhĩ Kỳ, Việt và Ả Rập.\n• Chọn ngôn ngữ trong Cài đặt. Trò chơi khởi động bằng ngôn ngữ của điện thoại bạn.\n• Phông chữ pixel đã có thêm chữ cái mới cho mọi ngôn ngữ.\n• Vịnh Cá Voi, phòng đèn và những người bạn động vật đang chờ nếu bạn chưa ghé thăm."
+  },
+  "iap": {
+    "lotsen": [
+      "Gói Khởi Đầu Hoa Tiêu",
+      "Mở ngay Ghềnh Sương Mù và 300 hàng"
+    ],
+    "stormnatten": [
+      "Đêm Bão",
+      "Một hòn đảo u tối với 6 bài hát mới"
+    ],
+    "pass": [
+      "Thẻ Trưởng Hải Đăng",
+      "Mọi hòn đảo, nay và sau này, hàng gấp đôi"
+    ],
+    "valfjarden": [
+      "Vịnh Cá Voi",
+      "Một hòn đảo phương bắc với 5 bài hát mới"
+    ],
+    "norrsken": [
+      "Đèn Cực Quang",
+      "Cả sáu kính đèn và ánh sáng cực quang"
+    ]
+  },
+  "ach": {
+    "beaconbeat.ach.forsta_lat": [
+      "Tín Hiệu Đầu Tiên",
+      "Chơi bài hát đầu tiên tại ngọn hải đăng."
+    ],
+    "beaconbeat.ach.sillholmen": [
+      "Người Gác Đảo Cá Trích",
+      "Chơi mọi bài hát trên Đảo Cá Trích."
+    ],
+    "beaconbeat.ach.dimskar": [
+      "Xuyên Qua Sương Mù",
+      "Chơi mọi bài hát trên Ghềnh Sương Mù."
+    ],
+    "beaconbeat.ach.stormnatten": [
+      "Chúa Tể Bão Tố",
+      "Chơi mọi bài hát ở Đêm Bão."
+    ],
+    "beaconbeat.ach.valfjarden": [
+      "Vua Của Vịnh",
+      "Chơi mọi bài hát ở Vịnh Cá Voi."
+    ],
+    "beaconbeat.ach.tre_stjarnor": [
+      "Ba Ngôi Sao",
+      "Đạt ba sao trong một bài hát."
+    ],
+    "beaconbeat.ach.lampglas": [
+      "Đèn Cực Quang",
+      "Sưu tầm đủ sáu kính đèn."
+    ],
+    "beaconbeat.ach.djur": [
+      "Những Người Bạn Của Ánh Sáng",
+      "Có đủ năm con vật sống bên ngọn hải đăng."
+    ],
+    "beaconbeat.ach.svit7": [
+      "Một Tuần Bên Ngọn Đèn",
+      "Chơi bảy đêm liên tiếp."
+    ],
+    "beaconbeat.ach.hamnen": [
+      "Người Xây Bến Cảng",
+      "Xây mọi công trình ở bến cảng."
+    ]
+  },
+  "lb": {
+    "beaconbeat.lb.stjarnor": [
+      "Nhiều Sao Nhất",
+      " sao",
+      " sao"
+    ],
+    "beaconbeat.lb.storm": [
+      "Bão Hôm Nay Hay Nhất",
+      " điểm",
+      " điểm"
+    ],
+    "beaconbeat.lb.valfjarden": [
+      "Vịnh Cá Voi",
+      " điểm",
+      " điểm"
+    ]
+  },
+  "event": {
+    "norrsken26": [
+      "Tuần Cực Quang",
+      "Thế giới mới: Vịnh Cá Voi dưới cực quang",
+      "Cứu 20 con tàu mỗi ngày ở Vịnh Cá Voi để nhận thêm hàng. Xong ba ngày để nhận Kính Ngọc Trai cho ngọn đèn."
+    ]
+  }
+}

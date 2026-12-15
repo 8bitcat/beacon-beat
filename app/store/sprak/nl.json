@@ -1,0 +1,98 @@
+{
+ "appstore": {
+  "namn": "Beacon Beat",
+  "undertitel": "Ritmespel: vuurtoren in storm",
+  "promo": "Er komt een storm aan en de schepen zien de rotsen niet. Laat de vuurtoren flitsen op de maat van de muziek, loods elk schip naar huis en bouw de haven op Haringholm.",
+  "beskrivning": "Je bent de leerling van Grim, de knorrige oude vuurtorenwachter op Haringholm. Als de storm komt, kan alleen de muziek in de vuurtoren de schepen de weg wijzen: elke tel die je raakt, wordt een lichtflits over de zwarte golven.\n\nTIK, HOUD VAST EN SWIPE OP DE MAAT\nLichtgevende boeien drijven langs een touw naar de reddingsboei. Tik als ze aankomen, houd de blauwe vast en swipe bij de rode. Elke treffer laat de lamp naar een schip flitsen, en een lange combo maakt de lichtbundel sterker. Mis je er te veel, dan drijft een schip op de rotsen.\n\nRED DE SCHEPEN, BOUW DE HAVEN\nElk liedje loodst een kleine vloot door de storm. Geredde schepen brengen vracht, en met die vracht bouw je de haven stukje bij beetje op: een steiger, een vissershut, een huisje, een rokerij, een havenkroeg waar de zeelui jouw liedjes zingen, tot aan een echt wachtershuis.\n\nEILANDEN VOL MUZIEK\nVaar over de zeekaart van eiland naar eiland. Elk eiland heeft zijn eigen muziek, van rustige zeemansliederen op Haringholm tot duistere, donderende nummers in Stormnacht en Noordse folk onder het noorderlicht in de Walvisfjord. Sterren uit elk liedje openen het volgende eiland.\n\nVerzamel lampglazen die het licht kleuren, ontmoet de dieren die bij de vuurtoren wonen en strijd mee in Game Center.\n\nSTORM VAN VANDAAG\nElke dag een nieuwe storm met hetzelfde liedje en dezelfde boeien voor iedereen. Vergelijk je score met vrienden, houd je lampreeks brandend en haal je dagcadeau op.\n\nEERLIJKE TIMING\nDe noten volgen de eigen klok van de muziek, en een korte timingtest in de instellingen stemt het spel af op je telefoon en koptelefoon.\n\nSfeervolle 16-bit pixelart: een rood-witte vuurtoren op een rotseiland, hoge donkere golven, schepen als silhouetten in de mist en een draaiende lichtbundel.\n\nGratis te spelen, zonder advertenties en zonder tracking. Elk eiland kun je met sterren openen. Optionele eenmalige aankopen openen de eilanden sneller: het Startpakket Loods, Stormnacht, de Walvisfjord, de Noorderlichtlamp en de Vuurtorenmeesterpas.",
+  "nyckelord": "muziek,muziekspel,beat,tikken,tiles,liedjes,schepen,zee,zeemanslied,folk,synth,pixel,retro,haven",
+  "nytt": "Beacon Beat spreekt nu 15 talen!\n• Speel in het Engels, Zweeds, Deens, Duits, Spaans, Frans, Indonesisch, Italiaans, Noors, Nederlands, Pools, Portugees, Turks, Vietnamees en Arabisch.\n• Kies je taal bij Instellingen. Het spel start in de taal van je telefoon.\n• Het pixellettertype heeft nieuwe letters voor elke taal.\n• De Walvisfjord, de lampenkamer en de dierenvrienden wachten op je als je er nog niet geweest bent."
+ },
+ "iap": {
+  "lotsen": [
+   "Startpakket Loods",
+   "Meteen naar Mistklip en 300 vracht"
+  ],
+  "stormnatten": [
+   "Stormnacht",
+   "Een donker eiland met 6 nieuwe liedjes"
+  ],
+  "pass": [
+   "Vuurtorenmeesterpas",
+   "Elk eiland, nu en later, dubbele vracht"
+  ],
+  "valfjarden": [
+   "Walvisfjord",
+   "Een noordelijk eiland met 5 nieuwe liedjes"
+  ],
+  "norrsken": [
+   "Noorderlichtlamp",
+   "Alle zes lampglazen en het noorderlicht"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.forsta_lat": [
+   "Eerste signaal",
+   "Speel je eerste liedje bij de vuurtoren."
+  ],
+  "beaconbeat.ach.sillholmen": [
+   "Wachter van Haringholm",
+   "Speel elk liedje op Haringholm."
+  ],
+  "beaconbeat.ach.dimskar": [
+   "Door de mist",
+   "Speel elk liedje op Mistklip."
+  ],
+  "beaconbeat.ach.stormnatten": [
+   "Meester van de storm",
+   "Speel elk liedje in Stormnacht."
+  ],
+  "beaconbeat.ach.valfjarden": [
+   "Koning van de fjord",
+   "Speel elk liedje in de Walvisfjord."
+  ],
+  "beaconbeat.ach.tre_stjarnor": [
+   "Drie sterren",
+   "Haal drie sterren op een liedje."
+  ],
+  "beaconbeat.ach.lampglas": [
+   "Noorderlichtlamp",
+   "Verzamel alle zes lampglazen."
+  ],
+  "beaconbeat.ach.djur": [
+   "Vrienden van het licht",
+   "Laat alle vijf dieren bij de vuurtoren wonen."
+  ],
+  "beaconbeat.ach.svit7": [
+   "Een week bij de lamp",
+   "Speel zeven nachten op rij."
+  ],
+  "beaconbeat.ach.hamnen": [
+   "Havenbouwer",
+   "Bouw elk gebouw in de haven."
+  ]
+ },
+ "lb": {
+  "beaconbeat.lb.stjarnor": [
+   "Meeste sterren",
+   " sterren",
+   " ster"
+  ],
+  "beaconbeat.lb.storm": [
+   "Beste dagstorm",
+   " punten",
+   " punt"
+  ],
+  "beaconbeat.lb.valfjarden": [
+   "Walvisfjord",
+   " punten",
+   " punt"
+  ]
+ },
+ "event": {
+  "norrsken26": [
+   "Noorderlichtweek",
+   "Nieuwe wereld: Walvisfjord onder noorderlicht",
+   "Red 20 schepen per dag in de Walvisfjord voor extra vracht. Haal drie dagen en win het Parelglas voor je lamp."
+  ]
+ }
+}

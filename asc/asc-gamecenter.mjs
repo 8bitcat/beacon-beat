@@ -11,6 +11,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
+import { nyaSprak, ASC_LOC } from './sprak.mjs';
 
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846888541', BUNDLE = 'io.eightbitcat.beaconbeat';
 const key = fs.readFileSync('C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8', 'utf8');
@@ -38,6 +39,8 @@ const steg = async (namn, fn) => { try { const r = await fn(); console.log(`✓ 
 // appens språk i App Store Connect
 const LOC = { sv: 'sv', en: 'en-US' };
 const SPRAK = ['sv', 'en'];
+const NYA = nyaSprak(); // 1.2: de 13 övriga språken ur app/store/sprak/<spelspråk>.json
+for (const l of Object.keys(NYA)) { LOC[l] = ASC_LOC[l]; SPRAK.push(l); }
 
 // ---------- prestationerna (id:na måste vara samma som i js/gamecenter.js) ----------
 export const PRESTATIONER = [
@@ -73,6 +76,10 @@ export const TOPPLISTOR = [
     sv: ['Valfjärden', ' poäng', ' poäng'], en: ['Whale Fjord', ' points', ' point'] } },
 ];
 
+for (const [l, T] of Object.entries(NYA)) {
+  for (const p of PRESTATIONER) if (T.ach?.[p.id]) p.text[l] = T.ach[p.id];
+  for (const t of TOPPLISTOR) if (T.lb?.[t.id]) t.text[l] = T.lb[t.id];
+}
 // kontroller: alla språk, inga emojier, högst 100 poäng var och 1000 totalt
 {
   let summa = 0;

@@ -8,6 +8,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import { nyaSprak, ASC_LOC } from './sprak.mjs';
 
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6846888541';
 const key = fs.readFileSync('C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8', 'utf8');
@@ -32,6 +33,8 @@ const steg = async (namn, fn) => { try { const r = await fn(); console.log(`✓ 
 
 // appens språk i App Store Connect
 const LOC = { sv: 'sv', en: 'en-US' };
+const NYA = nyaSprak(); // 1.2: de 13 övriga språken ur app/store/sprak/<spelspråk>.json
+for (const l of Object.keys(NYA)) LOC[l] = ASC_LOC[l];
 // text per språk: [namn ≤30, kort ≤50, lång ≤120] – Apple tillåter inga emojier
 export const EVENTS = {
   // 1.1 (expansion E5): Norrskensveckan i spelet (js/data.js EVENT, 2026-12-20 – 2027-01-06): rädda 20 skepp om dagen för
@@ -46,6 +49,7 @@ export const EVENTS = {
   },
 };
 
+for (const [l, T] of Object.entries(NYA)) for (const [id, E] of Object.entries(EVENTS)) if (T.event?.[id]) E.text[l] = T.event[id];
 // inga emojier (Apple) och högst 31 dagar
 for (const [id, E] of Object.entries(EVENTS)) {
   if (/\p{Extended_Pictographic}/u.test(JSON.stringify(E.text))) throw new Error(`${id}: emojier i texten`);
