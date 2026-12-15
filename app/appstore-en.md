@@ -15,14 +15,11 @@ Rhythm Lighthouse Storm Game
 
 **What's New** (max 4000, shown from 1.1)
 ```
-New world open: Whale Fjord!
-• Five new songs in an icy fjord under the northern lights, with whales swimming by.
-• The lamp room: collect six lamp glasses that colour the light. All six give the Northern Lights lamp and 300 cargo.
-• Friends at the lighthouse: the gull, the cat, the seal, the puffin and the whale move in as you play.
-• Four new buildings in the harbour.
-• Northern Lights Week, Dec 20–Jan 6: save 20 ships a day for extra cargo and the Pearl glass.
-• Game Center with leaderboards and achievements.
-• New music that stays fully in time with the lighthouse.
+Beacon Beat now speaks 15 languages!
+• Play in English, Swedish, Danish, German, Spanish, French, Indonesian, Italian, Norwegian, Dutch, Polish, Portuguese, Turkish, Vietnamese and Arabic.
+• Choose your language under Settings. The game starts in your phone's language.
+• The pixel font has new letters for every language.
+• Whale Fjord, the lamp room and the animal friends are waiting if you haven't been there yet.
 ```
 
 **Promotional Text** (max 170)

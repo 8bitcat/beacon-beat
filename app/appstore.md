@@ -15,14 +15,11 @@ Rytmspel med fyr och storm
 
 **What's New** (max 4000, visas från 1.1)
 ```
-Ny värld öppen: Valfjärden!
-• Fem nya låtar i en isig fjord under norrskenet, med valar som simmar förbi.
-• Lanterninen: samla sex lampglas som färgar ljuset. Alla sex ger norrskenslampan och 300 last.
-• Djur vid fyren: måsen, katten, sälen, lunnen och valen flyttar in när du klarar saker.
-• Fyra nya byggnader i hamnen.
-• Norrskensveckan 20 dec–6 jan: rädda 20 skepp om dagen för extra last och Pärlglaset.
-• Game Center med topplistor och prestationer.
-• Ny musik som går helt i takt med fyren.
+Beacon Beat finns nu på 15 språk!
+• Spela på engelska, svenska, danska, tyska, spanska, franska, indonesiska, italienska, norska, nederländska, polska, portugisiska, turkiska, vietnamesiska och arabiska.
+• Välj språk under Inställningar. Spelet startar på telefonens språk.
+• Pixeltypsnittet har fått nya bokstäver för alla språk.
+• Valfjärden, lanterninen och djuren vid fyren väntar om du inte varit där än.
 ```
 
 **Promotional Text** (max 170)

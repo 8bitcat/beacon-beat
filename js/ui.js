@@ -1,7 +1,7 @@
 // Gränssnittets grund: tryck, rullning och knappar. Allt ritas om varje bildruta; varje knapp anmäler sin yta
 // med hit(), och ett tryck går till den yta som anmäldes sist (överst). block() spärrar allt under en ruta.
 import { V, PAL, rect, panel, icon, disc } from './gfx.js';
-import { text, textW } from './font.js';
+import { text, textW, fit } from './font.js';
 import { play } from './sound.js';
 
 const P = { x: -1, y: -1, down: false, sx: 0, sy: 0, moved: false, tap: null, scrollId: null, t0: 0 };
@@ -85,6 +85,7 @@ export function button(c, x, y, w, h, label, fn, o = {}) {
   rect(c, x + 2, y + 1 + dy, w - 4, 1, K.top); rect(c, x + 1, y + 2 + dy, 1, h - 6, K.top);
   rect(c, x + 1, y + h - 4 + dy, w - 2, 2, K.low);
   if ((o.kind || 'brass') === 'brass' && !o.disabled && w > 30 && h >= 18) { rect(c, x + 3, y + 3 + dy, 1, 1, PAL.brass3); rect(c, x + w - 4, y + 3 + dy, 1, 1, PAL.brass3); }
+  if (label) label = fit(label, w - 6 - (o.icon ? 18 : 0));
   const tw = textW(label) + (o.icon ? (label ? 18 : 16) : 0), tx = x + Math.round((w - tw) / 2), ty = y + Math.round((h - 9) / 2) + dy - (K.stripe && h >= 20 ? 2 : 0);
   if (o.icon) icon(c, o.icon, tx, y + Math.round((h - 16) / 2) + dy - (K.stripe && h >= 20 ? 2 : 0));
   text(c, label, tx + (o.icon ? 18 : 0), ty, { color: o.disabled ? PAL.ink4 : K.ink, shadow: K.stripe ? PAL.red3 : null });

@@ -45,13 +45,65 @@ const G = {
   '♥': '.#.#./#####/#####/.###./..#../...../.....', '♪': '..##/..#./..#./..#./###./###./....', '→': '...../..#../...#./#####/...#./..#../.....',
   '✓': '...../....#/...#./#.#../.#.../...../.....', '✗': '...../#...#/.#.#./..#../.#.#./#...#/.....', '●': '..../.##./####/####/.##./..../....',
 };
-const ROWS = 9;
+// Tecken som inte decomponeras (NFD) ritas för hand.
+Object.assign(G, {
+  'ß': '.##./#..#/#.#./#..#/#..#/#..#/#.#.', 'æ': '...../...../.###./...##/.####/#..#./.####', 'Æ': '.####/#.#../#.#../#####/#.#../#.#../#.###',
+  'ø': '..../...#/.##./#.##/##.#/#..#/.##.', 'Ø': '.###/#..#/#.##/##.#/#..#/#..#/###.', 'œ': '...../...../.#.#./#.#.#/#.###/#.#../.#.##',
+  'Œ': '.####/#.#../#.#../#.###/#.#../#.#../.####', 'ı': './././#/#/#/#/#', 'Ł': '.#.../.#.../.##../##.../.#.../.#.../.####',
+  'đ': '...#./..###/.###./#..#./#..#./#..#./.###.', 'Đ': '.###./.#..#/.#..#/####.#/.#..#/.#..#/.###.',
+  '¿': '..#./..../.#../#.../#..#/.##./....', '¡': '#/./#/#/#/#/#', '„': '..../..../..../..../..../.#.#/#.#.',
+});
+// Accenter byggs av grundbokstaven + ett märke (Unicode NFD): ovanför (2 rader), under (rad 7–8) och vietnamesiskans horn.
+const OVER = { '́': '.#/#.', '̀': '#./.#', '̂': '.#./#.#', '̌': '#.#/.#.', '̃': '.#.#/#.#.', '̆': '#..#/.##.',
+  '̇': '#', '̊': '.#./#.#', '̉': '##/.#', '̈': ':', '̋': '.#.#/#.#.' };
+const UNDER = { '̧': 1, '̨': 1, '̣': 1 };
+function compose(ch) {
+  const d = ch.normalize('NFD'), marks = [...d.slice(1)];
+  let base = d[0];
+  if (!marks.length || !G[base]) return null;
+  if (marks.some((m) => !OVER[m] && !UNDER[m] && m !== '̛')) return null;
+  const over = marks.filter((m) => OVER[m]);
+  if (over.length && (base === 'i' || base === 'j')) base = base === 'i' ? 'ı' : 'ȷ';
+  const src = (G[base] || (base === 'ȷ' ? '.#/../../.#/.#/.#/.#/.#/#.' : '')).split('/');
+  let w = Math.max(...src.map((r) => r.length));
+  const grid = Array.from({ length: 9 }, (_, y) => [...(src[y] || '').padEnd(w, '.')]);
+  const cap = base === base.toUpperCase() && base !== 'ı' && base !== 'ȷ';
+  let top = cap ? 0 : grid.findIndex((r) => r.includes('#'));
+  if (base === 'ı' || base === 'ȷ') top = 2;
+  const up = cap && over.length ? 2 : 0;
+  if (over.length && top - 2 + up < 0) return null; // ď, ĥ m.fl.: inget av våra språk
+  const rows = [...Array.from({ length: up }, () => Array(w).fill('.')), ...grid];
+  const set = (x, y, on = true) => { const yy = y + up; while (rows[yy].length <= x) rows.forEach((r) => r.push('.')); if (on) rows[yy][x] = '#'; };
+  // horn: en prick uppe till höger
+  if (marks.includes('̛')) { set(w, top); set(w, top + 1); }
+  let mx = null;
+  for (const m of over) {
+    let mk = OVER[m].split('/');
+    if (m === '̈') mk = ['.'.repeat(w), '#' + '.'.repeat(Math.max(0, w - 2)) + '#'];
+    const mw = Math.max(...mk.map((r) => r.length)), mh = mk.length;
+    const x0 = mx == null ? Math.max(0, Math.floor((w - mw) / 2)) : mx;
+    mk.forEach((r, i) => { for (let x = 0; x < r.length; x++) if (r[x] === '#') set(x0 + x, top - mh + i); });
+    mx = x0 + mw + 1; // ett andra märke (vietnamesiska ấ) läggs till höger om det första
+  }
+  for (const m of marks.filter((mm) => UNDER[mm])) {
+    const c = Math.floor((w - 1) / 2);
+    if (m === '̧') { set(c, 7); set(c - 1 < 0 ? 0 : c - 1, 8); }
+    if (m === '̨') { set(w - 2, 7); set(w - 1, 8); }
+    if (m === '̣') set(c, 8);
+  }
+  return { rows: rows.map((r) => r.join('')), up };
+}
+const TOP = 2, ROWS = 9 + TOP; // två tomma rader överst i atlasen för accenter på versaler
 const glyphs = {};
 let atlasW = 0;
-for (const [ch, def] of Object.entries(G)) {
-  const rows = def.split('/'), w = Math.max(...rows.map((r) => r.length));
-  glyphs[ch] = { w, rows, x: atlasW };
-  atlasW += w + 1;
+const addGlyph = (ch, rows, up = 0) => { const w = Math.max(...rows.map((r) => r.length)); glyphs[ch] = { w, rows, up, x: atlasW }; atlasW += w + 1; };
+for (const [ch, def] of Object.entries(G)) addGlyph(ch, def.split('/'));
+// latinska bokstäver med accenter för de 15 språken (Latin-1, Latin Extended-A/B och vietnamesiskans block)
+for (const [a, b] of [[0xC0, 0x24F], [0x1EA0, 0x1EF9]]) for (let cp = a; cp <= b; cp++) {
+  const ch = String.fromCodePoint(cp);
+  if (glyphs[ch]) continue;
+  const g = compose(ch);
+  if (g) addGlyph(ch, g.rows, g.up);
 }
 const SPACE = 3;
 const atlases = new Map();
@@ -60,24 +112,57 @@ function atlas(color) {
   if (a) return a;
   a = document.createElement('canvas'); a.width = atlasW; a.height = ROWS;
   const c = a.getContext('2d'); c.fillStyle = color;
-  for (const g of Object.values(glyphs)) g.rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '#') c.fillRect(g.x + x, y, 1, 1); });
+  for (const g of Object.values(glyphs)) g.rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '#') c.fillRect(g.x + x, TOP - g.up + y, 1, 1); });
   atlases.set(color, a);
   return a;
+}
+// Arabiska (högerifrån, sammanbundna tecken) ritas med systemets typsnitt och görs om till hela pixlar (1 bit), så att den
+// passar ihop med pixeltypsnittet. Webbläsaren sköter formerna och läsriktningen.
+const AR = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
+const AR_FONT = '10px "Geeza Pro", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, sans-serif';
+const arCache = new Map();
+let arCtx = null;
+function arW(s) {
+  arCtx = arCtx || document.createElement('canvas').getContext('2d');
+  arCtx.font = AR_FONT;
+  return Math.ceil(arCtx.measureText(s).width);
+}
+function arBitmap(s, color) {
+  const key = color + '\u0000' + s;
+  let b = arCache.get(key);
+  if (b) return b;
+  const w = Math.max(1, arW(s)), cv = document.createElement('canvas'); cv.width = w; cv.height = ROWS;
+  const c = cv.getContext('2d');
+  c.font = AR_FONT; c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff';
+  c.fillText(s, w, TOP + 7);
+  const img = c.getImageData(0, 0, w, ROWS), out = c.createImageData(w, ROWS);
+  const m = /^#([0-9a-f]{6})$/i.exec(color), rgb = m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : [233, 220, 192];
+  for (let i = 0; i < img.data.length; i += 4) if (img.data[i + 3] > 140) { out.data[i] = rgb[0]; out.data[i + 1] = rgb[1]; out.data[i + 2] = rgb[2]; out.data[i + 3] = 255; }
+  c.clearRect(0, 0, w, ROWS); c.putImageData(out, 0, 0);
+  if (!m) { c.globalCompositeOperation = 'source-in'; c.fillStyle = color; c.fillRect(0, 0, w, ROWS); }
+  b = { cv, w };
+  if (arCache.size > 600) arCache.clear();
+  arCache.set(key, b);
+  return b;
 }
 export const LINE = 11;
 // finns alla tecken i typsnittet? (priser från App Store kan ha valutatecken vi inte ritat)
 export const known = (s) => [...String(s)].every((ch) => ch === ' ' || glyphs[ch]);
 export function textW(s, scale = 1) {
+  s = String(s);
+  if (AR.test(s)) return arW(s) * scale;
   let w = 0;
-  for (const ch of String(s)) w += (ch === ' ' ? SPACE : (glyphs[ch] || glyphs['?']).w + 1);
+  for (const ch of s) w += (ch === ' ' ? SPACE : (glyphs[ch] || glyphs['?']).w + 1);
   return Math.max(0, w - 1) * scale;
 }
 function raw(c, s, x, y, color, scale) {
+  s = String(s);
+  if (AR.test(s)) { const b = arBitmap(s, color); c.drawImage(b.cv, 0, 0, b.w, ROWS, x, y - TOP * scale, b.w * scale, ROWS * scale); return; }
   const a = atlas(color);
-  for (const ch of String(s)) {
+  for (const ch of s) {
     if (ch === ' ') { x += SPACE * scale; continue; }
     const g = glyphs[ch] || glyphs['?'];
-    c.drawImage(a, g.x, 0, g.w, ROWS, x, y, g.w * scale, ROWS * scale);
+    c.drawImage(a, g.x, 0, g.w, ROWS, x, y - TOP * scale, g.w * scale, ROWS * scale);
     x += (g.w + 1) * scale;
   }
 }
@@ -87,7 +172,9 @@ export function text(c, s, x, y, o = {}) {
   s = String(s);
   if (o.align === 'c') x -= Math.round(textW(s, scale) / 2); else if (o.align === 'r') x -= textW(s, scale);
   x = Math.round(x); y = Math.round(y);
-  if (o.outline) for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) raw(c, s, x + dx * scale, y + dy * scale, o.outline, scale);
+  // arabiskan blir en klump med åtta konturer: bara skugga och kontur åt höger/nedåt
+  if (o.outline && AR.test(s)) { raw(c, s, x + scale, y + scale, o.outline, scale); raw(c, s, x, y + scale, o.outline, scale); }
+  else if (o.outline) for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) raw(c, s, x + dx * scale, y + dy * scale, o.outline, scale);
   if (o.shadow) raw(c, s, x, y + scale, o.shadow, scale);
   raw(c, s, x, y, color, scale);
 }
@@ -114,4 +201,15 @@ export function para(c, s, x, y, maxW, o = {}) {
     text(c, shown, o.align === 'c' ? x + maxW / 2 : x, y + i * lh, o);
   });
   return lines.length;
+}
+// får texten plats på maxW? Annars kortas den med … och noteras i window.__trangt (tools/sprakkoll.mjs läser listan),
+// så att översättningen kan göras kortare. Ett skyddsnät: texten ska inte rinna ut över knappen på något språk.
+export function fit(s, maxW, scale = 1) {
+  s = String(s);
+  if (textW(s, scale) <= maxW) return s;
+  try { (window.__trangt ||= new Set()).add(s); } catch { /* ok */ }
+  if (AR.test(s)) return s;
+  let t = s;
+  while (t.length > 2 && textW(t + '…', scale) > maxW) t = t.slice(0, -1);
+  return t.trimEnd() + '…';
 }

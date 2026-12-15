@@ -1,10 +1,10 @@
 // Startskärmen (sjökortet med öarna och låtarna) och alla rutor: låten, resultatet, hamnen, dagens storm, dagens
 // gåva, sviten, butiken, erbjudandet, kompisar, inställningar, kalibreringen, guiden, fler spel, notisfrågan och pausen.
 import { V, PAL, rect, panel, spr, disc, glow, icon, rnd, sea, sky, rain, fog, hash } from './gfx.js';
-import { text, para, textW, LINE } from './font.js';
+import { text, para, textW, fit, LINE } from './font.js';
 import { hit, button, iconButton, modal, scroll, endScroll, scrollTo, pointer } from './ui.js';
 import { G, say1 } from './app.js';
-import { L, LANG, setLang } from './i18n.js';
+import { L, LANG, setLang, SPRAK } from './i18n.js';
 import { play, music, ambience, musicOn, soundOn, setMusic, setSfx, ctxNow, heardAt } from './sound.js';
 import { ISLANDS, SONGS, BUILDINGS, GRIM, MORE, GLAS, DJUR, EVENT, NORRSKEN, SAMLING_LAST } from './data.js';
 import { hasGlas, glasCount, samlingKlar, hasNorrsken, hasDjur, djurCount, lampCol, valjLampa, valjDjur, eventNu, eventDagar, eventKlartIdag, nytt, sett } from './samling.js';
@@ -148,9 +148,16 @@ export function drawHome(c) {
   text(c, L(['Next: {0} · {1}', 'Nästa: {0} · {1}'], songName(s), islandName(s.ii)), V.W / 2, by + 2, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
   button(c, bx, by + 14, bw, 34, L(['PLAY', 'SPELA']), () => { view = -1; playNext(); }, { kind: 'red', icon: 'play' });
   // lasten till hamnen
-  icon(c, 'cargo', bx, by + 52); text(c, L(['{0} cargo', '{0} last'], S.cargo), bx + 18, by + 57, { color: PAL.rope0, outline: PAL.ink0 });
+  icon(c, 'cargo', bx, by + 50); text(c, L(['{0} cargo', '{0} last'], S.cargo), bx + 18, by + 55, { color: PAL.rope0, outline: PAL.ink0 });
   const nb = nextBuilding();
-  if (nb) text(c, canBuild() ? L(['Build: {0}!', 'Bygg: {0}!'], L(nb.name)) : L(['{0}: {1}', '{0}: {1}'], L(nb.name), nb.cost), bx + bw, by + 57, { align: 'r', color: canBuild() ? PAL.lamp : PAL.sea4, outline: PAL.ink0 });
+  if (nb) {
+    // på längre språk får texten inte nå in över «NY»-märkena: först utan «Bygg:», sedan kortad med …
+    const plats = bw - textW(L(['{0} cargo', '{0} last'], S.cargo)) - 34;
+    let s = canBuild() ? L(['Build: {0}!', 'Bygg: {0}!'], L(nb.name)) : L(['{0}: {1}', '{0}: {1}'], L(nb.name), nb.cost);
+    if (textW(s) > plats && canBuild()) s = L(nb.name) + '!';
+    while (textW(s) > plats && s.length > 4) s = s.slice(0, -2) + '…';
+    text(c, s, bx + bw, by + 55, { align: 'r', color: canBuild() ? PAL.lamp : PAL.sea4, outline: PAL.ink0 });
+  }
   hit(bx, by + 50, bw, 16, () => G.show('harbor'));
 
   // ---- flikraden: dagens storm, hamnen, butiken, kompisar ----
@@ -164,8 +171,8 @@ export function drawHome(c) {
     const x = V.cx + 6 + i * (gw + 3);
     button(c, x, ry, gw, 36, '', fn, { kind, dot: d });
     icon(c, ic, x + gw / 2 - 8, ry + 3);
-    text(c, lab, x + gw / 2, ry + 21, { align: 'c', color: kind === 'sea' ? PAL.paper : PAL.ink1 });
-    if (ny) nyMarke(c, x + gw - 18, ry - 6);
+    text(c, fit(lab, gw - 4), x + gw / 2, ry + 21, { align: 'c', color: kind === 'sea' ? PAL.paper : PAL.ink1 });
+    if (ny) nyMarke(c, x + gw - 18, ry - 4);
   });
 }
 
@@ -589,13 +596,25 @@ function toggle(c, x, y, w, label, on, fn, ic) {
   rect(c, bx, y + 4, 30, 13, PAL.ink0); rect(c, bx + 1, y + 5, 28, 11, on ? PAL.grn1 : PAL.paper2);
   rect(c, bx + (on ? 17 : 1), y + 5, 12, 11, PAL.ink0); rect(c, bx + (on ? 18 : 2), y + 6, 10, 9, PAL.paper);
 }
+// språkväljaren: språkets eget namn i en ruta med pilar; ett tryck på raden tar nästa språk, vänsterpilen föregående
+function sprakRad(c, x, y, w) {
+  const i = Math.max(0, SPRAK.findIndex(([k]) => k === LANG)), byt = (d) => { setLang(SPRAK[(i + d + SPRAK.length) % SPRAK.length][0]); G.st8?.('sprak_' + LANG); };
+  icon(c, 'language', x, y + 2);
+  const bw = 96, bx = x + w - bw;
+  hit(x, y, w, 20, () => byt(1));
+  hit(bx, y, 22, 20, () => byt(-1));
+  rect(c, bx, y + 3, bw, 15, PAL.ink0); rect(c, bx + 1, y + 4, bw - 2, 13, PAL.paper2);
+  text(c, '<', bx + 5, y + 6, { color: PAL.ink1 }); text(c, '>', bx + bw - 8, y + 6, { color: PAL.ink1 });
+  text(c, SPRAK[i][1], bx + bw / 2, y + 6, { align: 'c', color: PAL.ink0 });
+  text(c, L(['Language', 'Språk']), x + 20, y + 6, { color: PAL.ink1 });
+}
 M.settings = (c) => {
   const r = modal(c, 232, 384, L(['Settings', 'Inställningar']), G.close);
   let y = r.y;
   toggle(c, r.x + 2, y, r.w - 4, L(['Music', 'Musik']), musicOn(), () => setMusic(!musicOn()), musicOn() ? 'music' : 'music_off'); y += 23;
   toggle(c, r.x + 2, y, r.w - 4, L(['Sound', 'Ljud']), soundOn(), () => setSfx(!soundOn()), soundOn() ? 'sound' : 'sound_off'); y += 23;
   toggle(c, r.x + 2, y, r.w - 4, L(['Reminders', 'Påminnelser']), notisOn(), () => setNotis(!notisOn()), notisOn() ? 'bell' : 'bell_off'); y += 23;
-  toggle(c, r.x + 2, y, r.w - 4, 'Svenska', LANG === 'sv', () => setLang(LANG === 'sv' ? 'en' : 'sv'), 'language'); y += 28;
+  sprakRad(c, r.x + 2, y, r.w - 4); y += 28;
   const b = (label, ic, fn, kind = 'paper') => { button(c, r.x, y, r.w, 22, label, fn, { kind, icon: ic }); y += 27; };
   b(L(['Timing ({0} ms)', 'Takt ({0} ms)'], S.offset | 0), 'calib', () => { G.modal = 'calib'; calib = null; }, 'brass');
   b(L(['How to play', 'Så spelar du']), 'info', () => { G.modal = 'guide'; G.guideStep = 0; }, 'brass');

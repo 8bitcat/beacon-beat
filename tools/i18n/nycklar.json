@@ -1,0 +1,1572 @@
+[
+ {
+  "k": "Herring Holm",
+  "sv": "Sillholmen",
+  "ctx": "data.js:7 { id: 'sill', name:"
+ },
+ {
+  "k": "Grim's home island. Sea shanties, a red and white lighthouse and the harbour you will build.",
+  "sv": "Grims hemö. Sjömansvisor, en röd och vit fyr och hamnen som du bygger upp.",
+  "ctx": "data.js:8 about:"
+ },
+ {
+  "k": "Calm Waters",
+  "sv": "Lugna vatten",
+  "ctx": "data.js:10 { id: 's1_lugna', name:"
+ },
+ {
+  "k": "sea shanty",
+  "sv": "sjömansvisa",
+  "ctx": "data.js:10 : 's1_lugna', name: ['Calm Waters', 'Lugna vatten'], style:"
+ },
+ {
+  "k": "The Herring Song",
+  "sv": "Sillvisan",
+  "ctx": "data.js:11 { id: 's1_sill', name:"
+ },
+ {
+  "k": "North Wind",
+  "sv": "Nordanvind",
+  "ctx": "data.js:12 { id: 's1_nordan', name:"
+ },
+ {
+  "k": "nordic folk",
+  "sv": "nordisk folkmusik",
+  "ctx": "data.js:12 id: 's1_nordan', name: ['North Wind', 'Nordanvind'], style:"
+ },
+ {
+  "k": "Storm Waltz",
+  "sv": "Stormvalsen",
+  "ctx": "data.js:13 { id: 's1_vals', name:"
+ },
+ {
+  "k": "sea waltz",
+  "sv": "sjövals",
+  "ctx": "data.js:13 id: 's1_vals', name: ['Storm Waltz', 'Stormvalsen'], style:"
+ },
+ {
+  "k": "Mist Skerry",
+  "sv": "Dimskär",
+  "ctx": "data.js:15 { id: 'dim', name:"
+ },
+ {
+  "k": "A skerry wrapped in fog. Folk rock, foghorns and ships that cannot see the rocks.",
+  "sv": "Ett skär insvept i dimma. Folkrock, mistlurar och skepp som inte ser klipporna.",
+  "ctx": "data.js:16 about:"
+ },
+ {
+  "k": "Fog Lights",
+  "sv": "Dimljus",
+  "ctx": "data.js:18 { id: 's2_dimljus', name:"
+ },
+ {
+  "k": "folk rock",
+  "sv": "folkrock",
+  "ctx": "data.js:18 { id: 's2_dimljus', name: ['Fog Lights', 'Dimljus'], style:"
+ },
+ {
+  "k": "The Foghorn",
+  "sv": "Mistluren",
+  "ctx": "data.js:19 { id: 's2_mistlur', name:"
+ },
+ {
+  "k": "Compass Rose",
+  "sv": "Kompassrosen",
+  "ctx": "data.js:20 { id: 's2_kompass', name:"
+ },
+ {
+  "k": "celtic rock",
+  "sv": "keltisk rock",
+  "ctx": "data.js:20 s2_kompass', name: ['Compass Rose', 'Kompassrosen'], style:"
+ },
+ {
+  "k": "The Pilot's Chase",
+  "sv": "Lotsens jakt",
+  "ctx": "data.js:21 { id: 's2_lotsen', name:"
+ },
+ {
+  "k": "folk rock reel",
+  "sv": "folkrock",
+  "ctx": "data.js:21 tsen', name: ['The Pilot\\'s Chase', 'Lotsens jakt'], style:"
+ },
+ {
+  "k": "Storm Night",
+  "sv": "Stormnatten",
+  "ctx": "data.js:23 { id: 'storm', name:"
+ },
+ {
+  "k": "Far out where the storm never sleeps. Darker synth songs, thunder and black waves.",
+  "sv": "Långt ut där stormen aldrig sover. Mörkare synthlåtar, åska och svarta vågor.",
+  "ctx": "data.js:24 about:"
+ },
+ {
+  "k": "Lightning",
+  "sv": "Blixtljus",
+  "ctx": "data.js:26 { id: 's3_blixt', name:"
+ },
+ {
+  "k": "dark synth",
+  "sv": "mörk synth",
+  "ctx": "data.js:26 { id: 's3_blixt', name: ['Lightning', 'Blixtljus'], style:"
+ },
+ {
+  "k": "Black Waves",
+  "sv": "Svarta vågor",
+  "ctx": "data.js:27 { id: 's3_svarta', name:"
+ },
+ {
+  "k": "darkwave",
+  "sv": "darkwave",
+  "ctx": "data.js:27 's3_svarta', name: ['Black Waves', 'Svarta vågor'], style:"
+ },
+ {
+  "k": "Eye of the Storm",
+  "sv": "Stormens öga",
+  "ctx": "data.js:28 { id: 's3_ogat', name:"
+ },
+ {
+  "k": "calm synth",
+  "sv": "lugn synth",
+  "ctx": "data.js:28 3_ogat', name: ['Eye of the Storm', 'Stormens öga'], style:"
+ },
+ {
+  "k": "The Reef",
+  "sv": "Klippan",
+  "ctx": "data.js:29 { id: 's3_klippan', name:"
+ },
+ {
+  "k": "electro folk",
+  "sv": "elektrofolk",
+  "ctx": "data.js:29 { id: 's3_klippan', name: ['The Reef', 'Klippan'], style:"
+ },
+ {
+  "k": "Thunderbeat",
+  "sv": "Åskans takt",
+  "ctx": "data.js:30 { id: 's3_aska', name:"
+ },
+ {
+  "k": "storm synth rock",
+  "sv": "stormsynthrock",
+  "ctx": "data.js:30 id: 's3_aska', name: ['Thunderbeat', 'Åskans takt'], style:"
+ },
+ {
+  "k": "Dawn",
+  "sv": "Gryning",
+  "ctx": "data.js:31 { id: 's3_gryning', name:"
+ },
+ {
+  "k": "dawn synth",
+  "sv": "gryningssynth",
+  "ctx": "data.js:31 { id: 's3_gryning', name: ['Dawn', 'Gryning'], style:"
+ },
+ {
+  "k": "Whale Fjord",
+  "sv": "Valfjärden",
+  "ctx": "data.js:34 { id: 'val', name:"
+ },
+ {
+  "k": "A deep fjord under the northern lights. Whales sing below the ice, and the songs are the hardest yet.",
+  "sv": "En djup fjord under norrskenet. Valar sjunger under isen, och låtarna är de svåraste hittills.",
+  "ctx": "data.js:35 about:"
+ },
+ {
+  "k": "Whale Song",
+  "sv": "Valsången",
+  "ctx": "data.js:37 { id: 's4_valsang', name:"
+ },
+ {
+  "k": "Northern Lights",
+  "sv": "Norrsken",
+  "ctx": "data.js:38 { id: 's4_norrsken', name:"
+ },
+ {
+  "k": "aurora synth",
+  "sv": "norrskenssynth",
+  "ctx": "data.js:38 s4_norrsken', name: ['Northern Lights', 'Norrsken'], style:"
+ },
+ {
+  "k": "Ice Floes",
+  "sv": "Isflak",
+  "ctx": "data.js:39 { id: 's4_isflak', name:"
+ },
+ {
+  "k": "The Deep",
+  "sv": "Djupet",
+  "ctx": "data.js:40 { id: 's4_djupet', name:"
+ },
+ {
+  "k": "epic folk",
+  "sv": "episk folk",
+  "ctx": "data.js:40 { id: 's4_djupet', name: ['The Deep', 'Djupet'], style:"
+ },
+ {
+  "k": "King of the Fjord",
+  "sv": "Fjordkungen",
+  "ctx": "data.js:41 { id: 's4_fjordkung', name:"
+ },
+ {
+  "k": "viking march",
+  "sv": "vikingamarsch",
+  "ctx": "data.js:41 rdkung', name: ['King of the Fjord', 'Fjordkungen'], style:"
+ },
+ {
+  "k": "Seal Rocks",
+  "sv": "Sälskären",
+  "ctx": "data.js:43 { id: 'sal', name:"
+ },
+ {
+  "k": "New songs are on their way. The Lighthouse Master's Pass gets every new island.",
+  "sv": "Nya låtar är på väg. Fyrmästarens pass får varje ny ö.",
+  "ctx": "data.js:44 about:"
+ },
+ {
+  "k": "Pier",
+  "sv": "Brygga",
+  "ctx": "data.js:51 { id: 'brygga', name:"
+ },
+ {
+  "k": "Somewhere to tie up the first boats.",
+  "sv": "Någonstans att förtöja de första båtarna.",
+  "ctx": "data.js:51 { id: 'brygga', name: ['Pier', 'Brygga'], cost: 40, about:"
+ },
+ {
+  "k": "Fishing Shed",
+  "sv": "Sjöbod",
+  "ctx": "data.js:52 { id: 'bod', name:"
+ },
+ {
+  "k": "Nets, oars and the smell of herring.",
+  "sv": "Nät, åror och doften av sill.",
+  "ctx": "data.js:52 : 'bod', name: ['Fishing Shed', 'Sjöbod'], cost: 90, about:"
+ },
+ {
+  "k": "Warehouse",
+  "sv": "Lager",
+  "ctx": "data.js:53 { id: 'lager', name:"
+ },
+ {
+  "k": "Room for all the cargo you save.",
+  "sv": "Plats för all last du räddar.",
+  "ctx": "data.js:53 d: 'lager', name: ['Warehouse', 'Lager'], cost: 160, about:"
+ },
+ {
+  "k": "Cottage",
+  "sv": "Stuga",
+  "ctx": "data.js:54 { id: 'stuga', name:"
+ },
+ {
+  "k": "The first family moves to the island.",
+  "sv": "Den första familjen flyttar till ön.",
+  "ctx": "data.js:54 id: 'stuga', name: ['Cottage', 'Stuga'], cost: 240, about:"
+ },
+ {
+  "k": "Smokehouse",
+  "sv": "Rökeri",
+  "ctx": "data.js:55 { id: 'rokeri', name:"
+ },
+ {
+  "k": "Smoked herring, famous all along the coast.",
+  "sv": "Rökt sill, känd längs hela kusten.",
+  "ctx": "data.js:55 'rokeri', name: ['Smokehouse', 'Rökeri'], cost: 340, about:"
+ },
+ {
+  "k": "Harbour Inn",
+  "sv": "Hamnkrogen",
+  "ctx": "data.js:56 { id: 'krog', name:"
+ },
+ {
+  "k": "Sailors sing your songs here at night.",
+  "sv": "Här sjunger sjömännen dina låtar om kvällarna.",
+  "ctx": "data.js:56 og', name: ['Harbour Inn', 'Hamnkrogen'], cost: 460, about:"
+ },
+ {
+  "k": "Boatyard",
+  "sv": "Båtvarv",
+  "ctx": "data.js:57 { id: 'varv', name:"
+ },
+ {
+  "k": "New boats for the fishermen.",
+  "sv": "Nya båtar åt fiskarna.",
+  "ctx": "data.js:57 d: 'varv', name: ['Boatyard', 'Båtvarv'], cost: 600, about:"
+ },
+ {
+  "k": "Market",
+  "sv": "Marknad",
+  "ctx": "data.js:58 { id: 'marknad', name:"
+ },
+ {
+  "k": "Traders come from every island.",
+  "sv": "Handlare kommer från alla öar.",
+  "ctx": "data.js:58 : 'marknad', name: ['Market', 'Marknad'], cost: 780, about:"
+ },
+ {
+  "k": "Chapel",
+  "sv": "Kapell",
+  "ctx": "data.js:59 { id: 'kapell', name:"
+ },
+ {
+  "k": "A white chapel with a bell for foggy days.",
+  "sv": "Ett vitt kapell med en klocka för dimmiga dagar.",
+  "ctx": "data.js:59 d: 'kapell', name: ['Chapel', 'Kapell'], cost: 1000, about:"
+ },
+ {
+  "k": "Keeper's House",
+  "sv": "Fyrvaktargården",
+  "ctx": "data.js:60 { id: 'fyrgard', name:"
+ },
+ {
+  "k": "A proper home for Grim, and for you.",
+  "sv": "Ett riktigt hem åt Grim, och åt dig.",
+  "ctx": "data.js:60 ['Keeper\\'s House', 'Fyrvaktargården'], cost: 1300, about:"
+ },
+ {
+  "k": "Whale Lookout",
+  "sv": "Valutkiken",
+  "ctx": "data.js:62 { id: 'utkik', name:"
+ },
+ {
+  "k": "A tall tower to spot whales in the fjord.",
+  "sv": "Ett högt torn att spana efter valar i fjorden från.",
+  "ctx": "data.js:62 le Lookout', 'Valutkiken'], cost: 1600, nytt: '1.1', about:"
+ },
+ {
+  "k": "Ice House",
+  "sv": "Isboden",
+  "ctx": "data.js:63 { id: 'isbod', name:"
+ },
+ {
+  "k": "Ice from the fjord keeps the herring fresh all summer.",
+  "sv": "Is från fjorden håller sillen färsk hela sommaren.",
+  "ctx": "data.js:63 : ['Ice House', 'Isboden'], cost: 2000, nytt: '1.1', about:"
+ },
+ {
+  "k": "Rescue Station",
+  "sv": "Sjöräddningen",
+  "ctx": "data.js:64 { id: 'raddning', name:"
+ },
+ {
+  "k": "A fast boat ready for every storm.",
+  "sv": "En snabb båt redo för varje storm.",
+  "ctx": "data.js:64 Station', 'Sjöräddningen'], cost: 2500, nytt: '1.1', about:"
+ },
+ {
+  "k": "Lighthouse Museum",
+  "sv": "Fyrmuseet",
+  "ctx": "data.js:65 { id: 'museum', name:"
+ },
+ {
+  "k": "Old lamps, charts and Grim's stories, for every visitor.",
+  "sv": "Gamla lampor, sjökort och Grims historier, för varje besökare.",
+  "ctx": "data.js:65 ouse Museum', 'Fyrmuseet'], cost: 3200, nytt: '1.1', about:"
+ },
+ {
+  "k": "Gold glass",
+  "sv": "Guldglaset",
+  "ctx": "data.js:71 { id: 'guld', name:"
+ },
+ {
+  "k": "From the start.",
+  "sv": "Från början.",
+  "ctx": "data.js:71 ld glass', 'Guldglaset'], col: ['#ffd23f', '#fff3b0'], how:"
+ },
+ {
+  "k": "Ruby glass",
+  "sv": "Rubinglaset",
+  "ctx": "data.js:72 { id: 'rubin', name:"
+ },
+ {
+  "k": "Play every song on Herring Holm.",
+  "sv": "Spela alla låtar på Sillholmen.",
+  "ctx": "data.js:72 y glass', 'Rubinglaset'], col: ['#ff5a66', '#ffc2c6'], how:"
+ },
+ {
+  "k": "Emerald glass",
+  "sv": "Smaragdglaset",
+  "ctx": "data.js:73 { id: 'smaragd', name:"
+ },
+ {
+  "k": "Play every song on Mist Skerry.",
+  "sv": "Spela alla låtar på Dimskär.",
+  "ctx": "data.js:73 glass', 'Smaragdglaset'], col: ['#6fe07a', '#d4ffd0'], how:"
+ },
+ {
+  "k": "Sapphire glass",
+  "sv": "Safirglaset",
+  "ctx": "data.js:74 { id: 'safir', name:"
+ },
+ {
+  "k": "Play every song on Storm Night.",
+  "sv": "Spela alla låtar i Stormnatten.",
+  "ctx": "data.js:74 e glass', 'Safirglaset'], col: ['#5ab4ff', '#d2ecff'], how:"
+ },
+ {
+  "k": "Amethyst glass",
+  "sv": "Ametistglaset",
+  "ctx": "data.js:75 { id: 'ametist', name:"
+ },
+ {
+  "k": "Play every song in Whale Fjord.",
+  "sv": "Spela alla låtar i Valfjärden.",
+  "ctx": "data.js:75 glass', 'Ametistglaset'], col: ['#b98cff', '#ecdcff'], how:"
+ },
+ {
+  "k": "Pearl glass",
+  "sv": "Pärlglaset",
+  "ctx": "data.js:76 { id: 'parla', name:"
+ },
+ {
+  "k": "Sail into 7 daily storms, or finish the Northern Lights Week.",
+  "sv": "Segla in i 7 dagliga stormar, eller klara Norrskensveckan.",
+  "ctx": "data.js:76 rl glass', 'Pärlglaset'], col: ['#f4f1ff', '#ffffff'], how:"
+ },
+ {
+  "k": "Northern lights beam",
+  "sv": "Norrskensljuset",
+  "ctx": "data.js:78 export const NORRSKEN = { id: 'norrsken', name:"
+ },
+ {
+  "k": "Gull",
+  "sv": "Måsen",
+  "ctx": "data.js:83 { id: 'mas', name:"
+ },
+ {
+  "k": "Collect 10 stars.",
+  "sv": "Samla 10 stjärnor.",
+  "ctx": "data.js:83 { id: 'mas', name: ['Gull', 'Måsen'], how:"
+ },
+ {
+  "k": "Steals herring, but always comes back.",
+  "sv": "Snor sill, men kommer alltid tillbaka.",
+  "ctx": "data.js:83 ], how: ['Collect 10 stars.', 'Samla 10 stjärnor.'], about:"
+ },
+ {
+  "k": "Ship's cat",
+  "sv": "Skeppskatten",
+  "ctx": "data.js:84 { id: 'katt', name:"
+ },
+ {
+  "k": "Build the Cottage.",
+  "sv": "Bygg Stugan.",
+  "ctx": "data.js:84 { id: 'katt', name: ['Ship\\'s cat', 'Skeppskatten'], how:"
+ },
+ {
+  "k": "Keeps the mice away from the cargo.",
+  "sv": "Håller mössen borta från lasten.",
+  "ctx": "data.js:84 tten'], how: ['Build the Cottage.', 'Bygg Stugan.'], about:"
+ },
+ {
+  "k": "Seal",
+  "sv": "Sälen",
+  "ctx": "data.js:85 { id: 'sal', name:"
+ },
+ {
+  "k": "Sleeps on the rock below the lighthouse.",
+  "sv": "Sover på klippan under fyren.",
+  "ctx": "data.js:85 g on Mist Skerry.', 'Spela alla låtar på Dimskär.'], about:"
+ },
+ {
+  "k": "Puffin",
+  "sv": "Lunnefågeln",
+  "ctx": "data.js:86 { id: 'lunne', name:"
+ },
+ {
+  "k": "Keep the lamp lit 7 nights in a row.",
+  "sv": "Håll lampan tänd 7 nätter i rad.",
+  "ctx": "data.js:86 { id: 'lunne', name: ['Puffin', 'Lunnefågeln'], how:"
+ },
+ {
+  "k": "Small, proud and very orange.",
+  "sv": "Liten, stolt och väldigt orange.",
+  "ctx": "data.js:86 hts in a row.', 'Håll lampan tänd 7 nätter i rad.'], about:"
+ },
+ {
+  "k": "Whale",
+  "sv": "Valen",
+  "ctx": "data.js:87 { id: 'val', name:"
+ },
+ {
+  "k": "Get a star on every song in Whale Fjord.",
+  "sv": "Ta en stjärna på varje låt i Valfjärden.",
+  "ctx": "data.js:87 { id: 'val', name: ['Whale', 'Valen'], how:"
+ },
+ {
+  "k": "Sings along when the beam sweeps the fjord.",
+  "sv": "Sjunger med när ljuset sveper över fjorden.",
+  "ctx": "data.js:87 jord.', 'Ta en stjärna på varje låt i Valfjärden.'], about:"
+ },
+ {
+  "k": "Northern Lights Week",
+  "sv": "Norrskensveckan",
+  "ctx": "data.js:93 name:"
+ },
+ {
+  "k": "The aurora is out over the fjord. Save {0} ships a day for {1} cargo. Three days give the Pearl glass.",
+  "sv": "Norrskenet lyser över fjorden. Rädda {0} skepp om dagen för {1} last. Tre dagar ger Pärlglaset.",
+  "ctx": "data.js:94 about:"
+ },
+ {
+  "k": "There you are, apprentice! A storm is rolling in and the ships can't see a thing.",
+  "sv": "Där är du, lärling! En storm drar in och skeppen ser inte ett dugg.",
+  "ctx": "data.js:101 ["
+ },
+ {
+  "k": "When a buoy on the rope reaches the lifebuoy, tap. Every tap in time flashes the light.",
+  "sv": "När en boj på repet når livbojen, tryck. Varje tryck i takt blinkar ljuset.",
+  "ctx": "data.js:102 ["
+ },
+ {
+  "k": "Steady hands, apprentice!",
+  "sv": "Stadiga händer, lärling!",
+  "ctx": "data.js:104 good: ["
+ },
+ {
+  "k": "That's how a lighthouse sings!",
+  "sv": "Så sjunger en fyr!",
+  "ctx": "data.js:104 [['Steady hands, apprentice!', 'Stadiga händer, lärling!'],"
+ },
+ {
+  "k": "Ha! The herring boats are home!",
+  "sv": "Ha! Sillbåtarna är hemma!",
+  "ctx": "data.js:104 ['That\\'s how a lighthouse sings!', 'Så sjunger en fyr!'],"
+ },
+ {
+  "k": "Not bad. Not bad at all.",
+  "sv": "Inte illa. Inte illa alls.",
+  "ctx": "data.js:104 The herring boats are home!', 'Ha! Sillbåtarna är hemma!'],"
+ },
+ {
+  "k": "A few drifted, but most are safe.",
+  "sv": "Några drev iväg, men de flesta är i säkerhet.",
+  "ctx": "data.js:105 ok: ["
+ },
+ {
+  "k": "Keep the beat and the ships will follow.",
+  "sv": "Håll takten så följer skeppen.",
+  "ctx": "data.js:105 e safe.', 'Några drev iväg, men de flesta är i säkerhet.'],"
+ },
+ {
+  "k": "The storm won this one. Again, lad!",
+  "sv": "Stormen vann den här. En gång till!",
+  "ctx": "data.js:106 bad: ["
+ },
+ {
+  "k": "Listen to the drum, not the waves.",
+  "sv": "Lyssna på trumman, inte på vågorna.",
+  "ctx": "data.js:106 one. Again, lad!', 'Stormen vann den här. En gång till!'],"
+ },
+ {
+  "k": "No connection to the server right now.",
+  "sv": "Ingen kontakt med servern just nu.",
+  "ctx": "main.js:30 G.invite = () => { const k = vanner.kod(); if (!k) { say1(L("
+ },
+ {
+  "k": "New lamp glass: {0}",
+  "sv": "Nytt lampglas: {0}",
+  "ctx": "main.js:36 t8('glas_' + n.id); G.show('reward', { glas: n.id, title: L("
+ },
+ {
+  "k": "Choose it in the lamp room (Lamp tab). The light changes colour.",
+  "sv": "Välj det i lanternin (fliken Lampan). Ljuset byter färg.",
+  "ctx": "main.js:36 lass: {0}', 'Nytt lampglas: {0}'], glasName(n.id)), body: L("
+ },
+ {
+  "k": "{0} moves in!",
+  "sv": "{0} flyttar in!",
+  "ctx": "main.js:37 => x.id === n.id); G.show('reward', { djur: n.id, title: L("
+ },
+ {
+  "k": "All {0} lamp glasses!",
+  "sv": "Alla {0} lampglasen!",
+  "ctx": "main.js:38 t8('samling_klar'); G.show('reward', { glas: n.id, title: L("
+ },
+ {
+  "k": "The Northern Lights now shine from your lamp, and you get {0} cargo.",
+  "sv": "Nu lyser norrskenet ur din lampa, och du får {0} last.",
+  "ctx": "main.js:38 p glasses!', 'Alla {0} lampglasen!'], GLAS.length), body: L("
+ },
+ {
+  "k": "{0} is open!",
+  "sv": "{0} är öppen!",
+  "ctx": "main.js:68 8('o_' + (ii + 1)); G.show('reward', { island: ii, title: L("
+ },
+ {
+  "k": "The harbour can grow!",
+  "sv": "Hamnen kan växa!",
+  "ctx": "main.js:69 && canBuild()) G.show('reward', { icon: 'harbor', title: L("
+ },
+ {
+  "k": "You have cargo enough for: {0}. Open the harbour to build it.",
+  "sv": "Du har last nog till: {0}. Öppna hamnen och bygg.",
+  "ctx": "main.js:69 : L(['The harbour can grow!', 'Hamnen kan växa!']), body: L("
+ },
+ {
+  "k": "Today's goal is done: +{0} cargo. Days {1}/{2}.",
+  "sv": "Dagens mål är klart: +{0} last. Dagar {1}/{2}.",
+  "ctx": "main.js:73 ow('reward', { icon: 'whale', title: L(EVENT.name), body: L("
+ },
+ {
+  "k": "{0} nights in a row!",
+  "sv": "{0} nätter i rad!",
+  "ctx": "main.js:76 play('streak'); G.show('reward', { icon: 'flame', title: L("
+ },
+ {
+  "k": "The lamp burns bright. Keep it lit!",
+  "sv": "Lampan lyser klart. Håll den tänd!",
+  "ctx": "main.js:76 ts in a row!', '{0} nätter i rad!'], st.milestone), body: L("
+ },
+ {
+  "k": "Thank you! Your purchase is ready.",
+  "sv": "Tack! Ditt köp är klart.",
+  "ctx": "main.js:100 w('reward', { icon: 'check', title: productName(k), body: L("
+ },
+ {
+  "k": "Friend added!",
+  "sv": "Kompis tillagd!",
+  "ctx": "main.js:110 const res = await vanner.laggTill(k); if (res?.ok) { say1(L("
+ },
+ {
+  "k": "A storm is rolling in over Herring Holm. Today's storm is waiting.",
+  "sv": "En storm drar in över Sillholmen. Dagens storm väntar.",
+  "ctx": "notify.js:26 "
+ },
+ {
+  "k": "Grim has tuned the foghorn. Ships are out in the dark tonight.",
+  "sv": "Grim har stämt mistluren. Det är skepp ute i mörkret i kväll.",
+  "ctx": "notify.js:27 "
+ },
+ {
+  "k": "The herring boats are late and the fog is thick. Light the lamp?",
+  "sv": "Sillbåtarna är sena och dimman är tät. Tänder du lampan?",
+  "ctx": "notify.js:28 "
+ },
+ {
+  "k": "Thunder on the horizon. A new song needs a steady hand.",
+  "sv": "Åska vid horisonten. En ny låt behöver en stadig hand.",
+  "ctx": "notify.js:29 "
+ },
+ {
+  "k": "The harbour needs cargo, and the ships need your light.",
+  "sv": "Hamnen behöver last, och skeppen behöver ditt ljus.",
+  "ctx": "notify.js:30 "
+ },
+ {
+  "k": "Grim polished the lens twice. Time for a song?",
+  "sv": "Grim har putsat linsen två gånger. Dags för en låt?",
+  "ctx": "notify.js:31 "
+ },
+ {
+  "k": "Black waves tonight. Can you guide every ship home?",
+  "sv": "Svarta vågor i natt. Kan du lotsa hem varje skepp?",
+  "ctx": "notify.js:32 "
+ },
+ {
+  "k": "The keeper's logbook has a new storm in it. Your turn, apprentice.",
+  "sv": "Fyrvaktarens loggbok har fått en ny storm. Din tur, lärling.",
+  "ctx": "notify.js:33 "
+ },
+ {
+  "k": "Your lamp streak of {0} nights goes out tonight. One song is enough to keep it lit.",
+  "sv": "Din lampsvit på {0} nätter slocknar i kväll. En låt räcker för att hålla den tänd.",
+  "ctx": "notify.js:44 IDS.streak, prio: 0, t: at(solved ? 1 : 0, 20, 15), body: L("
+ },
+ {
+  "k": "New world open! Whale Fjord waits under the northern lights. Grim is keeping the lamp lit.",
+  "sv": "Ny värld öppen! Valfjärden väntar under norrskenet. Grim håller lampan tänd.",
+  "ctx": "notify.js:46 h({ id: IDS.back3, prio: 2, t: at(3, h, 5), body: valNy ? L("
+ },
+ {
+  "k": "Grim has kept the lamp lit for three nights. The ships are asking for you.",
+  "sv": "Grim har hållit lampan tänd i tre nätter. Skeppen frågar efter dig.",
+  "ctx": "notify.js:46 en väntar under norrskenet. Grim håller lampan tänd.']) : L("
+ },
+ {
+  "k": "New world open! The lighthouse has been dark for a week, and Whale Fjord is waiting.",
+  "sv": "Ny värld öppen! Fyren har varit mörk i en vecka, och Valfjärden väntar.",
+  "ctx": "notify.js:47 h({ id: IDS.back7, prio: 2, t: at(7, h, 5), body: valNy ? L("
+ },
+ {
+  "k": "The lighthouse has been dark for a week. One song lights it again.",
+  "sv": "Fyren har varit mörk i en vecka. En låt tänder den igen.",
+  "ctx": "notify.js:47 en har varit mörk i en vecka, och Valfjärden väntar.']) : L("
+ },
+ {
+  "k": "Coming soon",
+  "sv": "Kommer snart",
+  "ctx": "screens.js:128 text(c, L("
+ },
+ {
+  "k": "Collect {0} ★ to sail here",
+  "sv": "Samla {0} ★ för att segla hit",
+  "ctx": "screens.js:131 text(c, L("
+ },
+ {
+  "k": "You have {0} ★",
+  "sv": "Du har {0} ★",
+  "ctx": "screens.js:132 text(c, L("
+ },
+ {
+  "k": "Open now: {0}",
+  "sv": "Öppna nu: {0}",
+  "ctx": "screens.js:133 button(c, bx + 8, by + bh - 30, bw - 16, 22, L("
+ },
+ {
+  "k": "Aurora ✓ today",
+  "sv": "Norrsken ✓ i dag",
+  "ctx": "screens.js:141 button(c, mx + mw - 6 - 104, pby, 104, 20, ok ? L("
+ },
+ {
+  "k": "Aurora {0}/{1}",
+  "sv": "Norrsken {0}/{1}",
+  "ctx": "screens.js:141 104, 20, ok ? L(['Aurora ✓ today', 'Norrsken ✓ i dag']) : L("
+ },
+ {
+  "k": "Master pass",
+  "sv": "Fyrpasset",
+  "ctx": "screens.js:143 if (passPitch() && open) button(c, mx + 6, pby, 86, 20, L("
+ },
+ {
+  "k": "Next: {0} · {1}",
+  "sv": "Nästa: {0} · {1}",
+  "ctx": "screens.js:148 text(c, L("
+ },
+ {
+  "k": "PLAY",
+  "sv": "SPELA",
+  "ctx": "screens.js:149 button(c, bx, by + 14, bw, 34, L("
+ },
+ {
+  "k": "{0} cargo",
+  "sv": "{0} last",
+  "ctx": "screens.js:151 icon(c, 'cargo', bx, by + 52); text(c, L("
+ },
+ {
+  "k": "Build: {0}!",
+  "sv": "Bygg: {0}!",
+  "ctx": "screens.js:153 if (nb) text(c, canBuild() ? L("
+ },
+ {
+  "k": "Storm",
+  "sv": "Storm",
+  "ctx": "screens.js:159 [['daily', L("
+ },
+ {
+  "k": "Lamp",
+  "sv": "Lampan",
+  "ctx": "screens.js:160 ['lamp', L("
+ },
+ {
+  "k": "Harbour",
+  "sv": "Hamnen",
+  "ctx": "screens.js:161 ['harbor', L("
+ },
+ {
+  "k": "Shop",
+  "sv": "Butik",
+  "ctx": "screens.js:162 ['shop', L("
+ },
+ {
+  "k": "Friends",
+  "sv": "Vänner",
+  "ctx": "screens.js:163 ['friends', L("
+ },
+ {
+  "k": "NEW",
+  "sv": "NY",
+  "ctx": "screens.js:174 const s = L("
+ },
+ {
+  "k": "Paused",
+  "sv": "Paus",
+  "ctx": "screens.js:185 const r = modal(c, 190, 150, L("
+ },
+ {
+  "k": "Continue",
+  "sv": "Fortsätt",
+  "ctx": "screens.js:186 button(c, r.x + 4, r.y + 4, r.w - 8, 26, L("
+ },
+ {
+  "k": "Start over",
+  "sv": "Börja om",
+  "ctx": "screens.js:187 button(c, r.x + 4, r.y + 36, r.w - 8, 22, L("
+ },
+ {
+  "k": "Settings",
+  "sv": "Inställningar",
+  "ctx": "screens.js:188 button(c, r.x + 4, r.y + 64, r.w - 8, 22, L("
+ },
+ {
+  "k": "Sea chart",
+  "sv": "Sjökortet",
+  "ctx": "screens.js:189 button(c, r.x + 4, r.y + 92, r.w - 8, 22, L("
+ },
+ {
+  "k": "{0} ships · {1} bpm",
+  "sv": "{0} skepp · {1} bpm",
+  "ctx": "screens.js:199 text(c, L("
+ },
+ {
+  "k": "Best {0} · {1}% · {2}/{3} ships",
+  "sv": "Bäst {0} · {1}% · {2}/{3} skepp",
+  "ctx": "screens.js:203 text(c, L("
+ },
+ {
+  "k": "Not played yet. Keep the light in time and guide every ship home.",
+  "sv": "Inte spelad än. Håll ljuset i takt och lotsa hem varje skepp.",
+  "ctx": "screens.js:204 } else para(c, L("
+ },
+ {
+  "k": "Collect {0} ★ to sail to {1}, or open it in the shop.",
+  "sv": "Samla {0} ★ för att segla till {1}, eller öppna den i butiken.",
+  "ctx": "screens.js:209 para(c, L("
+ },
+ {
+  "k": "Play {0} first.",
+  "sv": "Spela {0} först.",
+  "ctx": "screens.js:211 } else para(c, L("
+ },
+ {
+  "k": "Today's storm",
+  "sv": "Dagens storm",
+  "ctx": "screens.js:218 const title = d.daily ? L("
+ },
+ {
+  "k": "New best!",
+  "sv": "Nytt rekord!",
+  "ctx": "screens.js:225 if (d.res?.newBest && !d.res.first) text(c, L("
+ },
+ {
+  "k": "{0} of {1} ships saved",
+  "sv": "{0} av {1} skepp räddade",
+  "ctx": "screens.js:231 text(c, L("
+ },
+ {
+  "k": "{0}% in time · combo {1}",
+  "sv": "{0}% i takt · combo {1}",
+  "ctx": "screens.js:232 text(c, L("
+ },
+ {
+  "k": "+{0} cargo for the harbour",
+  "sv": "+{0} last till hamnen",
+  "ctx": "screens.js:234 icon(c, 'cargo', r.x, y - 2); text(c, L("
+ },
+ {
+  "k": "Again",
+  "sv": "Igen",
+  "ctx": "screens.js:243 button(c, r.x, y, r.w / 2 - 3, 26, L("
+ },
+ {
+  "k": "Share",
+  "sv": "Dela",
+  "ctx": "screens.js:244 button(c, r.x + r.w / 2 + 3, y, r.w / 2 - 3, 26, L("
+ },
+ {
+  "k": "NEXT: {0}",
+  "sv": "NÄSTA: {0}",
+  "ctx": "screens.js:246 button(c, r.x, y, r.w, 26, L("
+ },
+ {
+  "k": "Try again",
+  "sv": "Försök igen",
+  "ctx": "screens.js:247 } else button(c, r.x, y, r.w, 26, L("
+ },
+ {
+  "k": "Herring Holm harbour",
+  "sv": "Hamnen på Sillholmen",
+  "ctx": "screens.js:305 const r = modal(c, 236, 262, L("
+ },
+ {
+  "k": "{0}/{1} built",
+  "sv": "{0}/{1} byggda",
+  "ctx": "screens.js:309 text(c, L("
+ },
+ {
+  "k": "Every building is up! The island is alive again, and the inn sings your songs every night.",
+  "sv": "Allt är byggt! Ön lever igen, och krogen sjunger dina låtar varje kväll.",
+  "ctx": "screens.js:312 if (!nb) { para(c, L("
+ },
+ {
+  "k": "Next: {0}",
+  "sv": "Nästa: {0}",
+  "ctx": "screens.js:313 text(c, L("
+ },
+ {
+  "k": "BUILD: {0}",
+  "sv": "BYGG: {0}",
+  "ctx": "screens.js:319 if (canBuild()) button(c, r.x + 8, y, r.w - 16, 28, L("
+ },
+ {
+  "k": "Built! {0}",
+  "sv": "Byggt! {0}",
+  "ctx": "screens.js:319 .show('reward', { icon: 'harbor', title: L(b.name), body: L("
+ },
+ {
+  "k": "Save {0} more cargo. Every ship you guide home brings {1}.",
+  "sv": "Spara {0} last till. Varje skepp du lotsar hem ger {1}.",
+  "ctx": "screens.js:320 else para(c, L("
+ },
+ {
+  "k": "Lamp streak",
+  "sv": "Lampsviten",
+  "ctx": "screens.js:324 const r = modal(c, 214, 168, L("
+ },
+ {
+  "k": "{0} nights in a row",
+  "sv": "{0} nätter i rad",
+  "ctx": "screens.js:326 text(c, L("
+ },
+ {
+  "k": "Play one song a day to keep the lamp lit. One missed day a week is forgiven, and storm shields from the daily gift cover more.",
+  "sv": "Spela en låt om dagen så hålls lampan tänd. En missad dag i veckan förlåts, och stormskydd från dagens gåva täcker fler.",
+  "ctx": "screens.js:327 para(c, L("
+ },
+ {
+  "k": "Storm shields: {0}",
+  "sv": "Stormskydd: {0}",
+  "ctx": "screens.js:328 icon(c, 'freeze', r.x + 2, r.y + r.h - 30); text(c, L("
+ },
+ {
+  "k": "Best: {0}",
+  "sv": "Bäst: {0}",
+  "ctx": "screens.js:329 text(c, L("
+ },
+ {
+  "k": "Today's gift",
+  "sv": "Dagens gåva",
+  "ctx": "screens.js:334 const r = modal(c, 236, 236, L("
+ },
+ {
+  "k": "One gift for every day you visit. Missing a day never takes anything away.",
+  "sv": "En gåva för varje dag du kommer. En missad dag tar aldrig bort något.",
+  "ctx": "screens.js:335 para(c, L("
+ },
+ {
+  "k": "Day {0}",
+  "sv": "Dag {0}",
+  "ctx": "screens.js:342 text(c, L("
+ },
+ {
+  "k": "Chest",
+  "sv": "Kista",
+  "ctx": "screens.js:345 text(c, g.chest ? L("
+ },
+ {
+  "k": "TAKE IT",
+  "sv": "TA EMOT",
+  "ctx": "screens.js:348 eady()) button(c, r.x + 10, r.y + r.h - 28, r.w - 20, 26, L("
+ },
+ {
+  "k": " (streak +{0}%)",
+  "sv": " (sviten +{0}%)",
+  "ctx": "screens.js:353 if (g.bonus) parts[0] += L("
+ },
+ {
+  "k": "a storm shield",
+  "sv": "ett stormskydd",
+  "ctx": "screens.js:354 if (g.freeze) parts.push(L("
+ },
+ {
+  "k": " and ",
+  "sv": " och ",
+  "ctx": "screens.js:355 title: L(['Day {0}', 'Dag {0}'], g.day), body: parts.join(L("
+ },
+ {
+  "k": "Come back tomorrow!",
+  "sv": "Kom tillbaka i morgon!",
+  "ctx": "screens.js:357 else text(c, L("
+ },
+ {
+  "k": "Lighthouse Master's Pass",
+  "sv": "Fyrmästarens pass",
+  "ctx": "screens.js:376 pass: { name:"
+ },
+ {
+  "k": "Every island now and every new island later, and double cargo for the harbour.",
+  "sv": "Alla öar nu och varje ny ö som kommer, och dubbel last till hamnen.",
+  "ctx": "screens.js:376 : ['Lighthouse Master\\'s Pass', 'Fyrmästarens pass'], what:"
+ },
+ {
+  "k": "Open Storm Night now: six dark synth songs with thunder and black waves.",
+  "sv": "Öppna Stormnatten nu: sex mörka synthlåtar med åska och svarta vågor.",
+  "ctx": "screens.js:377 stormnatten: { name: ['Storm Night', 'Stormnatten'], what:"
+ },
+ {
+  "k": "Pilot's Starter Pack",
+  "sv": "Startpaket Lotsen",
+  "ctx": "screens.js:378 lotsen: { name:"
+ },
+ {
+  "k": "Open Mist Skerry now and get 300 cargo for the harbour.",
+  "sv": "Öppna Dimskär direkt och få 300 last till hamnen.",
+  "ctx": "screens.js:378 name: ['Pilot\\'s Starter Pack', 'Startpaket Lotsen'], what:"
+ },
+ {
+  "k": "Open Whale Fjord now: five of the hardest songs, whales and the northern lights.",
+  "sv": "Öppna Valfjärden nu: fem av de svåraste låtarna, valar och norrsken.",
+  "ctx": "screens.js:379 valfjarden: { name: ['Whale Fjord', 'Valfjärden'], what:"
+ },
+ {
+  "k": "Northern Lights Lamp",
+  "sv": "Norrskenslampan",
+  "ctx": "screens.js:380 norrsken: { name:"
+ },
+ {
+  "k": "All six lamp glasses now and the shifting northern lights. Looks only.",
+  "sv": "Alla sex lampglas nu och norrskensljuset som skiftar. Bara utseende.",
+  "ctx": "screens.js:380 { name: ['Northern Lights Lamp', 'Norrskenslampan'], what:"
+ },
+ {
+  "k": "Purchases are made in the iPhone app.",
+  "sv": "Köp görs i iPhone-appen.",
+  "ctx": "screens.js:385 if (!canBuy()) { say1(L("
+ },
+ {
+  "k": "The purchase is waiting for approval.",
+  "sv": "Köpet väntar på godkännande.",
+  "ctx": "screens.js:390 else if (res === 'pending') say1(L("
+ },
+ {
+  "k": "Could not reach the App Store.",
+  "sv": "Kunde inte nå App Store.",
+  "ctx": "screens.js:391 else if (res === 'error') say1(L("
+ },
+ {
+  "k": "Purchases restored.",
+  "sv": "Köpen är återställda.",
+  "ctx": "screens.js:393 h the App Store.', 'Kunde inte nå App Store.']) : n > 0 ? L("
+ },
+ {
+  "k": "Nothing to restore.",
+  "sv": "Inget att återställa.",
+  "ctx": "screens.js:393 0 ? L(['Purchases restored.', 'Köpen är återställda.']) : L("
+ },
+ {
+  "k": "A week at the lamp! The master's pass opens every island for good.",
+  "sv": "En vecka vid lampan! Fyrmästarens pass öppnar alla öar för gott.",
+  "ctx": "screens.js:397 if (d.pitch || passPitch()) y += para(c, d.pitch || L("
+ },
+ {
+  "k": "Offer: {0} left",
+  "sv": "Erbjudande: {0} kvar",
+  "ctx": "screens.js:418 if (k === 'lotsen' && offerLeft() > 0 && !own) text(c, L("
+ },
+ {
+  "k": "✓ Unlocked",
+  "sv": "✓ Upplåst",
+  "ctx": "screens.js:419 button(c, r.x + 40, y + h - 26, r.w - 48, 22, own ? L("
+ },
+ {
+  "k": "One-time purchases. No ads, no tracking. Every island can be opened with stars, without paying.",
+  "sv": "Engångsköp. Inga annonser, ingen spårning. Alla öar går att öppna med stjärnor, utan att betala.",
+  "ctx": "screens.js:423 para(c, L("
+ },
+ {
+  "k": "Restore purchases",
+  "sv": "Återställ köp",
+  "ctx": "screens.js:424 button(c, r.x + 30, r.y + r.h - 22, r.w - 60, 20, L("
+ },
+ {
+  "k": "Grim's old pilot charts: sail to Mist Skerry right away, and 300 cargo to start building the harbour.",
+  "sv": "Grims gamla lotskartor: segla till Dimskär direkt, och 300 last att börja bygga hamnen med.",
+  "ctx": "screens.js:432 para(c, L("
+ },
+ {
+  "k": "Offer ends in {0}",
+  "sv": "Erbjudandet slutar om {0}",
+  "ctx": "screens.js:433 text(c, L("
+ },
+ {
+  "k": "Gold",
+  "sv": "Guld",
+  "ctx": "screens.js:443 const KORT_GLAS = { guld:"
+ },
+ {
+  "k": "Ruby",
+  "sv": "Rubin",
+  "ctx": "screens.js:443 const KORT_GLAS = { guld: ['Gold', 'Guld'], rubin:"
+ },
+ {
+  "k": "Emerald",
+  "sv": "Smaragd",
+  "ctx": "screens.js:443 guld: ['Gold', 'Guld'], rubin: ['Ruby', 'Rubin'], smaragd:"
+ },
+ {
+  "k": "Sapphire",
+  "sv": "Safir",
+  "ctx": "screens.js:443 ['Ruby', 'Rubin'], smaragd: ['Emerald', 'Smaragd'], safir:"
+ },
+ {
+  "k": "Amethyst",
+  "sv": "Ametist",
+  "ctx": "screens.js:443 merald', 'Smaragd'], safir: ['Sapphire', 'Safir'], ametist:"
+ },
+ {
+  "k": "Pearl",
+  "sv": "Pärla",
+  "ctx": "screens.js:443 pphire', 'Safir'], ametist: ['Amethyst', 'Ametist'], parla:"
+ },
+ {
+  "k": "Aurora",
+  "sv": "Norrsken",
+  "ctx": "screens.js:443 Amethyst', 'Ametist'], parla: ['Pearl', 'Pärla'], norrsken:"
+ },
+ {
+  "k": "Cat",
+  "sv": "Katten",
+  "ctx": "screens.js:444 const KORT_DJUR = { mas: ['Gull', 'Måsen'], katt:"
+ },
+ {
+  "k": "The lamp room",
+  "sv": "Lanterninen",
+  "ctx": "screens.js:449 const r = modal(c, 240, gcFinns() ? 316 : 290, L("
+ },
+ {
+  "k": "Lamp glass {0}/{1}",
+  "sv": "Lampglas {0}/{1}",
+  "ctx": "screens.js:452 text(c, L("
+ },
+ {
+  "k": "Complete!",
+  "sv": "Komplett!",
+  "ctx": "screens.js:453 text(c, samlingKlar() ? L("
+ },
+ {
+  "k": "All six: northern lights + {0} cargo",
+  "sv": "Alla sex: norrsken + {0} last",
+  "ctx": "screens.js:453 text(c, samlingKlar() ? L(['Complete!', 'Komplett!']) : L("
+ },
+ {
+  "k": "The lamp now shines with {0}.",
+  "sv": "Lampan lyser nu med {0}.",
+  "ctx": "screens.js:464 if (own) { valjLampa(id); play('klick'); say1(L("
+ },
+ {
+  "k": "Collect all six glasses, or get the Northern Lights Lamp in the shop.",
+  "sv": "Samla alla sex glasen, eller ta Norrskenslampan i butiken.",
+  "ctx": "screens.js:465 else say1(id === NORRSKEN.id ? L("
+ },
+ {
+  "k": "Friends at the lighthouse {0}/{1}",
+  "sv": "Djuren vid fyren {0}/{1}",
+  "ctx": "screens.js:471 text(c, L("
+ },
+ {
+  "k": "No friend on the gallery.",
+  "sv": "Inget djur på galleriet.",
+  "ctx": "screens.js:479 id ? L(['{0}: {1}', '{0}: {1}'], L(d.name), L(d.about)) : L("
+ },
+ {
+  "k": "Tap a glass or a friend you have to use it. The friend sits by the lighthouse while you play.",
+  "sv": "Tryck på ett glas eller ett djur du har för att välja det. Djuret sitter vid fyren när du spelar.",
+  "ctx": "screens.js:482 para(c, L("
+ },
+ {
+  "k": "Ships saved today",
+  "sv": "Räddade skepp i dag",
+  "ctx": "screens.js:494 text(c, L("
+ },
+ {
+  "k": "Done for today! +{0} cargo",
+  "sv": "Klart för i dag! +{0} last",
+  "ctx": "screens.js:496 text(c, eventKlartIdag() ? L("
+ },
+ {
+  "k": "Days done: {0}/{1}",
+  "sv": "Klarade dagar: {0}/{1}",
+  "ctx": "screens.js:497 text(c, L("
+ },
+ {
+  "k": "Until {0}",
+  "sv": "Till {0}",
+  "ctx": "screens.js:499 text(c, L("
+ },
+ {
+  "k": "Today's storm #{0}",
+  "sv": "Dagens storm #{0}",
+  "ctx": "screens.js:511 const r = modal(c, 236, 270, L("
+ },
+ {
+  "k": "harder, darker",
+  "sv": "svårare, mörkare",
+  "ctx": "screens.js:514 text(c, islandName(ds.song.ii) + ' · ' + L("
+ },
+ {
+  "k": "Same storm for everyone. ×1.5 cargo.",
+  "sv": "Samma storm för alla. ×1,5 last.",
+  "ctx": "screens.js:515 text(c, L("
+ },
+ {
+  "k": "Your best: {0}",
+  "sv": "Ditt bästa: {0}",
+  "ctx": "screens.js:517 ars | 0, r.x + 2, y + 2, { outline: PAL.paper }); text(c, L("
+ },
+ {
+  "k": "SAIL INTO THE STORM",
+  "sv": "SEGLA IN I STORMEN",
+  "ctx": "screens.js:518 r.w / 2 - 3 : r.w, 26, rec?.done ? L(['Again', 'Igen']) : L("
+ },
+ {
+  "k": "Friends today",
+  "sv": "Kompisar i dag",
+  "ctx": "screens.js:522 text(c, L("
+ },
+ {
+  "k": "not yet",
+  "sv": "inte än",
+  "ctx": "screens.js:528 - 4, yy, { align: 'r', color: PAL.ink3 }); } else text(c, L("
+ },
+ {
+  "k": "Add friends with a code and compare your storms.",
+  "sv": "Lägg till kompisar med en kod och jämför era stormar.",
+  "ctx": "screens.js:530 if (list.length < 2) para(c, L("
+ },
+ {
+  "k": "Your lighthouse code",
+  "sv": "Din fyrkod",
+  "ctx": "screens.js:542 text(c, L("
+ },
+ {
+  "k": "Enter a friend's code",
+  "sv": "Skriv en kompis kod",
+  "ctx": "screens.js:549 text(c, L("
+ },
+ {
+  "k": "No player has that code.",
+  "sv": "Ingen spelare har den koden.",
+  "ctx": "screens.js:560 kompis'); } else { play('fel'); say1(res?.fel === 'kod' ? L("
+ },
+ {
+  "k": "That is your own code.",
+  "sv": "Det är din egen kod.",
+  "ctx": "screens.js:560 'Ingen spelare har den koden.']) : res?.fel === 'egen' ? L("
+ },
+ {
+  "k": "Could not reach the server.",
+  "sv": "Kunde inte nå servern.",
+  "ctx": "screens.js:560 ? L(['That is your own code.', 'Det är din egen kod.']) : L("
+ },
+ {
+  "k": "Cancel",
+  "sv": "Avbryt",
+  "ctx": "screens.js:564 ton(c, r.x + 40, y + 40 + 4 * (kh + 4) + 2, r.w - 80, 20, L("
+ },
+ {
+  "k": "Add a friend with a code",
+  "sv": "Lägg till kompis med kod",
+  "ctx": "screens.js:567 button(c, r.x, y, r.w, 22, L("
+ },
+ {
+  "k": "Looking for your friends …",
+  "sv": "Letar efter dina kompisar …",
+  "ctx": "screens.js:570 if (!list.length) { para(c, fr.busy && !fr.list ? L("
+ },
+ {
+  "k": "No friends yet. Share your code, and you will see each other's daily storm and who is at the lamp.",
+  "sv": "Inga kompisar än. Dela din kod, så ser ni varandras dagliga storm och vem som är vid lampan.",
+  "ctx": "screens.js:570 ng for your friends …', 'Letar efter dina kompisar …']) : L("
+ },
+ {
+  "k": "nights",
+  "sv": "nätter",
+  "ctx": "screens.js:577 , '{0} ★'], f.rang | 0) + (f.streak ? ` · ${f.streak} ` + L("
+ },
+ {
+  "k": "no storm yet",
+  "sv": "ingen storm än",
+  "ctx": "screens.js:578 yy + 15, { align: 'r', color: PAL.lamp }); } else text(c, L("
+ },
+ {
+  "k": "Language",
+  "sv": "Språk",
+  "ctx": "screens.js:602 text(c, L("
+ },
+ {
+  "k": "Music",
+  "sv": "Musik",
+  "ctx": "screens.js:607 toggle(c, r.x + 2, y, r.w - 4, L("
+ },
+ {
+  "k": "Sound",
+  "sv": "Ljud",
+  "ctx": "screens.js:608 toggle(c, r.x + 2, y, r.w - 4, L("
+ },
+ {
+  "k": "Reminders",
+  "sv": "Påminnelser",
+  "ctx": "screens.js:609 toggle(c, r.x + 2, y, r.w - 4, L("
+ },
+ {
+  "k": "Timing ({0} ms)",
+  "sv": "Takt ({0} ms)",
+  "ctx": "screens.js:612 b(L("
+ },
+ {
+  "k": "How to play",
+  "sv": "Så spelar du",
+  "ctx": "screens.js:613 b(L("
+ },
+ {
+  "k": "More games from 8bitcat",
+  "sv": "Fler spel från 8bitcat",
+  "ctx": "screens.js:614 b(L("
+ },
+ {
+  "k": "Rate the game",
+  "sv": "Betygsätt spelet",
+  "ctx": "screens.js:616 b(L("
+ },
+ {
+  "k": "Reset my lighthouse code",
+  "sv": "Nollställ min fyrkod",
+  "ctx": "screens.js:617 b(L("
+ },
+ {
+  "k": "Tap again to erase your code and friends from the server.",
+  "sv": "Tryck igen för att radera din kod och dina vänner från servern.",
+  "ctx": "screens.js:618 .floor(G.t / 8)) { G.resetAsk = Math.floor(G.t / 8); say1(L("
+ },
+ {
+  "k": "Erased. You have a new code.",
+  "sv": "Raderat. Du har fått en ny kod.",
+  "ctx": "screens.js:620 say1(q.ok ? L("
+ },
+ {
+  "k": "Could not reach the server. Try again later.",
+  "sv": "Kunde inte nå servern. Försök igen senare.",
+  "ctx": "screens.js:620 have a new code.', 'Raderat. Du har fått en ny kod.']) : L("
+ },
+ {
+  "k": "Privacy",
+  "sv": "Integritet",
+  "ctx": "screens.js:622 b(L("
+ },
+ {
+  "k": "Support",
+  "sv": "Support",
+  "ctx": "screens.js:623 b(L("
+ },
+ {
+  "k": "Timing",
+  "sv": "Takt",
+  "ctx": "screens.js:632 const r = modal(c, 226, 262, L("
+ },
+ {
+  "k": "Tap the big button exactly on each click. If notes feel early or late, this fixes it for your phone and headphones.",
+  "sv": "Tryck på den stora knappen exakt på varje klick. Känns bojarna tidiga eller sena rättar det här till det för din telefon och dina hörlurar.",
+  "ctx": "screens.js:637 para(c, L("
+ },
+ {
+  "k": "Done!",
+  "sv": "Klart!",
+  "ctx": "screens.js:652 text(c, calib.done ? L("
+ },
+ {
+  "k": "{0} ms",
+  "sv": "{0} ms",
+  "ctx": "screens.js:655 text(c, L("
+ },
+ {
+  "k": "Done",
+  "sv": "Klar",
+  "ctx": "screens.js:658 button(c, r.x + r.w / 2 + 3, y + 28, r.w / 2 - 3, 22, L("
+ },
+ {
+  "k": "Tap in time",
+  "sv": "Tryck i takt",
+  "ctx": "screens.js:663 ['ton',"
+ },
+ {
+  "k": "Buoys float along the rope. Tap anywhere when a buoy reaches the lifebuoy. Each tap flashes the lighthouse.",
+  "sv": "Bojar flyter längs repet. Tryck var som helst när en boj når livbojen. Varje tryck blinkar fyren.",
+  "ctx": "screens.js:663 ['ton', ['Tap in time', 'Tryck i takt'],"
+ },
+ {
+  "k": "Hold the blue",
+  "sv": "Håll de blå",
+  "ctx": "screens.js:664 ['ton_hall',"
+ },
+ {
+  "k": "A blue buoy with a long rope: hold your finger down until the rope has passed, then let go.",
+  "sv": "En blå boj med långt rep: håll kvar fingret tills repet har passerat, släpp sedan.",
+  "ctx": "screens.js:664 ['ton_hall', ['Hold the blue', 'Håll de blå'],"
+ },
+ {
+  "k": "Swipe the red",
+  "sv": "Svep de röda",
+  "ctx": "screens.js:665 ['ton_svep',"
+ },
+ {
+  "k": "A red buoy with an arrow: swipe your finger in time, in any direction.",
+  "sv": "En röd boj med pil: svep med fingret i takt, åt vilket håll som helst.",
+  "ctx": "screens.js:665 ['ton_svep', ['Swipe the red', 'Svep de röda'],"
+ },
+ {
+  "k": "Save the ships",
+  "sv": "Rädda skeppen",
+  "ctx": "screens.js:666 ['skepp',"
+ },
+ {
+  "k": "Every song guides a few ships through the storm. Hit enough of a ship's notes and it reaches the harbour. Stars open new islands.",
+  "sv": "Varje låt lotsar några skepp genom stormen. Träffa tillräckligt av ett skepps toner så når det hamnen. Stjärnor öppnar nya öar.",
+  "ctx": "screens.js:666 ['skepp', ['Save the ships', 'Rädda skeppen'],"
+ },
+ {
+  "k": "Every day",
+  "sv": "Varje dag",
+  "ctx": "screens.js:667 ['i_harbor',"
+ },
+ {
+  "k": "Saved ships bring cargo to build the harbour. Sail into today's storm, keep your lamp streak lit and take the daily gift.",
+  "sv": "Räddade skepp ger last att bygga hamnen med. Segla in i dagens storm, håll lampsviten tänd och ta dagens gåva.",
+  "ctx": "screens.js:667 ['i_harbor', ['Every day', 'Varje dag'],"
+ },
+ {
+  "k": "Back",
+  "sv": "Tillbaka",
+  "ctx": "screens.js:679 if (i > 0) button(c, r.x, by, bw, 22, L("
+ },
+ {
+  "k": "Skip",
+  "sv": "Hoppa över",
+  "ctx": "screens.js:680 else button(c, r.x, by, bw, 22, L("
+ },
+ {
+  "k": "Next",
+  "sv": "Nästa",
+  "ctx": "screens.js:681 button(c, r.x + bw + 8, by, bw, 22, i < n - 1 ? L("
+ },
+ {
+  "k": "More games",
+  "sv": "Fler spel",
+  "ctx": "screens.js:702 const r = modal(c, 236, 340, L("
+ },
+ {
+  "k": "More games from 8bitcat. A tap opens the App Store.",
+  "sv": "Fler spel från 8bitcat. Ett tryck öppnar App Store.",
+  "ctx": "screens.js:704 const y0 = r.y + para(c, L("
+ },
+ {
+  "k": "Looking for games …",
+  "sv": "Letar efter spel …",
+  "ctx": "screens.js:705 if (!fler.list) { para(c, L("
+ },
+ {
+  "k": "Storm warning",
+  "sv": "Stormvarning",
+  "ctx": "screens.js:726 const r = modal(c, 222, 196, L("
+ },
+ {
+  "k": "Well played, apprentice! A new storm rolls in every day, and your friends can challenge you. Shall I ring the bell when it comes?",
+  "sv": "Bra spelat, lärling! En ny storm drar in varje dag, och dina kompisar kan utmana dig. Ska jag ringa i klockan när den kommer?",
+  "ctx": "screens.js:728 para(c, L("
+ },
+ {
+  "k": "At most one reminder a day. Turn it off in the settings.",
+  "sv": "Högst en påminnelse om dagen. Stäng av i inställningarna.",
+  "ctx": "screens.js:729 para(c, L("
+ },
+ {
+  "k": "Yes, remind me",
+  "sv": "Ja, påminn mig",
+  "ctx": "screens.js:730 button(c, r.x, r.y + r.h - 52, r.w, 24, L("
+ },
+ {
+  "k": "Not now",
+  "sv": "Inte nu",
+  "ctx": "screens.js:731 button(c, r.x + 30, r.y + r.h - 22, r.w - 60, 20, L("
+ },
+ {
+  "k": "Beacon Beat – today's storm #{0}\n{1}  {2} points on {3}\nCan you guide more ships home?",
+  "sv": "Beacon Beat – dagens storm #{0}\n{1}  {2} poäng på {3}\nKan du lotsa hem fler skepp?",
+  "ctx": "share.js:11 return L("
+ },
+ {
+  "k": "{0} points",
+  "sv": "{0} poäng",
+  "ctx": "share.js:27 text(c, L("
+ },
+ {
+  "k": "Can you guide more ships home?",
+  "sv": "Kan du lotsa hem fler skepp?",
+  "ctx": "share.js:30 text(c, L("
+ },
+ {
+  "k": "Keep the light with me in Beacon Beat! My lighthouse code: {0}",
+  "sv": "Håll ljuset med mig i Beacon Beat! Min fyrkod: {0}",
+  "ctx": "share.js:58 const msg = L("
+ },
+ {
+  "k": "The storm is coming …",
+  "sv": "Stormen kommer …",
+  "ctx": "spel.js:133 if (R.state === 'load') { text(c, L("
+ },
+ {
+  "k": "SAVED!",
+  "sv": "RÄDDAT!",
+  "ctx": "spel.js:199 { alpha: 1 - u * 0.8, flip: true }); if (u < 0.5) text(c, L("
+ },
+ {
+  "k": "PERFECT!",
+  "sv": "PERFEKT!",
+  "ctx": "spel.js:296 perfekt: ["
+ },
+ {
+  "k": "GOOD",
+  "sv": "BRA",
+  "ctx": "spel.js:296 perfekt: [['PERFECT!', 'PERFEKT!'], PAL.lamp], bra: ["
+ },
+ {
+  "k": "MISS",
+  "sv": "MISS",
+  "ctx": "spel.js:296 KT!'], PAL.lamp], bra: [['GOOD', 'BRA'], PAL.paper], miss: ["
+ },
+ {
+  "k": "HELD!",
+  "sv": "HÅLLET!",
+  "ctx": "spel.js:297 hall: ["
+ },
+ {
+  "k": "LET GO",
+  "sv": "SLÄPPTE",
+  "ctx": "spel.js:297 hall: [['HELD!', 'HÅLLET!'], PAL.foam], slapp: ["
+ },
+ {
+  "k": "Swipe on red buoys!",
+  "sv": "Svep på röda bojar!",
+  "ctx": "spel.js:307 if (p.hint === 'swipe') text(c, L("
+ },
+ {
+  "k": "Combo {0}",
+  "sv": "Combo {0}",
+  "ctx": "spel.js:322 text(c, L("
+ },
+ {
+  "k": "Saved {0}/{1} ships",
+  "sv": "Räddade {0}/{1} skepp",
+  "ctx": "spel.js:329 text(c, L("
+ },
+ {
+  "k": "{0} on the rocks",
+  "sv": "{0} på klipporna",
+  "ctx": "spel.js:330 if (done > saved) text(c, L("
+ },
+ {
+  "k": "Tap to continue",
+  "sv": "Tryck för att fortsätta",
+  "ctx": "spel.js:345 if (Math.floor(G.t * 2) % 2) text(c, L("
+ },
+ {
+  "k": "Tap when the buoy reaches the lifebuoy.",
+  "sv": "Tryck när bojen når livbojen.",
+  "ctx": "spel.js:349 tap:"
+ },
+ {
+  "k": "Blue buoy: hold your finger down until the rope ends.",
+  "sv": "Blå boj: håll kvar fingret tills repet tar slut.",
+  "ctx": "spel.js:350 hold:"
+ },
+ {
+  "k": "Red buoy: swipe your finger in time.",
+  "sv": "Röd boj: svep med fingret i takt.",
+  "ctx": "spel.js:351 swipe:"
+ }
+]

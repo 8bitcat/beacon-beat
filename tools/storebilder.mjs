@@ -2,6 +2,8 @@
 //   node tools/storebilder.mjs [en|sv] [iphone69|iphone65|ipad]
 //   → app/store/skarmbilder/<en|sv>/iphone69-N.png (1320×2868), iphone65-N.png (1242×2688), ipad-N.png (2064×2752)
 //   node tools/storebilder.mjs iap  → app/store/iap/granskning.jpg (butiken, 1242×2208)
+//   node tools/storebilder.mjs --ppo [språk] [enhet] → app/store/ppo/<språk>/… : varianten till produktsidetestet (PPO):
+//     Valfjärden under norrskenet först, sedan Sillvisan, Stormnatten, resultatet, hamnen och dagens storm.
 // Bilderna: 1 en låt på Sillholmen (fyren blinkar mot skeppet), 2 Stormnatten med blixt, 3 sjökortet, 4 resultatet,
 // 5 hamnen, 6 dagens storm med kompisar.
 import { chromium } from 'playwright';
@@ -11,10 +13,11 @@ import { fileURLToPath } from 'node:url';
 import { startServer } from './serve.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 9100 + Math.floor(Math.random() * 300);
-const IAP = process.argv[2] === 'iap';
-const SPRAK = IAP ? ['en'] : process.argv[2] ? [process.argv[2]] : ['en', 'sv'];
+const PPO = process.argv.includes('--ppo'), ARG = process.argv.filter((a) => a !== '--ppo');
+const IAP = ARG[2] === 'iap';
+const SPRAK = IAP ? ['en'] : ARG[2] ? [ARG[2]] : ['en', 'sv'];
 const ENHET = { iphone69: { vp: [440, 956], dpr: 3 }, iphone65: { vp: [414, 896], dpr: 3 }, ipad: { vp: [1032, 1376], dpr: 2 }, iap: { vp: [414, 736], dpr: 3 } };
-const ENHETER = IAP ? ['iap'] : process.argv[3] ? [process.argv[3]] : ['iphone69', 'iphone65', 'ipad'];
+const ENHETER = IAP ? ['iap'] : ARG[3] ? [ARG[3]] : ['iphone69', 'iphone65', 'ipad'];
 const VANNER = { kod: '482915', vanner: [
   { kod: '222333', namn: 'Salty Gull', rang: 21, streak: 9, inne: true, idag: { stjarnor: 3, tips: 48320 } },
   { kod: '555111', namn: 'Misty Puffin', rang: 14, streak: 4, inne: false, idag: { stjarnor: 2, tips: 35110 } },
@@ -42,7 +45,7 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
   await pg.waitForFunction(() => window.__bb?.ready, null, { timeout: 30000 });
   await pg.waitForTimeout(600);
   const ev = (f, a) => pg.evaluate(f, a);
-  const mapp = IAP ? path.join(ROOT, 'app', 'store', 'iap') : path.join(ROOT, 'app', 'store', 'skarmbilder', lang);
+  const mapp = IAP ? path.join(ROOT, 'app', 'store', 'iap') : path.join(ROOT, 'app', 'store', PPO ? 'ppo' : 'skarmbilder', lang);
   fs.mkdirSync(mapp, { recursive: true });
   if (IAP) {
     // granskning.jpg: butiken överst (1.0-köpen). granskning-11.jpg: butiken bläddrad till 1.1-köpen (Valfjärden, Norrskenslampan)
@@ -77,13 +80,15 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
     await pg.waitForFunction(() => window.__bb.currentRun()?.state === 'play', null, { timeout: 20000 });
     await pg.waitForTimeout(sek * 1000);
   };
+  // PPO-varianten börjar med den nya världen: Valfjärden under norrskenet
+  if (PPO) { await spela('s4_norrsken', 16); await blixt(); await bild(60); }
   // 1. Sillvisan: combo, skeppet i ljuset
   await spela('s1_sill', 16); await blixt(); await bild(60);
   // 2. Stormnatten: blixt och regn
   await spela('s3_blixt', 14); await ev(() => { const R = window.__bb.currentRun(); R.lightning = 0.8; R.flash = 1; }); await bild(40);
-  // 3. sjökortet (Dimskär)
+  // 3. sjökortet (Dimskär); PPO-varianten hoppar över det (högst sex bilder)
   await ev(() => { const b = window.__bb; b.quitRun(); b.goHome(); });
-  await bild(700);
+  if (!PPO) await bild(700);
   // 4. resultatet
   await ev(() => { const b = window.__bb; b.G.modal = 'result'; b.G.mdata = { song: b.SONGS.find((s) => s.id === 's2_mistlur'), r: { grade: 'S', stars: 3, score: 61840, saved: 10, ships: 10, acc: 0.96, maxCombo: 118 }, res: { newBest: true }, cargo: 100, t0: -9 }; });
   await bild(500);
