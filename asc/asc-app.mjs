@@ -256,8 +256,10 @@ async function pris() {
   const terr = await alla('/v1/territories?limit=200');
   // utom Kina (fastlandet): spel kräver licens där, och Apples Kina-deklarationer blockerar inskick och saknar API
   const ids = terr.map((t) => t.id);
+  try {
   await call('POST', '/v2/appAvailabilities', { data: { type: 'appAvailabilities', attributes: { availableInNewTerritories: true }, relationships: { app: rel('apps', app.id), territoryAvailabilities: { data: ids.map((t) => ({ type: 'territoryAvailabilities', id: '${' + t + '}' })) } } }, included: ids.map((t) => ({ type: 'territoryAvailabilities', id: '${' + t + '}', attributes: { available: t !== 'CHN' }, relationships: { territory: rel('territories', t) } })) });
   console.log(`✓ tillgänglig i ${ids.length - 1} länder, inte Kina (och nya länder automatiskt)`);
+  } catch (e) { if (e.status === 409 && /already exists/.test(e.message)) console.log('- länderna är redan satta sedan förra versionen (Kina avstängd då)'); else throw e; }
 }
 async function bygge() {
   const app = await appen(), v = await versionAv(app);
