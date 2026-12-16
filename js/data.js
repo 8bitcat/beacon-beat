@@ -2,33 +2,33 @@
 // All text är par [engelska, svenska].
 
 // Låtarna görs av ACE-Step (ai-ljud/gen_bb_musik.py), beatkartorna av ai-ljud/bb_beat.py (data/kartor/<id>.json).
-// bpm = takten i prompten (reserv om kartan saknas), meter = slag per takt, diff 1–5, ships = skepp att lotsa in.
+// bpm = kartans uppmätta takt (visas på låtkortet; reserv om kartan saknas). Tempo och svårighet stiger ö för ö (Carl 16 dec), meter = slag per takt, diff 1–5, ships = skepp att lotsa in.
 export const ISLANDS = [
   { id: 'sill', name: ['Herring Holm', 'Sillholmen'], need: 0, pack: null, sea: 0.35,
     about: ['Grim\'s home island. Sea shanties, a red and white lighthouse and the harbour you will build.', 'Grims hemö. Sjömansvisor, en röd och vit fyr och hamnen som du bygger upp.'],
     songs: [
-      { id: 's1_lugna', name: ['Calm Waters', 'Lugna vatten'], style: ['sea shanty', 'sjömansvisa'], bpm: 92, meter: 4, diff: 1, ships: 6 },
-      { id: 's1_sill', name: ['The Herring Song', 'Sillvisan'], style: ['sea shanty', 'sjömansvisa'], bpm: 104, meter: 4, diff: 2, ships: 8 },
-      { id: 's1_nordan', name: ['North Wind', 'Nordanvind'], style: ['nordic folk', 'nordisk folkmusik'], bpm: 112, meter: 4, diff: 2, ships: 8 },
-      { id: 's1_vals', name: ['Storm Waltz', 'Stormvalsen'], style: ['sea waltz', 'sjövals'], bpm: 138, meter: 3, diff: 3, ships: 10 },
+      { id: 's1_lugna', name: ['Calm Waters', 'Lugna vatten'], style: ['sea shanty', 'sjömansvisa'], bpm: 62, meter: 4, diff: 1, ships: 6 },
+      { id: 's1_sill', name: ['The Herring Song', 'Sillvisan'], style: ['sea shanty', 'sjömansvisa'], bpm: 91, meter: 4, diff: 1, ships: 8 },
+      { id: 's1_nordan', name: ['North Wind', 'Nordanvind'], style: ['nordic folk', 'nordisk folkmusik'], bpm: 91, meter: 4, diff: 2, ships: 8 },
+      { id: 's1_vals', name: ['Storm Waltz', 'Stormvalsen'], style: ['sea waltz', 'sjövals'], bpm: 92, meter: 3, diff: 2, ships: 10 },
     ] },
   { id: 'dim', name: ['Mist Skerry', 'Dimskär'], need: 6, pack: 'lotsen', sea: 0.5,
     about: ['A skerry wrapped in fog. Folk rock, foghorns and ships that cannot see the rocks.', 'Ett skär insvept i dimma. Folkrock, mistlurar och skepp som inte ser klipporna.'],
     songs: [
-      { id: 's2_dimljus', name: ['Fog Lights', 'Dimljus'], style: ['folk rock', 'folkrock'], bpm: 110, meter: 4, diff: 2, ships: 8 },
-      { id: 's2_mistlur', name: ['The Foghorn', 'Mistluren'], style: ['folk rock', 'folkrock'], bpm: 120, meter: 4, diff: 3, ships: 10 },
-      { id: 's2_kompass', name: ['Compass Rose', 'Kompassrosen'], style: ['celtic rock', 'keltisk rock'], bpm: 126, meter: 4, diff: 3, ships: 10 },
-      { id: 's2_lotsen', name: ['The Pilot\'s Chase', 'Lotsens jakt'], style: ['folk rock reel', 'folkrock'], bpm: 138, meter: 4, diff: 4, ships: 12 },
+      { id: 's2_dimljus', name: ['Fog Lights', 'Dimljus'], style: ['folk rock', 'folkrock'], bpm: 92, meter: 4, diff: 2, ships: 8 },
+      { id: 's2_mistlur', name: ['The Foghorn', 'Mistluren'], style: ['folk rock', 'folkrock'], bpm: 115, meter: 4, diff: 2, ships: 10 },
+      { id: 's2_kompass', name: ['Compass Rose', 'Kompassrosen'], style: ['celtic rock', 'keltisk rock'], bpm: 120, meter: 4, diff: 3, ships: 10 },
+      { id: 's2_lotsen', name: ['The Pilot\'s Chase', 'Lotsens jakt'], style: ['folk rock reel', 'folkrock'], bpm: 94, meter: 4, diff: 3, ships: 12 },
     ] },
   { id: 'storm', name: ['Storm Night', 'Stormnatten'], need: 16, pack: 'stormnatten', sea: 0.85,
     about: ['Far out where the storm never sleeps. Darker synth songs, thunder and black waves.', 'Långt ut där stormen aldrig sover. Mörkare synthlåtar, åska och svarta vågor.'],
     songs: [
-      { id: 's3_blixt', name: ['Lightning', 'Blixtljus'], style: ['dark synth', 'mörk synth'], bpm: 116, meter: 4, diff: 3, ships: 10 },
-      { id: 's3_svarta', name: ['Black Waves', 'Svarta vågor'], style: ['darkwave', 'darkwave'], bpm: 124, meter: 4, diff: 3, ships: 10 },
-      { id: 's3_ogat', name: ['Eye of the Storm', 'Stormens öga'], style: ['calm synth', 'lugn synth'], bpm: 100, meter: 4, diff: 2, ships: 8 },
-      { id: 's3_klippan', name: ['The Reef', 'Klippan'], style: ['electro folk', 'elektrofolk'], bpm: 132, meter: 4, diff: 4, ships: 12 },
-      { id: 's3_aska', name: ['Thunderbeat', 'Åskans takt'], style: ['storm synth rock', 'stormsynthrock'], bpm: 140, meter: 4, diff: 5, ships: 12 },
-      { id: 's3_gryning', name: ['Dawn', 'Gryning'], style: ['dawn synth', 'gryningssynth'], bpm: 108, meter: 4, diff: 3, ships: 10 },
+      { id: 's3_blixt', name: ['Lightning', 'Blixtljus'], style: ['dark synth', 'mörk synth'], bpm: 123, meter: 4, diff: 3, ships: 10 },
+      { id: 's3_svarta', name: ['Black Waves', 'Svarta vågor'], style: ['darkwave', 'darkwave'], bpm: 123, meter: 4, diff: 3, ships: 10 },
+      { id: 's3_ogat', name: ['Eye of the Storm', 'Stormens öga'], style: ['calm synth', 'lugn synth'], bpm: 115, meter: 4, diff: 2, ships: 8 },
+      { id: 's3_klippan', name: ['The Reef', 'Klippan'], style: ['electro folk', 'elektrofolk'], bpm: 136, meter: 4, diff: 4, ships: 12 },
+      { id: 's3_aska', name: ['Thunderbeat', 'Åskans takt'], style: ['storm synth rock', 'stormsynthrock'], bpm: 152, meter: 4, diff: 5, ships: 12 },
+      { id: 's3_gryning', name: ['Dawn', 'Gryning'], style: ['dawn synth', 'gryningssynth'], bpm: 92, meter: 4, diff: 3, ships: 10 },
     ] },
   // 1.1: Valfjärden, den första utbyggnaden (E1). Svårare än Stormnatten, med valar och norrsken.
   { id: 'val', name: ['Whale Fjord', 'Valfjärden'], need: 28, pack: 'valfjarden', sea: 0.55, nytt: '1.1',
