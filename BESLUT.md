@@ -55,3 +55,21 @@
   50 % av besökarna, en-US och sv. Skickas med 1.2 och startas när den är godkänd; minst 14 dagar.
 - **Servernotiserna på 15 språk** driftsattes 16:05 (version e0727728, SERVERTEST GODKÄNT). `npx wrangler` hängde sig
   14:30–15:50 (D: överbelastad, många wrangler-processer); deploy-skriptet kör nu wrangler-dist/cli.js direkt med timeout.
+
+## 2026-12-16 14:40 – Carls ljudval (ljudsidan 10:33): 19 nya låtar från hawaii till storm, 12 nya effekter, släppt som 1.1.1
+- **Tempot stiger ö för ö (uppmätt):** Sillholmen 62–92 bpm (hawaii: ukulele, slack key, lap steel, vågor), Dimskär
+  92–120, Stormnatten 92–152 (Åskans takt 152 är toppen), Valfjärden 70–120. Lugna vatten går nu i 62 bpm (Carl: «för
+  snabb»). Svårigheten (data.js) följer tempot: Sillholmen 1,1,2,2 · Dimskär 2,2,3,3 · Stormnatten 3,3,2,4,5,3 ·
+  Valfjärden 3,4,4,5,5. Låtkortet visar den uppmätta takten.
+- **Kartorna följer pulsen man hör:** långsamma låtar och trioler tappade librosas puls. `bb_beat.py` har nu `--del 3`
+  (Lugna vatten: rutnät 184,6, var tredje = 62 bpm), `--halvera` och `--tvinga`, och `bb_takt.py` mäter låtar under
+  90 bpm också på dubbla pulsen. Där en 2/3-karta (Lotsens jakt, Gryning, Valsången) träffade musiken bättre än den
+  uppmätta takten fick den stå kvar. Slutkoll 19/19 GODKÄND, TONKOLL GODKÄND (97–100 %).
+- **Effekterna:** 3 tagningar per ljud, valda på mått och spektrogram. slag1–3 är en klang som stegras, och
+  medelnivån är lyft från -21…-24 till -15 dB (`bb_valj.py` LYFT). Köpljudet har samma ljud men +10 dB («bra men för lågt»).
+  Gamla tagningar och verktyg ligger i `ai-ljud/ut-bb/arkiv-15dec/`.
+- **Släppt som självuppdatering 1.1.1 från 1.1-koden (52e7c41)** + 5c97e93 + ljudcommitarna, inte från main (main = 1.2
+  med 15 språk, som inte är granskad). 1.1 (bygge 3) skickades in före iPhone-ljudrättningen, så 1.1.1 rättar
+  den också. Pages visar 1.1.1, sha256 81ff3fa0… stämmer. Prov: ljudprov.mjs (ny), prov.mjs och fel.mjs gav status 0.
+  `tools/spelprov.mjs` är en gammal kopia från ett annat spel (`currentMatch`) och fungerar inte.
+- Ingen miljöslinga: spelet behåller musiken (rytmspel), och amb_hav/amb_storm rördes inte.

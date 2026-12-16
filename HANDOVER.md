@@ -8,10 +8,17 @@ Den här filen är för nästa session som tar över spelet. Den beskriver hur l
 |---|---|
 | App | Beacon Beat, `io.eightbitcat.beaconbeat`, App Store-id 6846888541 (8bitcat) |
 | Repo | `D:\GamesProjects\beacon-beat`, GitHub `8bitcat/beacon-beat` (main = GitHub Pages: webbversionen + self-update-paketen) |
-| Ute i App Store | 1.0 (bygge 2, 14 dec) + självuppdateringar 1.0.1 (dela, Fler spel), 1.0.2 (egen AI-musik i takt) och 1.0.3 (musiken spelas på iPhone, 5c97e93, pushad 15 dec ~22:00) |
-| Hos Apple | 1.1 (bygge 3), inskick 44982a35, AFTER_APPROVAL, med köpen valfjarden + norrsken, Game Center och händelsen Norrskensveckan 2026. WAITING_FOR_REVIEW senast 21:13 15 dec |
+| Ute i App Store | **1.1 (bygge 3)**, godkänd 16 dec, + självuppdatering **1.1.1 «Nya ljud»** (16 dec 14:35, från 1.1-koden 52e7c41 + 5c97e93 + nya låtar/effekter). 1.0-linjen: 1.0.3 |
+| Hos Apple | inget (1.1 inskick 44982a35 COMPLETE, READY_FOR_DISTRIBUTION) |
 | 1.2 | Bygge 4 VALID i TestFlight (saknar musikrättningen 5c97e93). Bygge 5 = jobb `job-000170` (bygg:124) i byggkön, **PAUSAT** |
 | Server | `beaconbeat.8bitcat.io` (Cloudflare Worker + Durable Object): kompisar, dagens storm, push. `bash tools/server-deploy.sh`, test `node server/test.mjs` |
+
+## 16 dec 14:40: nya ljud (Carls ljudval)
+
+19 nya låtar (hawaii → storm) och 12 nya effekter ligger på main och är ute som 1.1.1. Se BESLUT.md.
+**1.2 bygge 5 (job-000170) byggs från main och får då de nya ljuden automatiskt.** Kör det, och sedan
+`bash tools/skicka-12.sh` (1.1 är ute). Självuppdateringar till 1.1: `node tools/ota-fran.mjs 52e7c41 1.1.x "titel"
+--plocka 5c97e93,b6a4a93,ad5efb8[,ny]`. Ta INTE slapp.mjs från main förrän 1.2 är ute (main har 1.2-koden).
 
 ## PAUSAT 15 dec 22:25 (tornet/Carl: flytt av mappen till C:)
 
