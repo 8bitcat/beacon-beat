@@ -8,7 +8,7 @@ Den här filen är för nästa session som tar över spelet. Den beskriver läge
 |---|---|
 | App | Beacon Beat, `io.eightbitcat.beaconbeat`, App Store-id 6846888541 (8bitcat). Nytt namn i 1.3: «Music Game: Rhythm & Beat Tap» / «Lighthouse songs in a storm» |
 | Repo | `C:\GamesProjects\beacon-beat` (junction `D:\GamesProjects\beacon-beat`), GitHub `8bitcat/beacon-beat` (main = GitHub Pages: webben + självuppdateringarna) |
-| Ute i App Store | **1.2 (bygge 5)** + självuppdatering **1.3.1 «Sälskären»** (18 dec 09:20, commit 6520443, sha256 455bd165…) |
+| Ute i App Store | **1.2 (bygge 5)** + självuppdatering **1.3.2** (18 dec: Sälskären i 1.3.1, sedan tyst vid träff och texterna ovanför tummen) |
 | Hos Apple | **1.3 (bygge 6)**, inskick `f8785e4c-ef6e-4228-a6af-b37b8760a614`, WAITING_FOR_REVIEW, AFTER_APPROVAL. Med i inskicket: köpen `allt` ($19.99) och `glaspaket` ($0.99), Game Center-prestationerna krona och guldlampa, skärmbilder på 15 språk. Carl har bygget installerat i TestFlight |
 | Server | `beaconbeat.8bitcat.io` (Cloudflare Worker + Durable Object, version 0203c893): kompisar, dagens storm, veckans storm, push. `bash tools/server-deploy.sh`, test `node server/test.mjs` (58 OK) |
 | Pågår | **Inget.** Inga bakgrundsskal, inga vakter, inga köjobb. GPU-jobbet job-000232 är klart |
