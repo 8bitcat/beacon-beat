@@ -89,20 +89,19 @@ export function initPlayInput(cv) {
   const up = (e) => { if (!R || !ptr || ptr.id !== e.pointerId) return; ptr = null; if (R.state === 'play') feedback(release(R.run, songT(stamp(e)))); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
-const SLAG = (m) => (m >= 3 ? 'slag3' : m === 2 ? 'slag2' : 'slag1');
 const COMBO_FEST = [10, 25, 50, 100];
 function feedback(r) {
   if (!r || r.res === 'wait') return;
   const run = R.run;
   if (r.res === 'perfekt' || r.res === 'bra') {
-    play(SLAG(mult(run.combo)), r.res === 'perfekt' ? 0.9 : 0.7, 1 + Math.min(0.12, run.combo * 0.002));
+    // ingen träffljud (Carl 18 dec: klicket hamnade bredvid musiken och lät konstigt), bara ljus och text
     R.flash = r.res === 'perfekt' ? 1 : 0.7; R.lit = G.t;
     R.fx.push({ k: 'burst', t0: G.t, big: r.res === 'perfekt' });
     if (R.tut && !R.traff) { R.traff = 1; G.st8('forsta_traff'); }
     if (R.tut && run.combo >= 3) R.handDone = true;
     // combon firas vid 10, 25, 50 och 100 i rad (a4)
     if (COMBO_FEST.includes(run.combo)) { R.comboFx = { n: run.combo, t0: G.t }; play('stjarna', 0.6); }
-  } else if (r.res === 'hall') { play('slag3', 0.7, 1.2); R.flash = 1; R.lit = G.t; R.fx.push({ k: 'burst', t0: G.t, big: true }); }
+  } else if (r.res === 'hall') { R.flash = 1; R.lit = G.t; R.fx.push({ k: 'burst', t0: G.t, big: true }); }
   else if (r.res === 'miss' || r.res === 'slapp') { play('miss', 0.45); R.shake = 0.25; }
   R.pop = { res: r.res, t0: G.t, hint: run.last?.hint };
 }
@@ -457,13 +456,13 @@ function drawPopups(c, ringX, ropeY) {
   const p = R.pop;
   if (p && G.t - p.t0 < 0.6) {
     const [lab, col] = POP[p.res] || POP.bra, u = (G.t - p.t0) / 0.6;
-    text(c, L(lab), V.W / 2, ropeY + 22 - Math.round(u * 4), { align: 'c', color: col, outline: PAL.ink0, scale: p.res === 'perfekt' ? 2 : 1 });
-    if (p.hint === 'swipe') text(c, L(['Swipe on red buoys!', 'Svep på röda bojar!']), V.W / 2, ropeY + 44, { align: 'c', color: PAL.red0, outline: PAL.ink0 });
+    text(c, L(lab), V.W / 2, ropeY - 38 - Math.round(u * 4), { align: 'c', color: col, outline: PAL.ink0, scale: p.res === 'perfekt' ? 2 : 1 });
+    if (p.hint === 'swipe') text(c, L(['Swipe on red buoys!', 'Svep på röda bojar!']), V.W / 2, ropeY - 50, { align: 'c', color: PAL.red0, outline: PAL.ink0 });
   }
 }
 // combofesten (a4): stor text vid 10, 25, 50 och 100 i rad
 function drawComboFest(c, ropeY, u) {
-  const n = R.comboFx.n, s = n >= 50 ? 3 : 2, y = ropeY - 70 - Math.round((1 - u) * 10);
+  const n = R.comboFx.n, s = n >= 50 ? 3 : 2, y = ropeY - 112 - Math.round((1 - u) * 10);
   text(c, L(['{0} IN A ROW!', '{0} I RAD!'], n), V.W / 2, y, { align: 'c', scale: s, color: PAL.lamp, outline: PAL.ink0 });
   text(c, L(['The storm gives way!', 'Stormen viker!']), V.W / 2, y + 9 * s + 4, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
 }
@@ -501,7 +500,7 @@ function drawHud(c, st, top, bot, ropeY) {
   const m = mult(run.combo);
   if (run.combo >= 3) {
     const age = R.pop ? G.t - R.pop.t0 : 9, bump = age < 0.12 && R.pop.res !== 'miss' ? 1 : 0;
-    const s = L(['Combo {0}', 'Combo {0}'], run.combo), cy = ropeY + 40 - bump;
+    const s = L(['Combo {0}', 'Combo {0}'], run.combo), cy = ropeY - 66 - bump;   // ovanför repet, inte under tummen (Carl 18 dec)
     text(c, s, V.cx + 8, cy, { color: PAL.paper, outline: PAL.ink0, scale: run.combo >= 25 ? 2 : 1 });
     if (m > 1) text(c, '×' + m, V.cx + 8 + textW(s, run.combo >= 25 ? 2 : 1) + 6, cy, { color: PAL.lamp, outline: PAL.ink0, scale: run.combo >= 25 ? 2 : 1 });
   }
