@@ -8,6 +8,8 @@ import { APP_STORE_ID } from './config.js';
 
 export function shareText(r) {
   const rec = r.rec || {}, st = '★'.repeat(rec.stars || 0) + '☆'.repeat(3 - (rec.stars || 0));
+  // en vanlig låt (1.2, u6): ingen stormsiffra
+  if (r.n == null) return L(['Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?', 'Beacon Beat – {0}\n{1}  {2} poäng\nKan du lotsa hem fler skepp?'], L(r.song.name), st, rec.score | 0) + `\nhttps://apps.apple.com/app/id${APP_STORE_ID}`;
   return L(["Beacon Beat – today's storm #{0}\n{1}  {2} points on {3}\nCan you guide more ships home?", 'Beacon Beat – dagens storm #{0}\n{1}  {2} poäng på {3}\nKan du lotsa hem fler skepp?'], r.n, st, rec.score | 0, L(r.song.name)) + `\nhttps://apps.apple.com/app/id${APP_STORE_ID}`;
 }
 export function shareCanvas(r) {
@@ -21,7 +23,7 @@ export function shareCanvas(r) {
   glow(c, 168, 66, 16, PAL.lamp, 1.6);
   spr(c, 'skepp', 30, 100);
   text(c, 'BEACON BEAT', W / 2, 10, { align: 'c', scale: 2, color: PAL.lamp, outline: PAL.ink0 });
-  text(c, L(["Today's storm #{0}", 'Dagens storm #{0}'], r.n), W / 2, 32, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
+  text(c, r.n == null ? L(['Lighthouse songs in a storm', 'Fyrlåtar i stormen']) : L(["Today's storm #{0}", 'Dagens storm #{0}'], r.n), W / 2, 32, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
   text(c, L(r.song.name), W / 2, 44, { align: 'c', color: PAL.sea4, outline: PAL.ink0 });
   for (let i = 0; i < 3; i++) text(c, i < (rec.stars | 0) ? '★' : '☆', W / 2 - 30 + i * 22, 140, { color: i < (rec.stars | 0) ? PAL.lamp : PAL.paper3, scale: 2, outline: PAL.ink0 });
   text(c, L(['{0} points', '{0} poäng'], rec.score | 0), W / 2, 166, { align: 'c', color: PAL.paper, outline: PAL.ink0 });

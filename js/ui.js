@@ -3,6 +3,7 @@
 import { V, PAL, rect, panel, icon, disc } from './gfx.js';
 import { text, textW, fit } from './font.js';
 import { play } from './sound.js';
+import { G } from './app.js';
 
 const P = { x: -1, y: -1, down: false, sx: 0, sy: 0, moved: false, tap: null, scrollId: null, t0: 0 };
 let hits = [], barrier = 0;
@@ -113,6 +114,9 @@ export function modal(c, w, h, title, onClose, kind = 'chart') {
   w = Math.min(w, V.cw - 8); h = Math.min(h, V.H - V.top - V.bot - 20);
   const x = Math.round((V.W - w) / 2), y = Math.round(V.top + 4 + (V.H - V.top - V.bot - h) / 2);
   hit(x, y, w, h, null, { quiet: true });
+  // rutan vecklas ut på 0,15 s och fälls ihop på 0,12 s (a7). drawModal() i screens.js sparar och återställer klippet.
+  const u = G.drawingClosed ? Math.max(0, 1 - (G.t - G.closing.t) / 0.12) : Math.min(1, (G.t - (G.mT || 0)) / 0.15);
+  if (u < 1) { const e = 1 - (1 - u) * (1 - u), hh = Math.max(4, Math.round((h + 40) * e)); c.beginPath(); c.rect(0, Math.round(y + h / 2 - hh / 2), V.W, hh); c.clip(); }
   panel(c, x, y, w, h, kind);
   if (title) {
     // rubriken på ett band med fyrens ränder i ändarna

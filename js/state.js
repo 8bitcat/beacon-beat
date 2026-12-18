@@ -1,5 +1,6 @@
 // Sparläget (beacon.save) och köpen (beacon.kop, för sig så att inget i spelet kan ta bort ett köp).
 import { ISLANDS, SONGS, BUILDINGS, NICK_A, NICK_B, CARGO_PER_SHIP } from './data.js';
+export { SONGS };
 
 const KEY = 'beacon.save', KOP_KEY = 'beacon.kop';
 const fresh = () => ({
@@ -25,7 +26,14 @@ export function weekOf(date) { const d = new Date(date + 'T12:00:00'); const day
 export function markDay() { const t = today(); if (!S.days.includes(t)) { S.days.push(t); if (S.days.length > 400) S.days.shift(); persist(); } }
 
 // ---------- stjärnor och öar ----------
-export const starsOf = (id) => S.best[id]?.stars || 0;
+// 1.2 (s1): varje låt har tre nivåer. Normal sparas under låtens id, Lätt under id@l och Fyrmästare under id@f.
+// Öarna öppnas med låtens bästa stjärnor: Lätt räknas högst två, Normal och Fyrmästare alla tre.
+export const nivaKey = (id, niva = 'n') => (niva === 'n' ? id : id + '@' + niva);
+export const nivaStars = (id, niva) => S.best[nivaKey(id, niva)]?.stars || 0;
+export const starsOf = (id) => Math.max(S.best[id]?.stars || 0, Math.min(2, S.best[id + '@l']?.stars || 0), S.best[id + '@f']?.stars || 0);
+export const played = (id) => !!(S.best[id] || S.best[id + '@l'] || S.best[id + '@f']);
+// medaljerna (s2): kronan = full combo, guldlampan = alla perfekta, på vilken nivå som helst
+export const medal = (id, k) => ['n', 'l', 'f'].some((n) => S.best[nivaKey(id, n)]?.[k]);
 export const totalStars = () => SONGS.reduce((n, s) => n + starsOf(s.id), 0);
 export const maxStars = (ii) => ISLANDS[ii].songs.length * 3;
 export const islandStars = (ii) => ISLANDS[ii].songs.reduce((n, s) => n + starsOf(s.id), 0);
@@ -41,14 +49,14 @@ export function islandOpen(ii) {
 export function songOpen(song) {
   if (!islandOpen(song.ii)) return false;
   if (song.k === 0 || owns('pass')) return true;
-  return !!S.best[ISLANDS[song.ii].songs[song.k - 1].id];
+  return played(ISLANDS[song.ii].songs[song.k - 1].id);
 }
 // nästa låt att spela: den första öppna utan stjärnor, annars den första öppna med under tre stjärnor
 export function nextSong() {
   const open = SONGS.filter(songOpen);
-  return open.find((s) => !S.best[s.id]) || open.find((s) => starsOf(s.id) < 3) || open[open.length - 1] || SONGS[0];
+  return open.find((s) => !played(s.id)) || open.find((s) => starsOf(s.id) < 3) || open[open.length - 1] || SONGS[0];
 }
-export const islandDone = (ii) => ISLANDS[ii].songs.every((s) => !!S.best[s.id]);
+export const islandDone = (ii) => ISLANDS[ii].songs.length > 0 && ISLANDS[ii].songs.every((s) => played(s.id));
 
 // ---------- last och hamnen ----------
 export const cargoMul = () => (owns('pass') ? 2 : 1);
@@ -62,19 +70,24 @@ export const canBuild = () => !!nextBuilding() && S.cargo >= nextBuilding().cost
 export function build() { const b = nextBuilding(); if (!b || S.cargo < b.cost) return null; S.cargo -= b.cost; S.built++; persist(); return b; }
 
 // ---------- resultat ----------
-// → { first, newBest, starsUp, opened: [ö-index som öppnades nu] }
-export function saveResult(song, r) {
-  const before = ISLANDS.map((_, i) => islandOpen(i));
-  const prev = S.best[song.id];
+// → { first, newBest, starsUp, opened: [ö-index som öppnades nu], done: [öar som blev klara nu], medal: 'krona'|'lampa'|null }
+export function saveResult(song, r, niva = 'n') {
+  const before = ISLANDS.map((_, i) => islandOpen(i)), doneBefore = ISLANDS.map((_, i) => islandDone(i));
+  const key = nivaKey(song.id, niva), starsBefore = starsOf(song.id);
+  const prev = S.best[key];
   const first = !prev;
   const rec = prev ? { ...prev } : { score: 0, stars: 0, acc: 0, ships: 0, plays: 0 };
   const newBest = r.score > rec.score;
-  const starsUp = Math.max(0, r.stars - rec.stars);
+  let medalNy = null;
+  if (r.perfect && !rec.lampa) { rec.lampa = 1; medalNy = 'lampa'; }
+  if (r.full && !rec.krona) { rec.krona = 1; medalNy ||= 'krona'; }
   rec.plays++; rec.score = Math.max(rec.score, r.score); rec.stars = Math.max(rec.stars, r.stars); rec.acc = Math.max(rec.acc, r.acc); rec.ships = Math.max(rec.ships, r.saved);
-  S.best[song.id] = rec; S.plays++; S.ships += r.saved;
+  S.best[key] = rec; S.plays++; S.ships += r.saved;
   persist();
+  const starsUp = Math.max(0, starsOf(song.id) - starsBefore);
   const opened = ISLANDS.map((_, i) => i).filter((i) => !before[i] && islandOpen(i));
-  return { first, newBest, starsUp, opened };
+  const done = ISLANDS.map((_, i) => i).filter((i) => !doneBefore[i] && islandDone(i));
+  return { first, newBest, starsUp, opened, done, medal: medalNy };
 }
 
 // ---------- sviten (dagar i rad med minst en låt). Förlåtande: ett frysskydd i veckan, plus sparade frysskydd ----------
@@ -130,21 +143,27 @@ export function rollNick() { S.nick = NICK_A[Math.floor(Math.random() * NICK_A.l
 // ---------- köpen ----------
 // usd = reservpriset som visas tills StoreKit har svarat (StoreKit visar spelarens egen valuta)
 export const PRODUCTS = {
-  pass: { once: true, usd: '$5.99', icon: 'trophy' },
+  pass: { once: true, usd: '$5.99', icon: 'trophy', badge: ['Most popular', 'Populärast'] },
+  // 1.2 (p5, G3): ett billigt köp och ett stort. Allt i fyren = passet + Norrskenslampan + 3 000 last.
+  allt: { once: true, usd: '$19.99', icon: 'chest', nytt: '1.2', badge: ['Best value', 'Bäst värde'] },
+  glaspaket: { once: true, usd: '$0.99', icon: 'lamp', nytt: '1.2' },
   stormnatten: { once: true, usd: '$1.99', icon: 'daily' },
   lotsen: { once: true, usd: '$1.49', icon: 'ship' },
   // 1.1 (E4): paketet för den nya världen och kosmetika (samma prisnivåer som Stormnatten och Lotsen)
   valfjarden: { once: true, usd: '$1.99', icon: 'whale', nytt: '1.1' },
   norrsken: { once: true, usd: '$1.49', icon: 'lamp', nytt: '1.1' },
 };
-export const ORDER = ['pass', 'valfjarden', 'stormnatten', 'norrsken', 'lotsen'];
+export const ORDER = ['pass', 'allt', 'valfjarden', 'stormnatten', 'lotsen', 'norrsken', 'glaspaket'];
+// butikens ordning (u5): erbjudandet först medan det gäller, sedan passet och Allt i fyren, sedan resten
+export const shopOrder = () => { const k = offerLeft() > 0 && !owns(S.offerK || 'lotsen') ? S.offerK || 'lotsen' : null; return k ? [k, ...ORDER.filter((x) => x !== k)] : ORDER; };
 function readKop() { try { const k = JSON.parse(localStorage.getItem(KOP_KEY) || '{}'); return { own: k.own || {}, tx: k.tx || [] }; } catch { return { own: {}, tx: [] }; } }
 export const kop = readKop();
 export function persistKop() { try { localStorage.setItem(KOP_KEY, JSON.stringify(kop)); } catch { /* ok */ } }
 let unlockAll = false;
 try { unlockAll = !window.Capacitor?.isNativePlatform?.() && new URLSearchParams(location.search).has('allt'); } catch { /* ok */ }
 if (unlockAll) for (const k of Object.keys(PRODUCTS)) kop.own[k] = true;
-export const owns = (k) => !!kop.own[k];
+// Allt i fyren ger passet och Norrskenslampan
+export const owns = (k) => !!kop.own[k] || ((k === 'pass' || k === 'norrsken') && !!kop.own.allt);
 export function grantProduct(k) {
   const p = PRODUCTS[k];
   if (!p) return false;
@@ -153,10 +172,43 @@ export function grantProduct(k) {
   persistKop();
   // Startpaket Lotsen: 300 last till hamnen direkt (en gång per köp, även efter en återställning räknas den inte igen)
   if (k === 'lotsen' && !S.seen.lotsenLast) { S.seen.lotsenLast = 1; addCargo(300); }
+  // Allt i fyren: 3 000 last (en gång). Lampglaspaketet: rubin, smaragd och safir direkt.
+  if (k === 'allt' && !S.seen.alltLast) { S.seen.alltLast = 1; addCargo(3000); }
+  if (k === 'glaspaket') { for (const g of GLASPAKET) S.glas[g] = 1; persist(); }
   return true;
 }
 export function revokeProduct(k) { if (kop.own[k]) { delete kop.own[k]; persistKop(); } }
-// Startpaket Lotsen erbjuds i 72 timmar (efter session 3 eller när första ön är klar). Det går alltid att köpa i butiken.
+export const GLASPAKET = ['rubin', 'smaragd', 'safir'];
+// Erbjudandet (72 timmar, efter session 3 eller när första ön är klar). 1.2 (p2): Startpaket Lotsen bara medan
+// Dimskär är låst, annars nästa låsta ö (Stormnatten, sedan Valfjärden). Ett nytt erbjudande tidigast 3 dagar efter
+// att det förra slutat, och varje köp erbjuds bara en gång. Allt går alltid att köpa i butiken.
+export function offerProduct() {
+  const tagna = S.offers || {};
+  if (!islandOpen(1) && !owns('lotsen') && !tagna.lotsen && !S.offerK && !(S.offer && !S.offerK)) return 'lotsen';
+  for (const ii of [2, 3]) { const k = ISLANDS[ii].pack; if (k && !islandOpen(ii) && !owns(k) && !tagna[k]) return k; }
+  return null;
+}
+export function startOffer() {
+  if (offerLeft() > 0) return null;
+  const end = S.offer ? S.offer + 72 * 3600e3 : 0;
+  if (end && Date.now() - end < 3 * 864e5) return null;
+  const k = offerProduct(); if (!k) return null;
+  S.offer = Date.now(); S.offerK = k; (S.offers ||= {})[k] = S.offer; persist();
+  return k;
+}
 export const offerLeft = () => (S.offer ? Math.max(0, S.offer + 72 * 3600e3 - Date.now()) : 0);
+export const offerKey = () => S.offerK || 'lotsen';
+
+// ---------- hamnen lever (s6): båtarna kommer in med last medan spelaren är borta ----------
+// 2 last i timmen per byggnad (bryggan behövs), högst 8 timmar. → last som kom in, eller 0
+export function harborWhileAway(now = Date.now()) {
+  const last = S.lastSeen || 0; S.lastSeen = now;
+  if (!last || S.built < 1) { persist(); return 0; }
+  const h = Math.min(8, (now - last) / 3600e3);
+  if (h < 1) { persist(); return 0; }
+  const n = Math.round(h * 2 * S.built);
+  addCargo(n);
+  return n;
+}
 // Fyrmästarens pass lyfts fram i butiken från sjunde speldagen
 export const passPitch = () => S.days.length >= 7 && !owns('pass');

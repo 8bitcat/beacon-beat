@@ -5,11 +5,15 @@ import { L } from './i18n.js';
 import { play } from './sound.js';
 
 export const G = {
+  mT: 0, closing: null,
   t: 0, screen: 'home', data: null, modal: null, mdata: null, queue: [],
   go(screen, data = null) { G.screen = screen; G.data = data; G.modal = null; G.onScreen?.(screen); },
   // rutor som ska visas efter varandra (belöning, erbjudande …): nästa visas när den förra stängs
-  show(modal, data = null) { if (G.modal) G.queue.push([modal, data]); else { G.modal = modal; G.mdata = data; play('oppna'); } },
-  close() { G.modal = null; G.mdata = null; const n = G.queue.shift(); if (n) { G.modal = n[0]; G.mdata = n[1]; play('oppna'); } else play('stang', 0.6); },
+  // mT = när rutan öppnades (rutorna vecklas ut, a7), closing = rutan som just stängdes (fälls ihop)
+  show(modal, data = null) { if (G.modal) G.queue.push([modal, data]); else { G.modal = modal; G.mdata = data; G.mT = G.t; G.closing = null; play('oppna'); G.seen?.(modal, data); } },
+  close() { const was = [G.modal, G.mdata]; G.modal = null; G.mdata = null; const n = G.queue.shift(); if (n) { G.modal = n[0]; G.mdata = n[1]; G.mT = G.t; G.closing = null; play('oppna'); G.seen?.(n[0], n[1]); } else { G.closing = { m: was[0], d: was[1], t: G.t }; play('stang', 0.6); } },
+  // mätningen (p1): varje gång butiken öppnas, och varifrån
+  seen(modal, data) { if (modal === 'shop') { G.st8('butik_oppnad'); G.st8('butik_fran_' + (data?.fran || (data?.mark ? 'las_' + data.mark : 'flik'))); } },
   st8(h) { try { window.stats8?.h(h); } catch { /* ingen statistik */ } },
 };
 
