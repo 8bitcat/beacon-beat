@@ -29,12 +29,12 @@
  },
  "en": {
   "appstore": {
-   "namn": "Beacon Beat",
-   "undertitel": "Rhythm Lighthouse Storm Game",
+   "namn": "Music Game: Rhythm & Beat Tap",
+   "undertitel": "Lighthouse songs in a storm",
    "promo": "A storm is rolling in and the ships can't see the rocks. Flash the lighthouse in time with the music, guide every ship home and build up the harbour on Herring Holm.",
    "beskrivning": "You are the apprentice of Grim, the grumpy old lighthouse keeper on Herring Holm. When the storm comes, only the music in the lighthouse can show the ships the way: every beat you hit becomes a flash of light across the black waves.\n\nTAP, HOLD AND SWIPE IN TIME\nGlowing buoys float along a rope towards the lifebuoy. Tap when they arrive, hold the blue ones, swipe the red ones. Every hit flashes the lamp towards a ship, and a long combo makes the beam stronger. Miss too many and a ship drifts onto the rocks.\n\nSAVE THE SHIPS, BUILD THE HARBOUR\nEvery song guides a small fleet through the storm. Saved ships bring cargo, and the cargo builds the harbour piece by piece: a pier, a fishing shed, a cottage, a smokehouse, an inn where the sailors sing your songs, all the way to a proper keeper's house.\n\nISLANDS FULL OF MUSIC\nSail the sea chart from island to island. Each island has its own music, from calm sea songs on Herring Holm to dark, thundering tracks on Storm Night and nordic folk under the northern lights in Whale Fjord. Stars from each song open the next island.\n\nCollect lamp glasses that colour the light, meet the animals that live by the lighthouse and compete in Game Center.\n\nTODAY'S STORM\nEvery day a new storm with the same song and the same buoys for everyone. Compare your score with friends, keep your lamp streak lit and take the daily gift.\n\nFAIR TIMING\nNotes follow the music's own clock, and a short timing test in the settings tunes the game to your phone and headphones.\n\nMoody 16-bit pixel art: a red and white lighthouse on a rocky island, big dark waves, ships as silhouettes in the fog and a sweeping beam of light.\n\nFree to play with no ads and no tracking. Every island can be opened with stars. Optional one-time purchases open islands sooner: the Pilot's Starter Pack, Storm Night, Whale Fjord, the Northern Lights Lamp and the Lighthouse Master's Pass.",
    "nyckelord": "music,tap,beat,tiles,rhythm,songs,ships,sea,ocean,shanty,folk,synth,pixel,retro,harbour,keeper",
-   "nytt": "Beacon Beat now speaks 15 languages!\n• Play in English, Swedish, Danish, German, Spanish, French, Indonesian, Italian, Norwegian, Dutch, Polish, Portuguese, Turkish, Vietnamese and Arabic.\n• Choose your language under Settings. The game starts in your phone's language.\n• The pixel font has new letters for every language.\n• Whale Fjord, the lamp room and the animal friends are waiting if you haven't been there yet."
+   "nytt": "The big storm update!\n• A calmer first song: Grim talks while you play, and a hand shows where to tap.\n• Bigger buoys and rope, and ships you can actually see, with lanterns.\n• Easy, Normal and Lighthouse Master on every song, each with its own stars.\n• Crowns for full combo and gold lamps for all perfect.\n• Quick storm (30 s) and practice at 75 % speed.\n• This week's storm: a weekly league with your friends.\n• Real lightning, fog horns, northern lights and whales on each island.\n• Grim tells the story of every island you finish.\n• Boats bring cargo to the harbour while you're away.\n• New: Everything in the Lighthouse, and the Lamp Glass Pack.\n• Play in 15 languages."
   },
   "iap": {
    "lotsen": [
@@ -56,6 +56,14 @@
    "norrsken": [
     "Northern Lights Lamp",
     "All six lamp glasses and the aurora light"
+   ],
+   "allt": [
+    "Everything in the Lighthouse",
+    "Pass, Northern Lights Lamp and 3,000 cargo"
+   ],
+   "glaspaket": [
+    "Lamp Glass Pack",
+    "Ruby, emerald and sapphire lamp glass"
    ]
   },
   "ach": {
@@ -98,6 +106,14 @@
    "beaconbeat.ach.hamnen": [
     "Harbour Builder",
     "Build every building in the harbour."
+   ],
+   "beaconbeat.ach.krona": [
+    "Full Combo Crown",
+    "Play a whole song without missing a single buoy."
+   ],
+   "beaconbeat.ach.guldlampa": [
+    "Golden Lamp",
+    "Hit every buoy in a song with Perfect timing."
    ]
   },
   "lb": {
@@ -127,12 +143,12 @@
  },
  "sv": {
   "appstore": {
-   "namn": "Beacon Beat",
-   "undertitel": "Rytmspel med fyr och storm",
+   "namn": "Music Game: Rhythm & Beat Tap",
+   "undertitel": "Lighthouse songs in a storm",
    "promo": "En storm drar in och skeppen ser inte klipporna. Blinka fyren i takt med musiken, lotsa hem varje skepp och bygg upp hamnen på Sillholmen.",
    "beskrivning": "Du är lärling hos Grim, den tvära gamla fyrvaktaren på Sillholmen. När stormen kommer kan bara musiken i fyren visa skeppen vägen: varje slag du träffar blir en ljussignal över de svarta vågorna.\n\nTRYCK, HÅLL OCH SVEP I TAKT\nLysande bojar flyter längs ett rep mot livbojen. Tryck när de kommer fram, håll kvar på de blå, svep på de röda. Varje träff blinkar lampan mot ett skepp, och en lång combo gör ljuskäglan starkare. Missar du för många driver skeppet mot klipporna.\n\nRÄDDA SKEPPEN, BYGG HAMNEN\nVarje låt lotsar en liten flotta genom stormen. Räddade skepp ger last, och lasten bygger hamnen bit för bit: en brygga, en sjöbod, en stuga, ett rökeri, en krog där sjömännen sjunger dina låtar, ända fram till en riktig fyrvaktargård.\n\nÖAR FULLA AV MUSIK\nSegla sjökortet från ö till ö. Varje ö har sin egen musik, från lugna havslåtar på Sillholmen till mörka, mullrande låtar i Stormnatten och nordisk folkmusik under norrskenet i Valfjärden. Stjärnor från låtarna öppnar nästa ö.\n\nSamla lampglas som färgar fyrens ljus, få djur som bor vid fyren och tävla i Game Center.\n\nDAGENS STORM\nVarje dag en ny storm med samma låt och samma bojar för alla. Jämför poängen med dina vänner, håll lampsviten tänd och ta dagens gåva.\n\nRÄTTVIS TAKT\nTonerna följer musikens egen klocka, och ett kort takttest i inställningarna ställer in spelet efter din telefon och dina hörlurar.\n\nStämningsfull 16-bitars pixelgrafik: en röd och vit fyr på en klippö, stora mörka vågor, skepp som siluetter i dimman och en ljuskägla som sveper i takt.\n\nGratis att spela, utan annonser och utan spårning. Alla öar går att öppna med stjärnor. Frivilliga engångsköp öppnar öarna snabbare: Startpaket Lotsen, Stormnatten, Valfjärden, Norrskenslampan och Fyrmästarens pass.",
    "nyckelord": "musikspel,musik,takt,låtar,trumma,skepp,hav,sjömansvisa,folkmusik,synth,pixel,retro,hamn,tryck",
-   "nytt": "Beacon Beat finns nu på 15 språk!\n• Spela på engelska, svenska, danska, tyska, spanska, franska, indonesiska, italienska, norska, nederländska, polska, portugisiska, turkiska, vietnamesiska och arabiska.\n• Välj språk under Inställningar. Spelet startar på telefonens språk.\n• Pixeltypsnittet har fått nya bokstäver för alla språk.\n• Valfjärden, lanterninen och djuren vid fyren väntar om du inte varit där än."
+   "nytt": "Den stora stormuppdateringen!\n• En lugnare första låt: Grim pratar medan du spelar, och en hand visar var du ska trycka.\n• Större bojar och rep, och skepp som syns, med tända lanternor.\n• Lätt, Normal och Fyrmästare på varje låt, med egna stjärnor.\n• Kronor för full combo och guldlampor för alla perfekta.\n• Snabbstorm (30 s) och övning i 75 % tempo.\n• Veckans storm: en veckoliga med dina kompisar.\n• Riktiga blixtar, mistlurar, norrsken och valar på öarna.\n• Grim berättar om varje ö du klarar.\n• Båtar kommer in med last till hamnen medan du är borta.\n• Nytt: Allt i fyren och Lampglaspaketet.\n• Spela på 15 språk."
   },
   "iap": {
    "lotsen": [
@@ -154,6 +170,14 @@
    "norrsken": [
     "Norrskenslampan",
     "Alla sex lampglas och norrskensljuset"
+   ],
+   "allt": [
+    "Allt i fyren",
+    "Passet, Norrskenslampan och 3 000 last"
+   ],
+   "glaspaket": [
+    "Lampglaspaketet",
+    "Lampglas i rubin, smaragd och safir"
    ]
   },
   "ach": {
@@ -196,6 +220,14 @@
    "beaconbeat.ach.hamnen": [
     "Hamnens byggare",
     "Bygg alla byggnader i hamnen."
+   ],
+   "beaconbeat.ach.krona": [
+    "Kronan",
+    "Spela en hel låt utan att missa en enda boj."
+   ],
+   "beaconbeat.ach.guldlampa": [
+    "Guldlampan",
+    "Träffa alla bojar i en låt med Perfekt."
    ]
   },
   "lb": {

@@ -14,7 +14,7 @@ const plugin = () => (native() ? window.Capacitor?.Plugins?.GameCenter || null :
 
 const P = (x) => 'beaconbeat.ach.' + x;
 const T = (x) => 'beaconbeat.lb.' + x;
-export const ACH = ['forsta_lat', 'sillholmen', 'dimskar', 'stormnatten', 'valfjarden', 'tre_stjarnor', 'lampglas', 'djur', 'svit7', 'hamnen'];
+export const ACH = ['forsta_lat', 'sillholmen', 'dimskar', 'stormnatten', 'valfjarden', 'tre_stjarnor', 'lampglas', 'djur', 'svit7', 'hamnen', 'krona', 'guldlampa'];
 export const LB = ['stjarnor', 'storm', 'valfjarden'];
 
 const KEY = 'beaconbeat.gc';
@@ -48,6 +48,10 @@ export function lage() {
   if (djurCount() >= DJUR.length) klara.push(P('djur'));
   if ((S.streak?.best | 0) >= 7) klara.push(P('svit7'));
   if ((S.built | 0) >= BUILDINGS.length) klara.push(P('hamnen'));
+  // 1.2 medaljerna (s2): krona = full combo, guldlampa = alla perfekta, på någon låt och nivå
+  const rek = Object.values(S.best || {});
+  if (rek.some((r) => r?.krona)) klara.push(P('krona'));
+  if (rek.some((r) => r?.lampa)) klara.push(P('guldlampa'));
   poang[T('stjarnor')] = totalStars();
   poang[T('storm')] = Math.max(0, ...Object.values(S.daily || {}).map((d) => d?.score | 0));
   const val = ISLANDS[oIdx('val')];

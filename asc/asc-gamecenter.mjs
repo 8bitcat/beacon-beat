@@ -67,6 +67,10 @@ export const PRESTATIONER = [
     sv: ['En vecka vid lampan', 'Spela sju nätter i rad.'], en: ['A Week at the Lamp', 'Play seven nights in a row.'] } },
   { id: 'beaconbeat.ach.hamnen', ref: 'Hela hamnen byggd', poang: 70, text: {
     sv: ['Hamnens byggare', 'Bygg alla byggnader i hamnen.'], en: ['Harbour Builder', 'Build every building in the harbour.'] } },
+  { id: 'beaconbeat.ach.krona', ref: 'Krona (full combo)', poang: 30, text: {
+    sv: ['Kronan', 'Spela en hel låt utan att missa en enda boj.'], en: ['Full Combo Crown', 'Play a whole song without missing a single buoy.'] } },
+  { id: 'beaconbeat.ach.guldlampa', ref: 'Guldlampa (alla perfekta)', poang: 50, text: {
+    sv: ['Guldlampan', 'Träffa alla bojar i en låt med Perfekt.'], en: ['Golden Lamp', 'Hit every buoy in a song with Perfect timing.'] } },
 ];
 
 // ---------- topplistorna: [namn, ändelse (många), ändelse (en)] ----------

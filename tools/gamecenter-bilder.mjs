@@ -26,8 +26,11 @@ const BILDER = {
   djur: [[['spr', 'd_mas', 40, 50, 3], ['spr', 'd_katt', 88, 50, 3], ['spr', 'd_lunne', 40, 88, 3], ['spr', 'd_sal', 88, 88, 3]], '#fdcb6e'],
   svit7: [[['icon', 'flame', 64, 64, 5]], '#ff7f50'],
   hamnen: [[['icon', 'harbor', 64, 64, 5]], '#e17055'],
+  krona: [[['fn', 'crown', 64, 63, 7]], '#ffd23f'],
+  guldlampa: [[['fn', 'goldLamp', 64, 63, 7]], '#f5c542'],
 };
-for (const [namn, [figurer, ring]] of Object.entries(BILDER)) {
+const BARA = process.argv.slice(2); // namn att rita, tomt = alla
+for (const [namn, [figurer, ring]] of Object.entries(BILDER).filter(([n]) => !BARA.length || BARA.includes(n))) {
   const data = await pg.evaluate(async ([figurer, ring]) => {
     const g = await import('./js/gfx.js');
     const c0 = document.createElement('canvas'); c0.width = c0.height = 128;
@@ -41,6 +44,11 @@ for (const [namn, [figurer, ring]] of Object.entries(BILDER)) {
       if (typ === 'spr' || typ === 'icon') {
         const k = g.sprite(typ === 'icon' ? 'i_' + n : n);
         if (k) c.drawImage(k, Math.round(x - k.width * s / 2), Math.round(y - k.height * s / 2), k.width * s, k.height * s);
+      } else if (typ === 'fn') {
+        // medaljerna ritas med samma funktion som på sjökortet (js/screens.js), i en liten ruta som förstoras
+        const sc = await import('./js/screens.js'), k = document.createElement('canvas'); k.width = k.height = 24;
+        const kc = k.getContext('2d'); sc[n](kc, 7, 8);
+        c.drawImage(k, Math.round(x - 12 * s), Math.round(y - 12 * s), 24 * s, 24 * s);
       } else if (typ === 'norrsken') {
         for (let xx = 18; xx < 110; xx += 2) { const yy = 34 + Math.sin(xx * 0.08) * 7; c.fillStyle = `hsla(${130 + Math.sin(xx * 0.05) * 50},85%,60%,0.75)`; c.fillRect(xx, yy, 2, 9); }
       } else if (typ === 'dimma') {
