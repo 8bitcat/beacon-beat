@@ -86,3 +86,4 @@
 - Namnbytet enligt NAMNVAL: «Music Game: Rhythm & Beat Tap» / «Lighthouse songs in a storm» på alla 15 språk (namnet var engelskt överallt). I spelet och på hemskärmen står det kvar «Beacon Beat», som är spelets namn och logga.
 - Arabiska «Mästare» = خبير och vietnamesiska = Cao thủ (översättarens förslag betydde «herr» och «chef»). Översättningarna gjordes av tre agenter med spelets egna ordlistor, och i18n-koll och butikskoll är GODKÄNDA.
 - **1.2.1 släppt 18 dec** som självuppdatering (Pages visar 1.2.1, sha256 ec087ce1… stämmer).
+- 2026-12-18 08:05 Sälskären (s7) görs i GPU-kön (job-000232) och släpps som självuppdatering efter 1.3-inskicket, inte i 1.3 (appvakten: stanna inte för AI-ljud). 1.3 skickas in när skärmbilderna är uppladdade.
