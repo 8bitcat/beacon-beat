@@ -91,6 +91,24 @@ try {
   check(d5.push?.[0]?.text === 'Copper Hare fick 3 stjärnor i dagens storm. Din tur vid lampan!', `svensk text till F: «${d5.push?.[0]?.text}»`);
   check((await post('/dag', { id: G.id, dag: idag, stjarnor: 3, tips: 1, ledtradar: 2 })).ok, '/dag utan testnyckel svarar { ok }');
 
+  // ---- veckans storm (1.2): summan av varje dags bästa poäng + «gick förbi»-push ----
+  const av = await get(`/vanner?id=${A.id}&dag=${idag}`);
+  check(/^\d{4}-W\d{2}$/.test(av.vecka || '') && av.tips === 9, `/vanner ger min vecka och mina veckopoäng (${av.vecka}, ${av.tips})`);
+  check((await get(`/vanner?id=${E.id}&dag=${idag}`)).vanner.find((x) => x.kod === B.kod)?.vecka === null, 'kompis med 0 poäng i veckan: vecka = null');
+  const P = await ny('Salty Gull', 'sv', TZ_DAG, tok());
+  const Q = await ny('Brisk Otter', 'en', TZ_DAG, tok());
+  await post('/van', { id: P.id, kod: Q.kod });
+  await post('/dag', { id: P.id, dag: idag, stjarnor: 2, tips: 500, ledtradar: 1, nyckel, torr: true });
+  const q1 = await post('/dag', { id: Q.id, dag: idag, stjarnor: 2, tips: 400, ledtradar: 1, nyckel, torr: true });
+  check(q1.ok && !(q1.push || []).some((x) => x.forbi), 'Q under P i veckan: ingen «gick förbi»');
+  const q2 = await post('/dag', { id: Q.id, dag: idag, stjarnor: 3, tips: 650, ledtradar: 1, nyckel, torr: true });
+  const fp = (q2.push || []).find((x) => x.kod === P.kod);
+  check(fp && fp.forbi && fp.text === 'Brisk Otter gick förbi dig i veckans storm. Ta tillbaka ledningen!', `Q förbättrar sig och går förbi P: push på svenska («${fp?.text}»)`);
+  check((await get(`/vanner?id=${P.id}&dag=${idag}`)).vanner.find((x) => x.kod === Q.kod)?.vecka?.tips === 650, 'P ser Q:s veckopoäng (bästa i dag räknas en gång: 650)');
+  await post('/dag', { id: P.id, dag: idag, stjarnor: 3, tips: 700, ledtradar: 1, nyckel, torr: true });
+  const q3 = await post('/dag', { id: Q.id, dag: idag, stjarnor: 3, tips: 800, ledtradar: 1, nyckel, torr: true });
+  check(q3.ok && !(q3.push || []).length, 'samma dag igen förbi P: ingen andra «gick förbi»-push');
+
   // ---- ta bort en kompis ----
   check((await post('/van/bort', { id: A.id, kod: B.kod })).ok, '/van/bort svarar ok');
   check(!(await get(`/vanner?id=${A.id}`)).vanner.some((x) => x.kod === B.kod) && !(await get(`/vanner?id=${B.id}`)).vanner.some((x) => x.kod === A.kod), '… och relationen är borta åt båda håll');

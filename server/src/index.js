@@ -6,6 +6,8 @@
 //   POST /van/bort  {id, kod}                                               → {ok}
 //   GET  /vanner?id=&dag=                                                   → {kod, vanner:[{kod, namn, rang, streak, idag, inne}]}
 //   POST /dag       {id, dag, stjarnor, tips (= poäng), ledtradar (= försök), streak, rang (= stjärnor)} → {ok} (+ push)
+//   Veckans storm (1.2): varje dags bästa poäng läggs ihop per ISO-vecka (vecka, vtips). /vanner ger då också
+//   {vecka:'2026-W51', tips} för mig och vecka:{tips} per kompis, och den som blir passerad får en push (en per dag).
 //   POST /bort      {id}                                                    → {ok}   (tar bort allt om installationen)
 //   GET  /v/<kod>   landningssida för en delad kompislänk          GET /   → en rad text
 //   POST /test/skicka {nyckel, token} · POST /test/tillbaka {nyckel, nu, koder:[]}   (bara med TEST_NYCKEL)
@@ -50,6 +52,23 @@ const TEXT = {
     tr: (n, t) => `${n} bugünkü fırtınada ${t} yıldız aldı. Lambada sıra sende!`,
     vi: (n, t) => `${n} đã đạt ${t} sao trong cơn bão hôm nay. Đến lượt bạn bên ngọn đèn!`,
     ar: (n, t) => `حصل ${n} على ${t} من النجوم في عاصفة اليوم. حان دورك عند المصباح!`,
+  },
+  forbi: {
+    en: (n) => `${n} passed you in this week's storm. Take the lead back!`,
+    sv: (n) => `${n} gick förbi dig i veckans storm. Ta tillbaka ledningen!`,
+    da: (n) => `${n} gik forbi dig i ugens storm. Tag føringen tilbage!`,
+    de: (n) => `${n} hat dich im Sturm der Woche überholt. Hol dir die Führung zurück!`,
+    es: (n) => `${n} te ha adelantado en la tormenta de la semana. ¡Recupera el liderato!`,
+    fr: (n) => `${n} t'a dépassé dans la tempête de la semaine. Reprends la tête !`,
+    id: (n) => `${n} menyalipmu di badai minggu ini. Rebut kembali posisi teratas!`,
+    it: (n) => `${n} ti ha superato nella tempesta della settimana. Riprenditi il comando!`,
+    nb: (n) => `${n} gikk forbi deg i ukens storm. Ta tilbake ledelsen!`,
+    nl: (n) => `${n} is je voorbij in de storm van de week. Pak de leiding terug!`,
+    pl: (n) => `${n} wyprzedza cię w burzy tygodnia. Odzyskaj prowadzenie!`,
+    pt: (n) => `${n} passou você na tempestade da semana. Retome a liderança!`,
+    tr: (n) => `${n} haftanın fırtınasında seni geçti. Liderliği geri al!`,
+    vi: (n) => `${n} đã vượt qua bạn trong cơn bão tuần này. Giành lại vị trí dẫn đầu!`,
+    ar: (n) => `تجاوزك ${n} في عاصفة الأسبوع. استعد الصدارة!`,
   },
   tillbaka: {
     en: () => 'New world open! Whale Fjord waits under the northern lights, and the lighthouse needs you.',
@@ -102,6 +121,13 @@ function lokal(nu, tz) {
   return { h: d.getUTCHours(), dag: d.toISOString().slice(0, 10) };
 }
 // dagens fall följer spelarens kalenderdag: godta UTC-dagen ± 1
+// ISO-veckan för ett datum «2026-12-18» → «2026-W51» (veckan börjar på måndag)
+function veckaAv(dag) {
+  const d = new Date(dag + 'T00:00:00Z'), wd = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - wd + 3);
+  const y = d.getUTCFullYear();
+  return `${y}-W${String(1 + Math.floor((d - Date.UTC(y, 0, 1)) / (7 * DAG))).padStart(2, '0')}`;
+}
 const dagOk = (dag, nu) => DAG_RE.test(dag) && [-1, 0, 1].some((k) => new Date(nu + k * DAG).toISOString().slice(0, 10) === dag);
 
 // ---------- APNs (samma upplägg som School Tycoon och Earn Your Time) ----------
@@ -141,7 +167,7 @@ const hubOf = (env) => env.HUB.get(env.HUB.idFromName('hub'));
 
 // kompispush: listan kommer från hubben (som redan bokfört «en per mottagare och dag»)
 async function kompisPush(env, namn, tips, lista) {
-  const res = await Promise.all(lista.map((p) => skickaPush(env, p.token, text('van', p.sprak, namn, tips), 'van')));
+  const res = await Promise.all(lista.map((p) => p.forbi ? skickaPush(env, p.token, text('forbi', p.sprak, namn), 'forbi') : skickaPush(env, p.token, text('van', p.sprak, namn, tips), 'van')));
   const bort = lista.filter((p, i) => borta(res[i])).map((p) => p.token);
   if (bort.length) await hubOf(env).glomToken(bort);
   return res;
@@ -249,7 +275,7 @@ export default {
       };
       const r = await hub.dag(id, p, nu);
       if (!r.ok) return svar(r);
-      if (test && d.torr) return svar({ ok: true, push: r.push.map((x) => ({ kod: x.kod, text: text('van', x.sprak, r.namn, p.stjarnor) })) });
+      if (test && d.torr) return svar({ ok: true, push: r.push.map((x) => ({ kod: x.kod, forbi: !!x.forbi, text: x.forbi ? text('forbi', x.sprak, r.namn) : text('van', x.sprak, r.namn, p.stjarnor) })) });
       if (r.push.length) ctx.waitUntil(kompisPush(env, r.namn, p.stjarnor, r.push));
       return svar({ ok: true });
     }
@@ -273,6 +299,9 @@ export class Hub extends DurableObject {
       CREATE INDEX IF NOT EXISTS spelare_sedd ON spelare (sedd);
       CREATE INDEX IF NOT EXISTS spelare_token ON spelare (token);
       CREATE TABLE IF NOT EXISTS vanner (a TEXT NOT NULL, b TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (a, b));`);
+    // veckans storm (1.2): vecka = ISO-vecka, vtips = summan av varje dags bästa poäng, opush = datum för senaste «gick förbi»-push
+    const kol = new Set(this.sql.exec('PRAGMA table_info(spelare)').toArray().map((k) => k.name));
+    for (const [k, typ] of [['vecka', 'TEXT'], ['vtips', 'INTEGER'], ['opush', 'TEXT']]) if (!kol.has(k)) this.sql.exec(`ALTER TABLE spelare ADD COLUMN ${k} ${typ}`);
     // Kom tillbaka-varvet går på hubbens larm var 20:e minut i stället för en cron (kontot har nått gratisnivåns fem cron).
     ctx.blockConcurrencyWhile(async () => { if (!(await ctx.storage.getAlarm())) await ctx.storage.setAlarm(Date.now() + 60_000); });
   }
@@ -315,17 +344,20 @@ export class Hub extends DurableObject {
   }
   antal(kod) { return this.rad('SELECT COUNT(*) AS n FROM vanner WHERE a = ?', kod).n; }
   lista(kod, dag, nu) {
-    return this.rader(`SELECT s.kod, s.namn, s.rang, s.streak, s.dag, s.stjarnor, s.tips, s.ledtradar, s.dag_t, s.sedd
+    const v = veckaAv(dag);
+    return this.rader(`SELECT s.kod, s.namn, s.rang, s.streak, s.dag, s.stjarnor, s.tips, s.ledtradar, s.dag_t, s.sedd, s.vecka, s.vtips
       FROM vanner v JOIN spelare s ON s.kod = v.b WHERE v.a = ? ORDER BY v.t`, kod).map((s) => ({
       kod: s.kod, namn: s.namn, rang: s.rang ?? null, streak: s.streak,
       idag: s.dag && s.dag === dag ? { stjarnor: s.stjarnor, tips: s.tips, ledtradar: s.ledtradar, t: s.dag_t } : null,
+      vecka: s.vecka === v && s.vtips ? { tips: s.vtips } : null,
       inne: nu - s.sedd < INNE,
     }));
   }
   vanner(id, dag, nu) {
     const jag = this.jag(id, nu);
     if (!jag) return { ok: false, fel: 'id', kod: null, vanner: [] };
-    return { kod: jag.kod, vanner: this.lista(jag.kod, dag || lokal(nu, jag.tz).dag, nu) };
+    const d = dag || lokal(nu, jag.tz).dag, v = veckaAv(d);
+    return { kod: jag.kod, vecka: v, tips: jag.vecka === v ? jag.vtips || 0 : 0, vanner: this.lista(jag.kod, d, nu) };
   }
   van(id, kod, nu) {
     const jag = this.jag(id, nu);
@@ -350,15 +382,21 @@ export class Hub extends DurableObject {
     if (!jag) return { ok: false, fel: 'id' };
     this.sql.exec('UPDATE spelare SET streak = COALESCE(?, streak), rang = COALESCE(?, rang) WHERE id = ?', p.streak, p.rang, id);
     if (jag.dag && p.dag < jag.dag) return { ok: true, namn: jag.namn, push: [] };
-    // samma dag igen: behåll det bästa resultatet (dagens storm går att spela om), men ingen ny push
+    // veckans storm: lägg till det som dagens bästa poäng ökade med
+    const v = veckaAv(p.dag), fore = jag.vecka === v ? jag.vtips || 0 : 0;
+    const okning = jag.dag === p.dag ? Math.max(0, p.tips - (jag.tips || 0)) : p.tips;
+    const efter = fore + okning;
+    if (okning || jag.vecka !== v) this.sql.exec('UPDATE spelare SET vecka = ?, vtips = ? WHERE id = ?', v, efter, id);
+    // samma dag igen: behåll det bästa resultatet (dagens storm går att spela om), men ingen ny dagspush
     if (jag.dag && p.dag === jag.dag) {
       this.sql.exec('UPDATE spelare SET stjarnor = MAX(COALESCE(stjarnor, 0), ?), tips = MAX(COALESCE(tips, 0), ?), ledtradar = ? WHERE id = ?', p.stjarnor, p.tips, p.ledtradar, id);
-      return { ok: true, namn: jag.namn, push: [] };
+      return { ok: true, namn: jag.namn, push: this.forbi(jag, v, fore, efter, nu) };
     }
     this.sql.exec('UPDATE spelare SET dag = ?, stjarnor = ?, tips = ?, ledtradar = ?, dag_t = ? WHERE id = ?', p.dag, p.stjarnor, p.tips, p.ledtradar, nu, id);
-    const push = [];
+    const push = this.forbi(jag, v, fore, efter, nu), har = new Set(push.map((x) => x.kod));
     for (const f of this.rader(`SELECT s.id, s.kod, s.token, s.sprak, s.tz, s.dag, s.vpush FROM vanner v JOIN spelare s ON s.kod = v.b
       WHERE v.a = ? AND s.token IS NOT NULL`, jag.kod)) {
+      if (har.has(f.kod)) continue;                   // får redan «gick förbi» nu
       if (f.dag && f.dag >= p.dag) continue;          // har redan löst dagens fall
       const l = lokal(nu, f.tz);
       if (l.h < 8 || l.h >= 22) continue;             // tysta timmar 22–08 hos mottagaren
@@ -367,6 +405,19 @@ export class Hub extends DurableObject {
       push.push({ kod: f.kod, token: f.token, sprak: f.sprak });
     }
     return { ok: true, namn: jag.namn, push };
+  }
+  // kompisar i samma vecka som jag nyss gick förbi: en «gick förbi»-push per mottagare och dag, inte 22–08
+  forbi(jag, v, fore, efter, nu) {
+    if (efter <= fore) return [];
+    const ut = [];
+    for (const f of this.rader(`SELECT s.id, s.kod, s.token, s.sprak, s.tz, s.opush, s.vtips FROM vanner v JOIN spelare s ON s.kod = v.b
+      WHERE v.a = ? AND s.token IS NOT NULL AND s.vecka = ? AND s.vtips >= ? AND s.vtips < ?`, jag.kod, v, Math.max(1, fore), efter)) {
+      const l = lokal(nu, f.tz);
+      if (l.h < 8 || l.h >= 22 || f.opush === l.dag) continue;
+      this.sql.exec('UPDATE spelare SET opush = ? WHERE id = ?', l.dag, f.id);
+      ut.push({ kod: f.kod, token: f.token, sprak: f.sprak, forbi: true });
+    }
+    return ut;
   }
   bort(id) {
     const r = this.rad('SELECT kod FROM spelare WHERE id = ?', id);

@@ -143,6 +143,12 @@ if (DEL === 'lang' || DEL === 'alla') {
   await waitState('play'); AUTO(0.8); await shot('l17-ova', 5000);
   await ev(() => window.__bb.finishNow()); await pg.waitForTimeout(400); await shot('l18-ova-resultat', 1800);
   await closeAll(); await ev(() => { window.__autoStop = true; window.__bb.goHome(); });
+  // dagens storm: I dag och Veckans storm (s5). Söndag 20 dec hör till vecka 51, måndag 21 dec till vecka 52.
+  await ev(() => { const { S } = window.__bb; S.daily = { '2026-12-20': { done: true, score: 9000, stars: 2, tries: 1 }, '2026-12-21': { done: true, score: 21000, stars: 3, tries: 2 } }; });
+  await modal('daily', {}); await shot('l19-dagens', 600);
+  await tapL(117 + 60, await ev(() => { const V = window.__bb.V; return V.top + 4 + (V.H - V.top - V.bot - 270) / 2 + 14 + 50 + 46 + 4; }));
+  await shot('l20-veckans', 400);
+  fakta.vecka = await ev(() => window.__st8.filter((n) => /vecka/.test(n)));
 }
 console.log(JSON.stringify(fakta, null, 1));
 console.log(errs.length ? 'FEL:\n' + [...new Set(errs)].join('\n') : 'inga fel');

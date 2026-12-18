@@ -705,12 +705,20 @@ M.event = (c) => {
 };
 
 // ---------- dagens storm ----------
-let lb = { list: null, t: -99, busy: false };
+let lb = { list: null, t: -99, busy: false, flik: 'dag' };
+// ISO-veckan för «2026-12-18» → «2026-W51», samma räkning som servern
+function veckaAv(dag) {
+  const d = new Date(dag + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + 3);
+  const y = d.getUTCFullYear();
+  return `${y}-W${String(1 + Math.floor((d - Date.UTC(y, 0, 1)) / 6048e5)).padStart(2, '0')}`;
+}
 function friendsToday() {
   if (G.t - lb.t > 20 && !lb.busy) { lb.t = G.t; lb.busy = true; vanner.lista(today()).then((l) => { lb.list = l?.vanner || vanner.cachad?.()?.vanner || []; lb.busy = false; }).catch(() => { lb.busy = false; }); }
   return lb.list || vanner.cachad?.()?.vanner || [];
 }
 M.daily = (c) => {
+  if (G.mdata?.flik) { lb.flik = G.mdata.flik; G.mdata.flik = null; } // «gick förbi»-pushen öppnar veckans storm
   const ds = dailyStorm(today()), rec = S.daily[today()];
   const r = modal(c, 236, 270, L(["Today's storm #{0}", 'Dagens storm #{0}'], ds.n), G.close);
   panel(c, r.x, r.y, r.w, 44, 'night', false);
@@ -721,16 +729,23 @@ M.daily = (c) => {
   if (rec?.done) { stars(c, rec.stars | 0, r.x + 2, y + 2, { outline: PAL.paper }); text(c, L(['Your best: {0}', 'Ditt bästa: {0}'], rec.score), r.x + 34, y + 2, { color: PAL.red2 }); }
   button(c, r.x, y + 14, rec?.done ? r.w / 2 - 3 : r.w, 26, rec?.done ? L(['Again', 'Igen']) : L(['SAIL INTO THE STORM', 'SEGLA IN I STORMEN']), () => { G.close(); playDaily(); }, { kind: 'red', icon: 'play' });
   if (rec?.done) button(c, r.x + r.w / 2 + 3, y + 14, r.w / 2 - 3, 26, L(['Share', 'Dela']), () => shareResult({ ...ds, rec }), { kind: 'sea', icon: 'share' });
-  // kompisarnas resultat i dag
-  const y0 = y + 48;
-  text(c, L(['Friends today', 'Kompisar i dag']), r.x + 2, y0, { color: PAL.red2 });
-  const list = [{ namn: nick() + ' ★', idag: rec?.done ? { stjarnor: rec.stars, tips: rec.score } : null }, ...friendsToday()]
-    .sort((a, b) => (b.idag ? b.idag.tips : -1) - (a.idag ? a.idag.tips : -1));
-  list.slice(0, 8).forEach((f, i) => {
-    const yy = y0 + 14 + i * 15;
-    text(c, `${i + 1}. ${f.namn || '?'}`, r.x + 4, yy, { color: PAL.ink1 });
-    if (f.idag) { stars(c, f.idag.stjarnor | 0, r.x + r.w - 92, yy); text(c, String(f.idag.tips | 0), r.x + r.w - 4, yy, { align: 'r', color: PAL.ink3 }); } else text(c, L(['not yet', 'inte än']), r.x + r.w - 4, yy, { align: 'r', color: PAL.paper3 });
+  // kompisarna: i dag eller veckans storm (s5, summan av varje dags bästa poäng måndag–söndag)
+  const y0 = y + 46, tw2 = r.w / 2 - 2;
+  button(c, r.x, y0 - 4, tw2, 16, L(['Today', 'I dag']), () => { lb.flik = 'dag'; }, { kind: lb.flik === 'vecka' ? 'paper' : 'brass' });
+  button(c, r.x + r.w / 2 + 2, y0 - 4, tw2, 16, L(["This week's storm", 'Veckans storm']), () => { if (lb.flik !== 'vecka') G.st8('vecka_oppnad'); lb.flik = 'vecka'; }, { kind: lb.flik === 'vecka' ? 'brass' : 'paper' });
+  const vecka = lb.flik === 'vecka', vk = veckaAv(today());
+  const minVecka = Object.keys(S.daily || {}).filter((d) => veckaAv(d) === vk).reduce((n, d) => n + (S.daily[d]?.score | 0), 0);
+  const list = (vecka
+    ? [{ namn: nick() + ' ★', v: minVecka || null }, ...friendsToday().map((f) => ({ namn: f.namn, v: f.vecka?.tips || null }))]
+    : [{ namn: nick() + ' ★', idag: rec?.done ? { stjarnor: rec.stars, tips: rec.score } : null }, ...friendsToday()])
+    .sort((a, b) => (vecka ? (b.v ?? -1) - (a.v ?? -1) : (b.idag ? b.idag.tips : -1) - (a.idag ? a.idag.tips : -1)));
+  list.slice(0, vecka ? 7 : 8).forEach((f, i) => {
+    const yy = y0 + 18 + i * 15;
+    text(c, `${i + 1}. ${fit(f.namn || '?', r.w - 70)}`, r.x + 4, yy, { color: PAL.ink1 });
+    if (vecka) text(c, f.v ? String(f.v) : L(['not yet', 'inte än']), r.x + r.w - 4, yy, { align: 'r', color: f.v ? PAL.ink3 : PAL.paper3 });
+    else if (f.idag) { stars(c, f.idag.stjarnor | 0, r.x + r.w - 92, yy); text(c, String(f.idag.tips | 0), r.x + r.w - 4, yy, { align: 'r', color: PAL.ink3 }); } else text(c, L(['not yet', 'inte än']), r.x + r.w - 4, yy, { align: 'r', color: PAL.paper3 });
   });
+  if (vecka && list.length >= 2) text(c, L(['Week {0} · every day counts · new week on Monday', 'Vecka {0} · varje dag räknas · ny vecka på måndag'], +vk.slice(6)), r.x + r.w / 2, r.y + r.h - 36, { align: 'c', color: PAL.ink3 });
   if (list.length < 2) para(c, L(['Add friends with a code and compare your storms.', 'Lägg till kompisar med en kod och jämför era stormar.']), r.x + 2, y0 + 34, r.w - 4, { color: PAL.ink3, align: 'c' });
   button(c, r.x, r.y + r.h - 24, r.w, 22, L(['Friends', 'Vänner']), () => { G.modal = 'friends'; }, { kind: 'brass', icon: 'friends' });
 };

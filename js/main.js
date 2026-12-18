@@ -127,7 +127,7 @@ function boot() {
   startShop((k) => { if (k) { G.show('reward', { icon: 'check', title: productName(k), body: L(['Thank you! Your purchase is ready.', 'Tack! Ditt köp är klart.']) }); G.kolla(); } });
   // samlingen tyst vid start (t.ex. glas från öar man klarat i 1.0), sedan Game Center
   kolla(); gcStart();
-  startNotify((djup) => { if (G.screen !== 'spel' && djup === 'dagens') G.show('daily'); });
+  startNotify((djup, typ) => { if (typ === 'forbi') G.st8('notis_forbi'); if (G.screen !== 'spel' && djup === 'dagens') G.show('daily', typ === 'forbi' ? { flik: 'vecka' } : {}); });
   // första starten går rakt in i första låten med Grims guide (ingen inloggning, inga frågor)
   if (isNew && !S.seen.first) { S.seen.first = 1; persist(); G.st8('intro_start'); startRun(SONGS[0], { tutorial: true }); }
   else { music(menyMusik()); ambience('amb_hav'); }

@@ -16,7 +16,7 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://beaconbeat.8b
 | `POST /reg` | `{ id, namn, sprak, tz, token?, rang?, streak? }` | `{ kod }` |
 | `POST /van` | `{ id, kod }` | `{ ok:true, vanner:[…] }` eller `{ ok:false, fel }` |
 | `POST /van/bort` | `{ id, kod }` | `{ ok }` |
-| `GET /vanner?id=&dag=` | | `{ kod, vanner:[…] }` |
+| `GET /vanner?id=&dag=` | | `{ kod, vecka, tips, vanner:[…] }` |
 | `POST /dag` | `{ id, dag, stjarnor, tips, ledtradar, streak, rang }` | `{ ok }` |
 | `POST /bort` | `{ id }` | `{ ok }` – tar bort allt om installationen |
 | `GET /v/<kod>` | | landningssida (mörkblå) med «Open Beacon Beat» → `beaconbeat://v/<kod>` + App Store-länk |
@@ -35,7 +35,7 @@ JSON in och ut. CORS släpper in `capacitor://localhost`, `https://beaconbeat.8b
   - `rang`: tal eller kort text. `streak`: heltal.
 - **`/van`** gör relationen ömsesidig. `fel:'kod'` = koden finns inte, `'egen'` = din egen kod, `'full'` = någon av
   er har redan 30 kompisar, `'id'` = du har inte anropat `/reg` än.
-- **`/vanner`** – varje kompis: `{ kod, namn, rang, streak, idag, inne }`.
+- **`/vanner`** – varje kompis: `{ kod, namn, rang, streak, idag, inne, vecka }`. Veckans storm (1.2, 18 dec): `vecka` (överst) är ISO-veckan för `dag`, `tips` mina veckopoäng, och kompisens `vecka` är `{ tips }` eller `null`. Veckopoängen är summan av varje dags bästa poäng. Den som blir passerad får en push «X gick förbi dig i veckans storm» (`typ: 'forbi'`), högst en per dag och inte 22–08.
   - `idag` = `{ stjarnor, tips, ledtradar, t }` om kompisen spelat dagens is för dagen `dag` (i Beacon Beat är `tips` närmaste avståndet till mitten i px, 99 = ingen sten i boet, och `ledtradar` antal försök), annars `null`.
     `t` är när resultatet kom in (ms). Utelämnas `dag` används dagens datum i din tidszon.
   - `inne` = hördes av de senaste 5 minuterna.
