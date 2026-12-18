@@ -1,0 +1,322 @@
+[
+ {
+  "k": "All {0} in harbour! Hit more buoys for more stars.",
+  "sv": "Alla {0} i hamn! Träffa fler bojar för fler stjärnor.",
+  "ctx": "data.js:109 alla: ["
+ },
+ {
+  "k": "Every ship is home, apprentice. Now polish your timing.",
+  "sv": "Varje skepp är hemma, lärling. Nu finslipar vi takten.",
+  "ctx": "data.js:109 , 'Alla {0} i hamn! Träffa fler bojar för fler stjärnor.'],"
+ },
+ {
+  "k": "My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.",
+  "sv": "Min far skötte den här fyren, och hans far före honom. När sillen försvann blev hamnen tyst. Du har fått skeppen att komma tillbaka, lärling. Nu lyser fyren på Sillholmen för dig.",
+  "ctx": "data.js:114 sill:"
+ },
+ {
+  "k": "On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.",
+  "sv": "På Dimskär lättar dimman aldrig, så den gamla fyrvaktaren använde en mistlur i stället för en lampa. Skeppen lyssnade efter takten. Du höll den takten. Nu har skäret sin fyr igen.",
+  "ctx": "data.js:115 dim:"
+ },
+ {
+  "k": "Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.",
+  "sv": "I Stormnatten förlorade jag mitt första skepp, för fyrtio vintrar sedan. Jag seglade aldrig dit igen. Det gjorde du, natt efter natt, och skeppen kom hem. Tack, lärling.",
+  "ctx": "data.js:116 storm:"
+ },
+ {
+  "k": "The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.",
+  "sv": "Valarna har alltid sjungit under fjordens is. De gamla fyrvaktarna sa att ljuset bara brinner när någon sjunger tillbaka. Lyssna, de svarar på dina låtar.",
+  "ctx": "data.js:117 val:"
+ },
+ {
+  "k": "The boats came in!",
+  "sv": "Båtarna kom in!",
+  "ctx": "main.js:118 8('hamn_borta'); G.show('reward', { icon: 'cargo', title: L("
+ },
+ {
+  "k": "While you were away the boats brought {0} cargo to the harbour.",
+  "sv": "Medan du var borta kom båtarna in med {0} last till hamnen.",
+  "ctx": "main.js:118 itle: L(['The boats came in!', 'Båtarna kom in!']), body: L("
+ },
+ {
+  "k": "Streak",
+  "sv": "Svit",
+  "ctx": "screens.js:85 , 'flame', () => G.show('streak'), { badge: sn || null }, L("
+ },
+ {
+  "k": "Menu",
+  "sv": "Meny",
+  "ctx": "screens.js:86 Icon(V.cx + 37, 'settings', () => G.show('settings'), {}, L("
+ },
+ {
+  "k": "Gift",
+  "sv": "Gåva",
+  "ctx": "screens.js:89 => G.show('gift'), { dot: giftReady(), on: giftReady() }, L("
+ },
+ {
+  "k": "Every island: {0}",
+  "sv": "Alla öar: {0}",
+  "ctx": "screens.js:147 if (b2) button(c, bx + 8, by + bh - 28, bw - 16, 20, L("
+ },
+ {
+  "k": "{0} cargo · the harbour is complete",
+  "sv": "{0} last · hamnen är klar",
+  "ctx": "screens.js:164 const lab = !nb ? L("
+ },
+ {
+  "k": "{0} cargo · Build: {1}!",
+  "sv": "{0} last · Bygg: {1}!",
+  "ctx": "screens.js:164 e', '{0} last · hamnen är klar'], S.cargo) : canBuild() ? L("
+ },
+ {
+  "k": "{0} cargo · {1}: {2}",
+  "sv": "{0} last · {1}: {2}",
+  "ctx": "screens.js:164 : {1}!', '{0} last · Bygg: {1}!'], S.cargo, L(nb.name)) : L("
+ },
+ {
+  "k": "New island!",
+  "sv": "Ny ö!",
+  "ctx": "screens.js:203 if (Math.floor(G.t * 3) % 2 || u > 0.5) { const s = L("
+ },
+ {
+  "k": "The ships brought cargo! Tap the Harbour and build the pier.",
+  "sv": "Skeppen gav dig last! Tryck på Hamnen och bygg bryggan.",
+  "ctx": "screens.js:211 hamn: () => (canBuild() ?"
+ },
+ {
+  "k": "Saved ships bring cargo. Tap the Harbour to see what you can build.",
+  "sv": "Räddade skepp ger last. Tryck på Hamnen och se vad du kan bygga.",
+  "ctx": "screens.js:211 Skeppen gav dig last! Tryck på Hamnen och bygg bryggan.'] :"
+ },
+ {
+  "k": "A gift waits for you every day. Tap the gift.",
+  "sv": "Varje dag väntar en gåva. Tryck på gåvan.",
+  "ctx": "screens.js:212 gava: () =>"
+ },
+ {
+  "k": "Ready for the next storm? Tap PLAY.",
+  "sv": "Redo för nästa storm? Tryck på SPELA.",
+  "ctx": "screens.js:213 spela: () =>"
+ },
+ {
+  "k": "Easy",
+  "sv": "Lätt",
+  "ctx": "screens.js:290 const NIVAER = [['l',"
+ },
+ {
+  "k": "Normal",
+  "sv": "Normal",
+  "ctx": "screens.js:290 const NIVAER = [['l', ['Easy', 'Lätt']], ['n',"
+ },
+ {
+  "k": "Master",
+  "sv": "Fyrmästare",
+  "ctx": "screens.js:290 ['l', ['Easy', 'Lätt']], ['n', ['Normal', 'Normal']], ['f',"
+ },
+ {
+  "k": "The master level: more buoys, faster. For the steadiest hands.",
+  "sv": "Fyrmästarnivån: fler bojar, snabbare. För de stadigaste händerna.",
+  "ctx": "screens.js:322 } else para(c, niva === 'f' ? L("
+ },
+ {
+  "k": "The easy level: fewer buoys. Counts up to two stars for the islands.",
+  "sv": "Lätta nivån: färre bojar. Räknas upp till två stjärnor för öarna.",
+  "ctx": "screens.js:322 snabbare. För de stadigaste händerna.']) : niva === 'l' ? L("
+ },
+ {
+  "k": "Full combo",
+  "sv": "Full combo",
+  "ctx": "screens.js:326 crown(c, r.x + 8, y); text(c, L("
+ },
+ {
+  "k": "All perfect",
+  "sv": "Alla perfekta",
+  "ctx": "screens.js:328 goldLamp(c, r.x + r.w / 2 + 6, y - 1); text(c, L("
+ },
+ {
+  "k": "Quick storm 30 s",
+  "sv": "Snabbstorm 30 s",
+  "ctx": "screens.js:331 button(c, r.x, r.y + r.h - 24, hw, 22, L("
+ },
+ {
+  "k": "Practice 75 %",
+  "sv": "Öva 75 %",
+  "ctx": "screens.js:332 button(c, r.x + hw + 6, r.y + r.h - 24, hw, 22, L("
+ },
+ {
+  "k": "Practice: {0}",
+  "sv": "Övning: {0}",
+  "ctx": "screens.js:345 ily ? L([\"Today's storm\", 'Dagens storm']) : d.practice ? L("
+ },
+ {
+  "k": "Quick storm: {0}",
+  "sv": "Snabbstorm: {0}",
+  "ctx": "screens.js:345 ractice: {0}', 'Övning: {0}'], songName(song)) : d.kort ? L("
+ },
+ {
+  "k": "Crown! Full combo",
+  "sv": "Krona! Full combo",
+  "ctx": "screens.js:364 ); else goldLamp(c, r.x, y - 2); text(c, md === 'krona' ? L("
+ },
+ {
+  "k": "Gold lamp! Every buoy perfect",
+  "sv": "Guldlampan! Varje boj perfekt",
+  "ctx": "screens.js:364 'krona' ? L(['Crown! Full combo', 'Krona! Full combo']) : L("
+ },
+ {
+  "k": "Practice gives no stars or cargo. Play it for real when you are ready.",
+  "sv": "Övningen ger inga stjärnor eller last. Spela på riktigt när du är redo.",
+  "ctx": "screens.js:365 if (d.practice) { para(c, L("
+ },
+ {
+  "k": "With the Master's Pass: +{0} more cargo",
+  "sv": "Med Fyrmästarens pass: +{0} last till",
+  "ctx": "screens.js:373 if (!owns('pass') && cargo > 0) { const s2 = L("
+ },
+ {
+  "k": "Play it for real",
+  "sv": "Spela på riktigt",
+  "ctx": "screens.js:385 button(c, r.x, y, r.w, 26, L("
+ },
+ {
+  "k": "Play the whole song",
+  "sv": "Spela hela låten",
+  "ctx": "screens.js:387 button(c, r.x, y, r.w, 26, L("
+ },
+ {
+  "k": "Chart",
+  "sv": "Sjökort",
+  "ctx": "screens.js:395 button(c, r.x + tw + 4, y, tw, 22, L("
+ },
+ {
+  "k": "The light on {0}",
+  "sv": "Fyren på {0}",
+  "ctx": "screens.js:406 const r = modal(c, 226, 230, L("
+ },
+ {
+  "k": "The light is lit",
+  "sv": "Fyren är tänd",
+  "ctx": "screens.js:412 button(c, r.x + 30, r.y + r.h - 26, r.w - 60, 22, L("
+ },
+ {
+  "k": "The inn plays: the sea shanty",
+  "sv": "Krogen spelar: sjömansvisan",
+  "ctx": "screens.js:478 const lab = cur === 'meny' ? L("
+ },
+ {
+  "k": "The inn plays: {0}",
+  "sv": "Krogen spelar: {0}",
+  "ctx": "screens.js:478 plays: the sea shanty', 'Krogen spelar: sjömansvisan']) : L("
+ },
+ {
+  "k": "Built: {0}! {1}",
+  "sv": "Byggt: {0}! {1}",
+  "ctx": "screens.js:496 + (S.built)); G.byggd = { i: S.built - 1, t0: G.t }; say1(L("
+ },
+ {
+  "k": "Everything in the Lighthouse",
+  "sv": "Allt i fyren",
+  "ctx": "screens.js:562 allt: { name:"
+ },
+ {
+  "k": "The Master's Pass, the Northern Lights Lamp and 3,000 cargo for the harbour.",
+  "sv": "Fyrmästarens pass, Norrskenslampan och 3 000 last till hamnen.",
+  "ctx": "screens.js:562 me: ['Everything in the Lighthouse', 'Allt i fyren'], what:"
+ },
+ {
+  "k": "Lamp Glass Pack",
+  "sv": "Lampglaspaketet",
+  "ctx": "screens.js:563 glaspaket: { name:"
+ },
+ {
+  "k": "Ruby, emerald and sapphire glass for your lamp right away.",
+  "sv": "Rubin-, smaragd- och safirglaset till din lampa direkt.",
+  "ctx": "screens.js:563 aket: { name: ['Lamp Glass Pack', 'Lampglaspaketet'], what:"
+ },
+ {
+  "k": "Grim's thunder chart: sail into Storm Night right away. Six dark synth songs, lightning and black waves.",
+  "sv": "Grims åskkarta: segla in i Stormnatten direkt. Sex mörka synthlåtar, blixtar och svarta vågor.",
+  "ctx": "screens.js:568 stormnatten:"
+ },
+ {
+  "k": "The whale charts: sail into Whale Fjord right away. Five of the hardest songs under the northern lights.",
+  "sv": "Valkartorna: segla in i Valfjärden direkt. Fem av de svåraste låtarna under norrskenet.",
+  "ctx": "screens.js:569 valfjarden:"
+ },
+ {
+  "k": "Today",
+  "sv": "I dag",
+  "ctx": "screens.js:734 button(c, r.x, y0 - 4, tw2, 16, L("
+ },
+ {
+  "k": "This week's storm",
+  "sv": "Veckans storm",
+  "ctx": "screens.js:735 button(c, r.x + r.w / 2 + 2, y0 - 4, tw2, 16, L("
+ },
+ {
+  "k": "Week {0} · every day counts · new week on Monday",
+  "sv": "Vecka {0} · varje dag räknas · ny vecka på måndag",
+  "ctx": "screens.js:748 if (vecka && list.length >= 2) text(c, L("
+ },
+ {
+  "k": "Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?",
+  "sv": "Beacon Beat – {0}\n{1}  {2} poäng\nKan du lotsa hem fler skepp?",
+  "ctx": "share.js:12 if (r.n == null) return L("
+ },
+ {
+  "k": "Lighthouse songs in a storm",
+  "sv": "Fyrlåtar i stormen",
+  "ctx": "share.js:26 text(c, r.n == null ? L("
+ },
+ {
+  "k": "Sailing into the storm …",
+  "sv": "Seglar in i stormen …",
+  "ctx": "spel.js:281 text(c, L("
+ },
+ {
+  "k": "{0} IN A ROW!",
+  "sv": "{0} I RAD!",
+  "ctx": "spel.js:456 text(c, L("
+ },
+ {
+  "k": "The storm gives way!",
+  "sv": "Stormen viker!",
+  "ctx": "spel.js:457 text(c, L("
+ },
+ {
+  "k": "{0} of {1} ships in harbour",
+  "sv": "{0} av {1} skepp i hamn",
+  "ctx": "spel.js:462 text(c, L("
+ },
+ {
+  "k": "Quick storm",
+  "sv": "Snabbstorm",
+  "ctx": "spel.js:469 const head = R.kort ? L("
+ },
+ {
+  "k": "Practice · 75 % tempo",
+  "sv": "Övning · 75 % tempo",
+  "ctx": "spel.js:473 else if (R.practice) text(c, L("
+ },
+ {
+  "k": "Difficulty",
+  "sv": "Svårighet",
+  "ctx": "spel.js:475 const lab = L("
+ },
+ {
+  "k": "Tap now!",
+  "sv": "Tryck nu!",
+  "ctx": "spel.js:537 if (near) text(c, L("
+ },
+ {
+  "k": "Most popular",
+  "sv": "Populärast",
+  "ctx": "state.js:146 pass: { once: true, usd: '$5.99', icon: 'trophy', badge:"
+ },
+ {
+  "k": "Best value",
+  "sv": "Bäst värde",
+  "ctx": "state.js:148 ce: true, usd: '$19.99', icon: 'chest', nytt: '1.2', badge:"
+ }
+]

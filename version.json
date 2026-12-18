@@ -1,6 +1,6 @@
 {
-  "version": "1.1.1",
-  "title": "Nya ljud",
-  "zip": "app-paket/beaconbeat-1.1.1.zip",
-  "sha256": "81ff3fa0d66e6edb7e3ff82e3551aa242a8c1ff6530a3226c8e176f151f9dcc7"
+  "version": "1.2.1",
+  "title": "Stormuppdateringen",
+  "zip": "app-paket/beaconbeat-1.2.1.zip",
+  "sha256": "ec087ce125ee1b851bf97e2e2735bac3d824edc429a7d175014de88f682786e3"
 }
