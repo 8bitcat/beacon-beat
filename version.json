@@ -1,6 +1,6 @@
 {
-  "version": "1.2.1",
-  "title": "Stormuppdateringen",
-  "zip": "app-paket/beaconbeat-1.2.1.zip",
-  "sha256": "ec087ce125ee1b851bf97e2e2735bac3d824edc429a7d175014de88f682786e3"
+  "version": "1.3.1",
+  "title": "Sälskären: en ny ö med fem glada sjömanslåtar och sälar som klappar för varje skepp",
+  "zip": "app-paket/beaconbeat-1.3.1.zip",
+  "sha256": "455bd165247654f51cec1516b9acb9afcdf32812d9d37528dfde5c98106c028f"
 }
