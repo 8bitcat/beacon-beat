@@ -76,3 +76,13 @@
 
 ## 18 dec, natt
 - 2026-12-18 Apprapporten (rules/rapport.md, fem flikar, 34 förslag med «Börja med detta») ligger på https://kingensdator.taildec823.ts.net/rapport/beacon-beat/ (källa och verktyg i kontrolltorn/app/rapporter/beacon-beat och _verktyg/beacon-beat). Största fynden: 67 % slutar under Grims pratbubblor och 6,4 s väntan på första bojen, 95 % i App Store öppnar aldrig sidan (namnbytet enligt NAMNVAL tas med nästa version), Startpaket Lotsen säljer Dimskär som spelaren redan har, och blixten är en grå ruta. Ingen kod ändrad. Prio: p1 mätning, u1+m1 första minuten, p3 namn, p2 erbjudandet.
+
+## 18 dec, morgon – rapportens 34 förslag byggda
+- 2026-12-18 Carl valde alla 34 förslag i tornet. Byggda på main i sex commitar (8bd5dc6 spelet, 9858fd5 menyerna, 7f282d3 veckans storm, a9c2f40 Game Center, db016ef 15 språk, f5d1aa6 butiken). Prov: prov12.mjs ny/lang (sv, en, de, vi, ar, pl), prov.mjs och fel.mjs utan fel.
+- 1.2 (bygge 5) visade sig redan vara ute (READY_FOR_SALE). Därför: **självuppdatering 1.2.1** med allt som är JS (31 förslag), och **1.3** med nytt bygge för det som kräver App Store Connect (namnbytet p3, köpen p5, prestationerna s2).
+- Rekommenderade val: passet har «Populärast» och Allt i fyren «Bäst värde» (rapporten sa «Bäst värde» på passet, men det stora köpet behöver märket mer). Lätt ger högst 2★ på låtens stjärnor. Rutorna veckas inte ihop för kalibrering, paus och guiden.
+- Nya köp (Allt i fyren $19.99, Lampglaspaketet $0.99) visas i appen först när App Store ger pris (synligIButik), så 1.2.1 kunde gå ut före granskningen.
+- Veckans storm: servern driftsatt 18 dec (Cloudflare-version 0203c893), bara nya kolumner och fält. server/test.mjs GODKÄNT 58/58 mot den riktiga servern.
+- Namnbytet enligt NAMNVAL: «Music Game: Rhythm & Beat Tap» / «Lighthouse songs in a storm» på alla 15 språk (namnet var engelskt överallt). I spelet och på hemskärmen står det kvar «Beacon Beat», som är spelets namn och logga.
+- Arabiska «Mästare» = خبير och vietnamesiska = Cao thủ (översättarens förslag betydde «herr» och «chef»). Översättningarna gjordes av tre agenter med spelets egna ordlistor, och i18n-koll och butikskoll är GODKÄNDA.
+- **1.2.1 släppt 18 dec** som självuppdatering (Pages visar 1.2.1, sha256 ec087ce1… stämmer).
