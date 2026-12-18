@@ -88,3 +88,4 @@
 - **1.2.1 släppt 18 dec** som självuppdatering (Pages visar 1.2.1, sha256 ec087ce1… stämmer).
 - 2026-12-18 08:05 Sälskären (s7) görs i GPU-kön (job-000232) och släpps som självuppdatering efter 1.3-inskicket, inte i 1.3 (appvakten: stanna inte för AI-ljud). 1.3 skickas in när skärmbilderna är uppladdade.
 - 2026-12-18 08:08 likhetskoll.py (4.3(a)) mot 73 spelmappar: GODKÄND, högst 29 % (pebblepond-curl, kitebell-tower), bara delade filerna appupdate/rate/shop/vanner. Vakt var 5:e minut på Sälskären-jobbet.
+- **2026-12-18 08:42 1.3 (bygge 6) inskickad till App Review**, inskick f8785e4c, AFTER_APPROVAL, med köpen Allt i fyren ($19.99) och Lampglaspaketet ($0.99). Game Center på versionen med Kronan och Guldlampan. Nya skärmbilder på 15 språk (45 satser COMPLETE). Produktsidetestet «Whale Fjord first» får inte ligga i samma inskick (409) och berörs inte.

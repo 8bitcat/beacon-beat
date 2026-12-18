@@ -9,7 +9,7 @@ Den här filen är för nästa session som tar över spelet. Den beskriver hur l
 | App | Beacon Beat, `io.eightbitcat.beaconbeat`, App Store-id 6846888541 (8bitcat) |
 | Repo | `D:\GamesProjects\beacon-beat`, GitHub `8bitcat/beacon-beat` (main = GitHub Pages: webbversionen + self-update-paketen) |
 | Ute i App Store | **1.2 (bygge 5)** + självuppdatering **1.2.1 «Stormuppdateringen»** (18 dec, från main: 31 av rapportens 34 förslag) |
-| 1.3 | Version 1.3 i ASC med bygge 6 (VALID, i TestFlight, Carl INSTALLED): namnbytet enligt NAMNVAL, Allt i fyren ($19.99) och Lampglaspaketet ($0.99), Game Center-prestationerna Kronan och Guldlampan, nya skärmbilder. Skickas in AFTER_APPROVAL (se BESLUT.md 18 dec) |
+| 1.3 | **Hos Apple** sedan 18 dec 08:42 (inskick f8785e4c, WAITING_FOR_REVIEW, AFTER_APPROVAL), bygge 6 (Carl INSTALLED): namnbytet enligt NAMNVAL, Allt i fyren ($19.99) och Lampglaspaketet ($0.99), Game Center-prestationerna Kronan och Guldlampan, nya skärmbilder. Skickas in AFTER_APPROVAL (se BESLUT.md 18 dec) |
 | Server | `beaconbeat.8bitcat.io` (Cloudflare Worker + Durable Object): kompisar, dagens storm, push. `bash tools/server-deploy.sh`, test `node server/test.mjs` |
 
 ## 18 dec: rapportens 34 förslag
