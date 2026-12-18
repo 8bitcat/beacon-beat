@@ -1,11 +1,11 @@
 {
  "appstore": {
-  "namn": "Beacon Beat",
-  "undertitel": "Ritmespel: vuurtoren in storm",
+  "namn": "Music Game: Rhythm & Beat Tap",
+  "undertitel": "Lighthouse songs in a storm",
   "promo": "Er komt een storm aan en de schepen zien de rotsen niet. Laat de vuurtoren flitsen op de maat van de muziek, loods elk schip naar huis en bouw de haven op Haringholm.",
   "beskrivning": "Je bent de leerling van Grim, de knorrige oude vuurtorenwachter op Haringholm. Als de storm komt, kan alleen de muziek in de vuurtoren de schepen de weg wijzen: elke tel die je raakt, wordt een lichtflits over de zwarte golven.\n\nTIK, HOUD VAST EN SWIPE OP DE MAAT\nLichtgevende boeien drijven langs een touw naar de reddingsboei. Tik als ze aankomen, houd de blauwe vast en swipe bij de rode. Elke treffer laat de lamp naar een schip flitsen, en een lange combo maakt de lichtbundel sterker. Mis je er te veel, dan drijft een schip op de rotsen.\n\nRED DE SCHEPEN, BOUW DE HAVEN\nElk liedje loodst een kleine vloot door de storm. Geredde schepen brengen vracht, en met die vracht bouw je de haven stukje bij beetje op: een steiger, een vissershut, een huisje, een rokerij, een havenkroeg waar de zeelui jouw liedjes zingen, tot aan een echt wachtershuis.\n\nEILANDEN VOL MUZIEK\nVaar over de zeekaart van eiland naar eiland. Elk eiland heeft zijn eigen muziek, van rustige zeemansliederen op Haringholm tot duistere, donderende nummers in Stormnacht en Noordse folk onder het noorderlicht in de Walvisfjord. Sterren uit elk liedje openen het volgende eiland.\n\nVerzamel lampglazen die het licht kleuren, ontmoet de dieren die bij de vuurtoren wonen en strijd mee in Game Center.\n\nSTORM VAN VANDAAG\nElke dag een nieuwe storm met hetzelfde liedje en dezelfde boeien voor iedereen. Vergelijk je score met vrienden, houd je lampreeks brandend en haal je dagcadeau op.\n\nEERLIJKE TIMING\nDe noten volgen de eigen klok van de muziek, en een korte timingtest in de instellingen stemt het spel af op je telefoon en koptelefoon.\n\nSfeervolle 16-bit pixelart: een rood-witte vuurtoren op een rotseiland, hoge donkere golven, schepen als silhouetten in de mist en een draaiende lichtbundel.\n\nGratis te spelen, zonder advertenties en zonder tracking. Elk eiland kun je met sterren openen. Optionele eenmalige aankopen openen de eilanden sneller: het Startpakket Loods, Stormnacht, de Walvisfjord, de Noorderlichtlamp en de Vuurtorenmeesterpas.",
   "nyckelord": "muziek,muziekspel,beat,tikken,tiles,liedjes,schepen,zee,zeemanslied,folk,synth,pixel,retro,haven",
-  "nytt": "Beacon Beat spreekt nu 15 talen!\n• Speel in het Engels, Zweeds, Deens, Duits, Spaans, Frans, Indonesisch, Italiaans, Noors, Nederlands, Pools, Portugees, Turks, Vietnamees en Arabisch.\n• Kies je taal bij Instellingen. Het spel start in de taal van je telefoon.\n• Het pixellettertype heeft nieuwe letters voor elke taal.\n• De Walvisfjord, de lampenkamer en de dierenvrienden wachten op je als je er nog niet geweest bent."
+  "nytt": "De grote stormupdate!\n• Een rustiger eerste liedje: Grim praat terwijl je speelt, en een hand wijst aan waar je moet tikken.\n• Grotere boeien en touw, en schepen die je echt kunt zien, met brandende lantaarns.\n• Makkelijk, Normaal en Meester bij elk liedje, elk met eigen sterren.\n• Kronen voor full combo en gouden lampen voor alles perfect.\n• Snelle storm (30 s) en oefenen op 75 % tempo.\n• Storm van de week: een weekcompetitie met je vrienden.\n• Echte bliksem, misthoorns, noorderlicht en walvissen op elk eiland.\n• Grim vertelt het verhaal van elk eiland dat je voltooit.\n• Boten brengen vracht naar de haven terwijl je weg bent.\n• Nieuw: Alles in de Vuurtoren en het Lampglaspakket.\n• Speel in 15 talen."
  },
  "iap": {
   "lotsen": [
@@ -27,6 +27,14 @@
   "norrsken": [
    "Noorderlichtlamp",
    "Alle zes lampglazen en het noorderlicht"
+  ],
+  "allt": [
+   "Alles in de Vuurtoren",
+   "Pas, Noorderlichtlamp en 3.000 vracht"
+  ],
+  "glaspaket": [
+   "Lampglaspakket",
+   "Lampglas in robijn, smaragd en saffier"
   ]
  },
  "ach": {
@@ -69,6 +77,14 @@
   "beaconbeat.ach.hamnen": [
    "Havenbouwer",
    "Bouw elk gebouw in de haven."
+  ],
+  "beaconbeat.ach.krona": [
+   "De Kroon",
+   "Speel een heel liedje zonder één boei te missen."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Gouden lamp",
+   "Raak elke boei in een liedje met Perfect timing."
   ]
  },
  "lb": {

@@ -1,11 +1,11 @@
 {
  "appstore": {
-  "namn": "Beacon Beat",
-  "undertitel": "Gioco ritmico: faro e tempesta",
+  "namn": "Music Game: Rhythm & Beat Tap",
+  "undertitel": "Lighthouse songs in a storm",
   "promo": "Arriva una tempesta e le navi non vedono gli scogli. Fai lampeggiare il faro a tempo di musica, guida ogni nave a casa e costruisci il porto dell'Isola delle Aringhe.",
   "beskrivning": "Sei l'apprendista di Grim, il vecchio e burbero guardiano del faro dell'Isola delle Aringhe. Quando arriva la tempesta, solo la musica del faro può mostrare la rotta alle navi: ogni nota che prendi diventa un lampo di luce sulle onde nere.\n\nTOCCA, TIENI E SCORRI A TEMPO\nBoe luminose scorrono lungo una corda verso il salvagente. Tocca quando arrivano, tieni premuto sulle blu, scorri sulle rosse. Ogni colpo fa lampeggiare la lampada verso una nave, e una lunga combo rende il fascio più forte. Se ne manchi troppe, una nave va alla deriva sugli scogli.\n\nSALVA LE NAVI, COSTRUISCI IL PORTO\nOgni canzone guida una piccola flotta nella tempesta. Le navi salvate portano carico, e il carico costruisce il porto pezzo dopo pezzo: un pontile, un capanno da pesca, una casetta, un affumicatoio, una locanda dove i marinai cantano le tue canzoni, fino a una vera casa del guardiano.\n\nISOLE PIENE DI MUSICA\nNaviga sulla carta nautica da un'isola all'altra. Ogni isola ha la sua musica: dai tranquilli canti marinareschi dell'Isola delle Aringhe ai brani cupi e tonanti della Notte di tempesta, fino al folk nordico sotto l'aurora boreale del Fiordo delle Balene. Le stelle di ogni canzone aprono l'isola successiva.\n\nRaccogli i vetri della lampada che colorano la luce, incontra gli animali che vivono vicino al faro e sfida gli altri in Game Center.\n\nLA TEMPESTA DI OGGI\nOgni giorno una nuova tempesta, con la stessa canzone e le stesse boe per tutti. Confronta il tuo punteggio con gli amici, tieni accesa la serie della lampada e prendi il regalo del giorno.\n\nTEMPO GIUSTO\nLe note seguono l'orologio della musica stessa, e un breve test di sincronia nelle impostazioni regola il gioco sul tuo telefono e sulle tue cuffie.\n\nSuggestiva pixel art a 16 bit: un faro bianco e rosso su un'isola rocciosa, grandi onde scure, navi come sagome nella nebbia e un fascio di luce che spazza il mare.\n\nGratis, senza pubblicità e senza tracciamento. Ogni isola si può aprire con le stelle. Acquisti una tantum facoltativi aprono le isole prima: il Pacchetto iniziale del pilota, la Notte di tempesta, il Fiordo delle Balene, la Lampada aurora boreale e il Pass del maestro del faro.",
   "nyckelord": "musica,ritmo,tap,canzoni,navi,mare,oceano,marinaresco,folk,synth,pixel,retro,porto,guardiano,tamburo",
-  "nytt": "Beacon Beat ora parla 15 lingue!\n• Gioca in inglese, svedese, danese, tedesco, spagnolo, francese, indonesiano, italiano, norvegese, olandese, polacco, portoghese, turco, vietnamita e arabo.\n• Scegli la lingua in Impostazioni. Il gioco si avvia nella lingua del telefono.\n• Il font pixel ha nuove lettere per ogni lingua.\n• Il Fiordo delle Balene, la lanterna e gli amici del faro ti aspettano, se non ci sei ancora stato."
+  "nytt": "Il grande aggiornamento della tempesta!\n• Una prima canzone più calma: Grim parla mentre giochi e una mano ti mostra dove toccare.\n• Boe e corda più grandi, e navi ben visibili, con le loro lanterne.\n• Facile, Normale e Maestro del faro su ogni canzone, ognuno con le sue stelle.\n• Corone per il full combo e lampade d'oro per i tutti perfetti.\n• Tempesta lampo (30 s) e prova al 75 % di velocità.\n• La tempesta della settimana: una lega settimanale con i tuoi amici.\n• Veri fulmini, sirene da nebbia, aurore boreali e balene su ogni isola.\n• Grim racconta la storia di ogni isola che completi.\n• Le barche portano carico al porto mentre sei via.\n• Novità: Tutto nel faro e il Pacchetto vetri per la lampada.\n• Gioca in 15 lingue."
  },
  "iap": {
   "lotsen": [
@@ -27,6 +27,14 @@
   "norrsken": [
    "Lampada aurora boreale",
    "Tutti e sei i vetri e la luce dell'aurora"
+  ],
+  "allt": [
+   "Tutto nel faro",
+   "Pass, Lampada aurora e 3.000 di carico"
+  ],
+  "glaspaket": [
+   "Pacchetto vetri",
+   "Vetri lampada rubino, smeraldo, zaffiro"
   ]
  },
  "ach": {
@@ -69,6 +77,14 @@
   "beaconbeat.ach.hamnen": [
    "Costruttore del porto",
    "Costruisci tutti gli edifici del porto."
+  ],
+  "beaconbeat.ach.krona": [
+   "Corona Full Combo",
+   "Suona un'intera canzone senza mancare nemmeno una boa."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Lampada d'oro",
+   "Colpisci ogni boa di una canzone con tempismo PERFETTO."
   ]
  },
  "lb": {

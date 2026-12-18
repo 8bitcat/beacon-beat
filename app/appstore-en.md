@@ -5,21 +5,28 @@ Written 2026-12-14 from KONCEPT.md and the finished game.
 
 **Name** (max 30)
 ```
-Beacon Beat
+Music Game: Rhythm & Beat Tap
 ```
 
 **Subtitle** (max 30)
 ```
-Rhythm Lighthouse Storm Game
+Lighthouse songs in a storm
 ```
 
 **What's New** (max 4000, shown from 1.1)
 ```
-Beacon Beat now speaks 15 languages!
-• Play in English, Swedish, Danish, German, Spanish, French, Indonesian, Italian, Norwegian, Dutch, Polish, Portuguese, Turkish, Vietnamese and Arabic.
-• Choose your language under Settings. The game starts in your phone's language.
-• The pixel font has new letters for every language.
-• Whale Fjord, the lamp room and the animal friends are waiting if you haven't been there yet.
+The big storm update!
+• A calmer first song: Grim talks while you play, and a hand shows where to tap.
+• Bigger buoys and rope, and ships you can actually see, with lanterns.
+• Easy, Normal and Lighthouse Master on every song, each with its own stars.
+• Crowns for full combo and gold lamps for all perfect.
+• Quick storm (30 s) and practice at 75 % speed.
+• This week's storm: a weekly league with your friends.
+• Real lightning, fog horns, northern lights and whales on each island.
+• Grim tells the story of every island you finish.
+• Boats bring cargo to the harbour while you're away.
+• New: Everything in the Lighthouse, and the Lamp Glass Pack.
+• Play in 15 languages.
 ```
 
 **Promotional Text** (max 170)

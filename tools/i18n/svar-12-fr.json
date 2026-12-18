@@ -1,0 +1,89 @@
+{
+ "spel": {
+  "All {0} in harbour! Hit more buoys for more stars.": "Les {0} sont au port ! Touche plus de bouées pour plus d'étoiles.",
+  "Every ship is home, apprentice. Now polish your timing.": "Tous les navires sont rentrés, apprenti. Maintenant, on affine le rythme.",
+  "My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.": "Mon père a gardé ce phare, et son père avant lui. Quand les harengs sont partis, le port est devenu silencieux. Tu as fait revenir les navires, apprenti. Le phare de l'Île-aux-Harengs brûle pour toi maintenant.",
+  "On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.": "Sur le Récif des Brumes, le brouillard ne se lève jamais, alors le vieux gardien utilisait une corne de brume plutôt qu'une lampe. Les navires écoutaient le rythme. Toi, tu l'as gardé. Le récif a de nouveau son phare.",
+  "Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.": "C'est dans la Nuit de tempête que j'ai perdu mon premier navire, il y a quarante hivers. Je n'y suis plus jamais retourné. Toi si, nuit après nuit, et les navires sont rentrés. Merci, apprenti.",
+  "The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.": "Les baleines chantent depuis toujours sous la glace du fjord. Les anciens gardiens disaient que la lumière ne brûle que si quelqu'un chante en retour. Écoute, elles répondent à tes chansons.",
+  "The boats came in!": "Les bateaux sont rentrés !",
+  "While you were away the boats brought {0} cargo to the harbour.": "Pendant ton absence, les bateaux ont rapporté {0} de cargaison au port.",
+  "Streak": "Série",
+  "Menu": "Menu",
+  "Gift": "Cadeau",
+  "Every island: {0}": "Toutes les îles : {0}",
+  "{0} cargo · the harbour is complete": "{0} de cargaison · le port est terminé",
+  "{0} cargo · Build: {1}!": "{0} de cargaison · Construis : {1} !",
+  "{0} cargo · {1}: {2}": "{0} de cargaison · {1} : {2}",
+  "New island!": "Nouvelle île !",
+  "The ships brought cargo! Tap the Harbour and build the pier.": "Les navires t'ont rapporté de la cargaison ! Touche le Port et construis la jetée.",
+  "Saved ships bring cargo. Tap the Harbour to see what you can build.": "Les navires sauvés rapportent de la cargaison. Touche le Port pour voir ce que tu peux construire.",
+  "A gift waits for you every day. Tap the gift.": "Un cadeau t'attend chaque jour. Touche le cadeau.",
+  "Ready for the next storm? Tap PLAY.": "Prêt pour la prochaine tempête ? Touche JOUER.",
+  "Easy": "Facile",
+  "Normal": "Normal",
+  "Master": "Maître",
+  "The master level: more buoys, faster. For the steadiest hands.": "Le niveau maître : plus de bouées, plus vite. Pour les mains les plus sûres.",
+  "The easy level: fewer buoys. Counts up to two stars for the islands.": "Le niveau facile : moins de bouées. Compte jusqu'à deux étoiles pour les îles.",
+  "Full combo": "Full combo",
+  "All perfect": "Tout parfait",
+  "Quick storm 30 s": "Tempête éclair 30 s",
+  "Practice 75 %": "Pratique 75 %",
+  "Practice: {0}": "Pratique : {0}",
+  "Quick storm: {0}": "Tempête éclair : {0}",
+  "Crown! Full combo": "Couronne ! Full combo",
+  "Gold lamp! Every buoy perfect": "Lampe d'or ! Chaque bouée parfaite",
+  "Practice gives no stars or cargo. Play it for real when you are ready.": "La pratique ne donne ni étoiles ni cargaison. Joue pour de bon quand tu es prêt.",
+  "With the Master's Pass: +{0} more cargo": "Avec le pass du maître : +{0} de cargaison en plus",
+  "Play it for real": "Jouer pour de bon",
+  "Play the whole song": "Toute la chanson",
+  "Chart": "Carte",
+  "The light on {0}": "Le phare : {0}",
+  "The light is lit": "Le phare est allumé",
+  "The inn plays: the sea shanty": "L'auberge joue : le chant de marins",
+  "The inn plays: {0}": "L'auberge joue : {0}",
+  "Built: {0}! {1}": "Construit : {0} ! {1}",
+  "Everything in the Lighthouse": "Tout dans le phare",
+  "The Master's Pass, the Northern Lights Lamp and 3,000 cargo for the harbour.": "Le pass du maître, la Lampe aurore boréale et 3 000 de cargaison pour le port.",
+  "Lamp Glass Pack": "Pack de verres",
+  "Ruby, emerald and sapphire glass for your lamp right away.": "Verres rubis, émeraude et saphir pour ta lampe, tout de suite.",
+  "Grim's thunder chart: sail into Storm Night right away. Six dark synth songs, lightning and black waves.": "La carte du tonnerre de Grim : cap sur la Nuit de tempête, tout de suite. Six chansons synthé sombres, des éclairs et des vagues noires.",
+  "The whale charts: sail into Whale Fjord right away. Five of the hardest songs under the northern lights.": "Les cartes des baleines : cap sur le Fjord des Baleines, tout de suite. Cinq des chansons les plus dures sous l'aurore boréale.",
+  "Today": "Aujourd'hui",
+  "This week's storm": "Tempête de la semaine",
+  "Week {0} · every day counts · new week on Monday": "Semaine {0} · chaque jour compte · nouvelle semaine lundi",
+  "Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?": "Beacon Beat – {0}\n{1}  {2} points\nPeux-tu ramener plus de navires à bon port ?",
+  "Lighthouse songs in a storm": "Chansons de phare dans la tempête",
+  "Sailing into the storm …": "En route vers la tempête …",
+  "{0} IN A ROW!": "{0} D'AFFILÉE !",
+  "The storm gives way!": "La tempête recule !",
+  "{0} of {1} ships in harbour": "{0} navires sur {1} au port",
+  "Quick storm": "Tempête éclair",
+  "Practice · 75 % tempo": "Pratique · tempo 75 %",
+  "Difficulty": "Difficulté",
+  "Tap now!": "Touche !",
+  "Most popular": "Le plus populaire",
+  "Best value": "Meilleure offre"
+ },
+ "nytt": "La grande mise à jour de la tempête !\n• Une première chanson plus calme : Grim te parle pendant que tu joues, et une main montre où toucher.\n• Des bouées et une corde plus grandes, et des navires bien visibles, avec leurs lanternes.\n• Facile, Normal et Maître du phare sur chaque chanson, chacun avec ses étoiles.\n• Des couronnes pour le full combo et des lampes d'or pour le tout parfait.\n• Tempête éclair (30 s) et pratique à 75 % de vitesse.\n• La tempête de la semaine : une ligue hebdomadaire avec tes amis.\n• De vrais éclairs, des cornes de brume, des aurores boréales et des baleines sur chaque île.\n• Grim raconte l'histoire de chaque île que tu termines.\n• Les bateaux rapportent de la cargaison au port pendant ton absence.\n• Nouveau : Tout dans le phare et le Pack de verres de lampe.\n• Joue en 15 langues.",
+ "iap": {
+  "allt": [
+   "Tout dans le phare",
+   "Pass, Lampe aurore et 3 000 de cargaison"
+  ],
+  "glaspaket": [
+   "Pack de verres de lampe",
+   "Verres de lampe rubis, émeraude, saphir"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.krona": [
+   "Couronne Full Combo",
+   "Joue une chanson entière sans rater une seule bouée."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Lampe d'or",
+   "Touche toutes les bouées d'une chanson avec un timing PARFAIT."
+  ]
+ }
+}

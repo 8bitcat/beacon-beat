@@ -1,0 +1,89 @@
+{
+ "spel": {
+  "All {0} in harbour! Hit more buoys for more stars.": "Alle {0} im Hafen! Triff mehr Bojen für mehr Sterne.",
+  "Every ship is home, apprentice. Now polish your timing.": "Jedes Schiff ist daheim, Lehrling. Jetzt feilen wir am Takt.",
+  "My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.": "Mein Vater hat dieses Feuer gehütet, und sein Vater vor ihm. Als die Heringe wegblieben, wurde es still im Hafen. Du hast die Schiffe zurückgebracht, Lehrling. Jetzt brennt das Licht auf Heringsholm für dich.",
+  "On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.": "Auf der Nebelschäre lichtet sich der Nebel nie, darum nahm der alte Wärter ein Nebelhorn statt einer Lampe. Die Schiffe lauschten auf den Takt. Du hast diesen Takt gehalten. Jetzt hat die Schäre wieder ihr Licht.",
+  "Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.": "In der Sturmnacht verlor ich mein erstes Schiff, vor vierzig Wintern. Ich bin nie wieder dorthin gesegelt. Du schon, Nacht für Nacht, und die Schiffe kamen heim. Danke, Lehrling.",
+  "The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.": "Die Wale singen seit jeher unter dem Fjordeis. Die alten Wärter sagten, das Licht brennt nur, wenn jemand zurücksingt. Hör zu, sie antworten auf deine Lieder.",
+  "The boats came in!": "Die Boote sind da!",
+  "While you were away the boats brought {0} cargo to the harbour.": "Während du weg warst, brachten die Boote {0} Fracht in den Hafen.",
+  "Streak": "Serie",
+  "Menu": "Menü",
+  "Gift": "Geschenk",
+  "Every island: {0}": "Alle Inseln: {0}",
+  "{0} cargo · the harbour is complete": "{0} Fracht · der Hafen ist fertig",
+  "{0} cargo · Build: {1}!": "{0} Fracht · Bau: {1}!",
+  "{0} cargo · {1}: {2}": "{0} Fracht · {1}: {2}",
+  "New island!": "Neue Insel!",
+  "The ships brought cargo! Tap the Harbour and build the pier.": "Die Schiffe brachten Fracht! Tippe auf den Hafen und bau den Steg.",
+  "Saved ships bring cargo. Tap the Harbour to see what you can build.": "Gerettete Schiffe bringen Fracht. Tippe auf den Hafen und sieh, was du bauen kannst.",
+  "A gift waits for you every day. Tap the gift.": "Jeden Tag wartet ein Geschenk. Tippe auf das Geschenk.",
+  "Ready for the next storm? Tap PLAY.": "Bereit für den nächsten Sturm? Tippe auf SPIELEN.",
+  "Easy": "Leicht",
+  "Normal": "Normal",
+  "Master": "Meister",
+  "The master level: more buoys, faster. For the steadiest hands.": "Die Meisterstufe: mehr Bojen, schneller. Für die ruhigsten Hände.",
+  "The easy level: fewer buoys. Counts up to two stars for the islands.": "Die leichte Stufe: weniger Bojen. Zählt bis zu zwei Sterne für die Inseln.",
+  "Full combo": "Full Combo",
+  "All perfect": "Alles perfekt",
+  "Quick storm 30 s": "Kurzsturm 30 s",
+  "Practice 75 %": "Üben 75 %",
+  "Practice: {0}": "Übung: {0}",
+  "Quick storm: {0}": "Kurzsturm: {0}",
+  "Crown! Full combo": "Krone! Full Combo",
+  "Gold lamp! Every buoy perfect": "Goldlampe! Jede Boje perfekt",
+  "Practice gives no stars or cargo. Play it for real when you are ready.": "Üben gibt keine Sterne oder Fracht. Spiel richtig, wenn du bereit bist.",
+  "With the Master's Pass: +{0} more cargo": "Mit dem Leuchtturmmeister-Pass: +{0} Fracht mehr",
+  "Play it for real": "Richtig spielen",
+  "Play the whole song": "Ganzes Lied spielen",
+  "Chart": "Seekarte",
+  "The light on {0}": "Das Licht auf {0}",
+  "The light is lit": "Das Licht brennt",
+  "The inn plays: the sea shanty": "Die Kneipe spielt: das Seemannslied",
+  "The inn plays: {0}": "Die Kneipe spielt: {0}",
+  "Built: {0}! {1}": "Gebaut: {0}! {1}",
+  "Everything in the Lighthouse": "Alles im Leuchtturm",
+  "The Master's Pass, the Northern Lights Lamp and 3,000 cargo for the harbour.": "Der Leuchtturmmeister-Pass, die Nordlichtlampe und 3.000 Fracht für den Hafen.",
+  "Lamp Glass Pack": "Lampenglas-Paket",
+  "Ruby, emerald and sapphire glass for your lamp right away.": "Rubin-, Smaragd- und Saphirglas für deine Lampe, sofort.",
+  "Grim's thunder chart: sail into Storm Night right away. Six dark synth songs, lightning and black waves.": "Grims Gewitterkarte: Segle sofort in die Sturmnacht. Sechs dunkle Synth-Lieder, Blitze und schwarze Wellen.",
+  "The whale charts: sail into Whale Fjord right away. Five of the hardest songs under the northern lights.": "Die Walkarten: Segle sofort in den Walfjord. Fünf der schwersten Lieder unter dem Nordlicht.",
+  "Today": "Heute",
+  "This week's storm": "Wochensturm",
+  "Week {0} · every day counts · new week on Monday": "Woche {0} · jeder Tag zählt · neue Woche am Montag",
+  "Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?": "Beacon Beat – {0}\n{1}  {2} Punkte\nKannst du mehr Schiffe heimlotsen?",
+  "Lighthouse songs in a storm": "Leuchtturm-Lieder im Sturm",
+  "Sailing into the storm …": "Segelt in den Sturm …",
+  "{0} IN A ROW!": "{0} IN FOLGE!",
+  "The storm gives way!": "Der Sturm weicht!",
+  "{0} of {1} ships in harbour": "{0} von {1} Schiffen im Hafen",
+  "Quick storm": "Kurzsturm",
+  "Practice · 75 % tempo": "Üben · 75 % Tempo",
+  "Difficulty": "Schwierigkeit",
+  "Tap now!": "Jetzt tippen!",
+  "Most popular": "Am beliebtesten",
+  "Best value": "Bestes Angebot"
+ },
+ "nytt": "Das große Sturm-Update!\n• Ein ruhigerer erster Song: Grim redet, während du spielst, und eine Hand zeigt, wo du tippen sollst.\n• Größere Bojen und Taue, und Schiffe, die man wirklich sieht, mit brennenden Laternen.\n• Leicht, Normal und Meister bei jedem Lied, jeweils mit eigenen Sternen.\n• Kronen für Full Combo und Goldlampen für alles perfekt.\n• Kurzsturm (30 s) und Üben mit 75 % Tempo.\n• Der Wochensturm: eine Wochenliga mit deinen Freunden.\n• Echte Blitze, Nebelhörner, Nordlichter und Wale auf jeder Insel.\n• Grim erzählt die Geschichte jeder Insel, die du schaffst.\n• Boote bringen Fracht in den Hafen, während du weg bist.\n• Neu: Alles im Leuchtturm und das Lampenglas-Paket.\n• Spiele in 15 Sprachen.",
+ "iap": {
+  "allt": [
+   "Alles im Leuchtturm",
+   "Pass, Nordlichtlampe und 3.000 Fracht"
+  ],
+  "glaspaket": [
+   "Lampenglas-Paket",
+   "Lampenglas in Rubin, Smaragd, Saphir"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.krona": [
+   "Die Krone",
+   "Spiele ein ganzes Lied, ohne eine einzige Boje zu verpassen."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Goldene Lampe",
+   "Triff jede Boje eines Liedes mit perfektem Timing."
+  ]
+ }
+}

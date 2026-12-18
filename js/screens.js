@@ -81,12 +81,26 @@ export function drawHome(c) {
   text(c, 'BEAT', V.W / 2, top + 24, { align: 'c', color: PAL.red0, outline: PAL.ink0 });
   const sn = streakNow(), ev = eventNu();
   // ikonerna har text under sig (u3). Den tredje ikonen är händelsen medan den pågår, annars hamnen.
-  const topIcon = (x, name, fn, o, lab) => { iconButton(c, x, top + 5, name, fn, { size: 22, ...o }); text(c, fit(lab, 30), x + 11, top + 32, { align: 'c', color: PAL.sea4 }); };
-  topIcon(V.cx + 9, 'flame', () => G.show('streak'), { badge: sn || null }, L(['Streak', 'Svit']));
-  topIcon(V.cx + 37, 'settings', () => G.show('settings'), {}, L(['Menu', 'Meny']));
-  if (ev) topIcon(V.cx + V.cw - 59, 'whale', () => G.show('event'), { kind: 'sea', dot: !eventKlartIdag() && dayShips() === 0 }, L(['Aurora', 'Norrsken']));
-  else topIcon(V.cx + V.cw - 59, 'harbor', () => G.show('harbor'), { dot: canBuild() }, L(['Harbour', 'Hamn']));
-  topIcon(V.cx + V.cw - 31, 'gift', () => G.show('gift'), { dot: giftReady(), on: giftReady() }, L(['Gift', 'Gåva']));
+  // Texten under ikonerna läggs ut efter sin bredd (alla 15 språk). De yttre stannar innanför skärmen, och de inre
+  // får platsen mellan grannen och loggan («Harbour» och «Nordlicht» fick inte plats på 30 punkter).
+  const logoV = V.W / 2 - textW('BEAT') / 2 - 5, logoH = V.W / 2 + textW('BEAT') / 2 + 5; // texten står i höjd med «BEAT»
+  const etikett = (lab, mitt, min, max) => {
+    const s = fit(lab, max - min), w = Math.min(textW(s), max - min);
+    const x = Math.max(min, Math.min(max - w, mitt - w / 2));
+    text(c, s, x + w / 2, top + 32, { align: 'c', color: PAL.sea4 });
+    return [x, x + w];
+  };
+  const ikon = (x, name, fn, o) => iconButton(c, x, top + 5, name, fn, { size: 22, ...o });
+  const xs = V.cx + 9, xm = V.cx + 37, xh = V.cx + V.cw - 59, xg = V.cx + V.cw - 31;
+  ikon(xs, 'flame', () => G.show('streak'), { badge: sn || null });
+  ikon(xm, 'settings', () => G.show('settings'), {});
+  if (ev) ikon(xh, 'whale', () => G.show('event'), { kind: 'sea', dot: !eventKlartIdag() && dayShips() === 0 });
+  else ikon(xh, 'harbor', () => G.show('harbor'), { dot: canBuild() });
+  ikon(xg, 'gift', () => G.show('gift'), { dot: giftReady(), on: giftReady() });
+  const [, h1] = etikett(L(['Streak', 'Svit']), xs + 11, V.cx + 2, xs + 11 + 21);
+  etikett(L(['Menu', 'Meny']), xm + 11, h1 + 4, logoV);
+  const [v4] = etikett(L(['Gift', 'Gåva']), xg + 11, xg + 11 - 21, V.cx + V.cw - 2);
+  etikett(ev ? L(['Aurora', 'Norrsken']) : L(['Harbour', 'Hamn']), xh + 11, logoH, v4 - 4);
   TOUR.gava = [V.cx + V.cw - 34, top + 2, 28, 28];
 
   // ---- sjökortet med en ö i taget ----
@@ -745,7 +759,7 @@ M.daily = (c) => {
     if (vecka) text(c, f.v ? String(f.v) : L(['not yet', 'inte än']), r.x + r.w - 4, yy, { align: 'r', color: f.v ? PAL.ink3 : PAL.paper3 });
     else if (f.idag) { stars(c, f.idag.stjarnor | 0, r.x + r.w - 92, yy); text(c, String(f.idag.tips | 0), r.x + r.w - 4, yy, { align: 'r', color: PAL.ink3 }); } else text(c, L(['not yet', 'inte än']), r.x + r.w - 4, yy, { align: 'r', color: PAL.paper3 });
   });
-  if (vecka && list.length >= 2) text(c, L(['Week {0} · every day counts · new week on Monday', 'Vecka {0} · varje dag räknas · ny vecka på måndag'], +vk.slice(6)), r.x + r.w / 2, r.y + r.h - 36, { align: 'c', color: PAL.ink3 });
+  if (vecka && list.length >= 2) { const vt = L(['Week {0} · every day counts · new week on Monday', 'Vecka {0} · varje dag räknas · ny vecka på måndag'], +vk.slice(6)); para(c, vt, r.x + 2, r.y + r.h - 36 - (wrap(vt, r.w - 4).length - 1) * LINE, r.w - 4, { align: 'c', color: PAL.ink3 }); }
   if (list.length < 2) para(c, L(['Add friends with a code and compare your storms.', 'Lägg till kompisar med en kod och jämför era stormar.']), r.x + 2, y0 + 34, r.w - 4, { color: PAL.ink3, align: 'c' });
   button(c, r.x, r.y + r.h - 24, r.w, 22, L(['Friends', 'Vänner']), () => { G.modal = 'friends'; }, { kind: 'brass', icon: 'friends' });
 };

@@ -1,0 +1,89 @@
+{
+ "spel": {
+  "All {0} in harbour! Hit more buoys for more stars.": "Alle {0} i havn! Ram flere bøjer for flere stjerner.",
+  "Every ship is home, apprentice. Now polish your timing.": "Hvert skib er hjemme, lærling. Nu finpudser vi takten.",
+  "My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.": "Min far passede dette fyr, og hans far før ham. Da sildene forsvandt, blev havnen stille. Du har fået skibene til at vende tilbage, lærling. Nu lyser fyret på Sildeholm for dig.",
+  "On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.": "På Tågeskær letter tågen aldrig, så den gamle fyrpasser brugte et tågehorn i stedet for en lampe. Skibene lyttede efter takten. Du holdt den takt. Nu har skæret sit fyr igen.",
+  "Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.": "I Stormnatten mistede jeg mit første skib, for fyrre vintre siden. Jeg sejlede aldrig derud igen. Det gjorde du, nat efter nat, og skibene kom hjem. Tak, lærling.",
+  "The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.": "Hvalerne har altid sunget under fjordens is. De gamle fyrpassere sagde, at lyset kun brænder, når nogen synger igen. Lyt, de svarer på dine sange.",
+  "The boats came in!": "Bådene kom ind!",
+  "While you were away the boats brought {0} cargo to the harbour.": "Mens du var væk, kom bådene ind med {0} last til havnen.",
+  "Streak": "Serie",
+  "Menu": "Menu",
+  "Gift": "Gave",
+  "Every island: {0}": "Alle øer: {0}",
+  "{0} cargo · the harbour is complete": "{0} last · havnen er færdig",
+  "{0} cargo · Build: {1}!": "{0} last · Byg: {1}!",
+  "{0} cargo · {1}: {2}": "{0} last · {1}: {2}",
+  "New island!": "Ny ø!",
+  "The ships brought cargo! Tap the Harbour and build the pier.": "Skibene gav dig last! Tryk på Havn og byg broen.",
+  "Saved ships bring cargo. Tap the Harbour to see what you can build.": "Reddede skibe giver last. Tryk på Havn og se, hvad du kan bygge.",
+  "A gift waits for you every day. Tap the gift.": "Hver dag venter en gave. Tryk på gaven.",
+  "Ready for the next storm? Tap PLAY.": "Klar til næste storm? Tryk på SPIL.",
+  "Easy": "Let",
+  "Normal": "Normal",
+  "Master": "Mester",
+  "The master level: more buoys, faster. For the steadiest hands.": "Mesterniveauet: flere bøjer, hurtigere. Til de roligste hænder.",
+  "The easy level: fewer buoys. Counts up to two stars for the islands.": "Det lette niveau: færre bøjer. Tæller op til to stjerner for øerne.",
+  "Full combo": "Full combo",
+  "All perfect": "Alle perfekte",
+  "Quick storm 30 s": "Lynstorm 30 s",
+  "Practice 75 %": "Øv 75 %",
+  "Practice: {0}": "Øvelse: {0}",
+  "Quick storm: {0}": "Lynstorm: {0}",
+  "Crown! Full combo": "Krone! Full combo",
+  "Gold lamp! Every buoy perfect": "Guldlampen! Hver bøje perfekt",
+  "Practice gives no stars or cargo. Play it for real when you are ready.": "Øvelse giver ingen stjerner eller last. Spil for alvor, når du er klar.",
+  "With the Master's Pass: +{0} more cargo": "Med Fyrmesterens pas: +{0} last mere",
+  "Play it for real": "Spil for alvor",
+  "Play the whole song": "Spil hele sangen",
+  "Chart": "Søkort",
+  "The light on {0}": "Fyret på {0}",
+  "The light is lit": "Fyret er tændt",
+  "The inn plays: the sea shanty": "Kroen spiller: sømandsvisen",
+  "The inn plays: {0}": "Kroen spiller: {0}",
+  "Built: {0}! {1}": "Bygget: {0}! {1}",
+  "Everything in the Lighthouse": "Alt i fyret",
+  "The Master's Pass, the Northern Lights Lamp and 3,000 cargo for the harbour.": "Fyrmesterens pas, Nordlyslampen og 3.000 last til havnen.",
+  "Lamp Glass Pack": "Lampeglaspakken",
+  "Ruby, emerald and sapphire glass for your lamp right away.": "Rubin-, smaragd- og safirglas til din lampe med det samme.",
+  "Grim's thunder chart: sail into Storm Night right away. Six dark synth songs, lightning and black waves.": "Grims tordenkort: sejl ind i Stormnatten med det samme. Seks mørke synthsange, lyn og sorte bølger.",
+  "The whale charts: sail into Whale Fjord right away. Five of the hardest songs under the northern lights.": "Hvalkortene: sejl ind i Hvalfjorden med det samme. Fem af de sværeste sange under nordlyset.",
+  "Today": "I dag",
+  "This week's storm": "Ugens storm",
+  "Week {0} · every day counts · new week on Monday": "Uge {0} · hver dag tæller · ny uge på mandag",
+  "Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?": "Beacon Beat – {0}\n{1}  {2} point\nKan du lodse flere skibe hjem?",
+  "Lighthouse songs in a storm": "Fyrsange i stormen",
+  "Sailing into the storm …": "Sejler ind i stormen …",
+  "{0} IN A ROW!": "{0} I TRÆK!",
+  "The storm gives way!": "Stormen viger!",
+  "{0} of {1} ships in harbour": "{0} af {1} skibe i havn",
+  "Quick storm": "Lynstorm",
+  "Practice · 75 % tempo": "Øvelse · 75 % tempo",
+  "Difficulty": "Sværhedsgrad",
+  "Tap now!": "Tryk nu!",
+  "Most popular": "Mest populær",
+  "Best value": "Bedste værdi"
+ },
+ "nytt": "Den store stormopdatering!\n• En roligere første sang: Grim taler, mens du spiller, og en hånd viser, hvor du skal trykke.\n• Større bøjer og reb, og skibe, du faktisk kan se, med tændte lanterner.\n• Let, Normal og Fyrmester på hver sang, hver med sine egne stjerner.\n• Kroner for full combo og guldlamper for alle perfekte.\n• Lynstorm (30 s) og øvelse i 75 % tempo.\n• Ugens storm: en ugeliga med dine venner.\n• Rigtige lyn, tågehorn, nordlys og hvaler på hver ø.\n• Grim fortæller om hver ø, du klarer.\n• Både sejler ind med last til havnen, mens du er væk.\n• Nyt: Alt i fyret og Lampeglaspakken.\n• Spil på 15 sprog.",
+ "iap": {
+  "allt": [
+   "Alt i fyret",
+   "Pas, Nordlyslampe og 3.000 last"
+  ],
+  "glaspaket": [
+   "Lampeglaspakken",
+   "Lampeglas i rubin, smaragd og safir"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.krona": [
+   "Kronen",
+   "Spil en hel sang uden at misse en eneste bøje."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Guldlampen",
+   "Ram hver bøje i en sang med Perfekt timing."
+  ]
+ }
+}

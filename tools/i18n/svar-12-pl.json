@@ -1,0 +1,89 @@
+{
+ "spel": {
+  "All {0} in harbour! Hit more buoys for more stars.": "Wszystkie {0} w porcie! Trafiaj więcej boi, by zdobyć więcej gwiazdek.",
+  "Every ship is home, apprentice. Now polish your timing.": "Każdy statek jest w domu, uczniu. Teraz dopracujemy rytm.",
+  "My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.": "Mój ojciec doglądał tej latarni, a przed nim jego ojciec. Gdy śledzie odpłynęły, port ucichł. Sprowadziłeś statki z powrotem, uczniu. Teraz światło na Śledziowej Wyspie płonie dla ciebie.",
+  "On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.": "Na Mglistej Skale mgła nigdy się nie unosi, więc stary latarnik używał rogu mgłowego zamiast lampy. Statki nasłuchiwały rytmu. Ty go utrzymałeś. Skała znów ma swoje światło.",
+  "Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.": "Na Burzową Noc straciłem swój pierwszy statek, czterdzieści zim temu. Nigdy tam już nie popłynąłem. Ty płynąłeś, noc po nocy, i statki wracały do domu. Dziękuję, uczniu.",
+  "The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.": "Wieloryby od zawsze śpiewają pod lodem fiordu. Dawni latarnicy mówili, że światło płonie tylko wtedy, gdy ktoś zaśpiewa w odpowiedzi. Posłuchaj, odpowiadają na twoje piosenki.",
+  "The boats came in!": "Łodzie zawinęły do portu!",
+  "While you were away the boats brought {0} cargo to the harbour.": "Gdy cię nie było, łodzie przywiozły do portu {0} ładunku.",
+  "Streak": "Seria",
+  "Menu": "Menu",
+  "Gift": "Prezent",
+  "Every island: {0}": "Wszystkie wyspy: {0}",
+  "{0} cargo · the harbour is complete": "{0} ładunku · port gotowy",
+  "{0} cargo · Build: {1}!": "{0} ładunku · Buduj: {1}!",
+  "{0} cargo · {1}: {2}": "{0} ładunku · {1}: {2}",
+  "New island!": "Nowa wyspa!",
+  "The ships brought cargo! Tap the Harbour and build the pier.": "Statki przywiozły ładunek! Stuknij Port i zbuduj pomost.",
+  "Saved ships bring cargo. Tap the Harbour to see what you can build.": "Uratowane statki dają ładunek. Stuknij Port i zobacz, co możesz zbudować.",
+  "A gift waits for you every day. Tap the gift.": "Codziennie czeka prezent. Stuknij prezent.",
+  "Ready for the next storm? Tap PLAY.": "Gotów na kolejną burzę? Stuknij GRAJ.",
+  "Easy": "Łatwy",
+  "Normal": "Normalny",
+  "Master": "Mistrz",
+  "The master level: more buoys, faster. For the steadiest hands.": "Poziom mistrza: więcej boi, szybciej. Dla najpewniejszych rąk.",
+  "The easy level: fewer buoys. Counts up to two stars for the islands.": "Łatwy poziom: mniej boi. Liczy się do dwóch gwiazdek na wyspach.",
+  "Full combo": "Full combo",
+  "All perfect": "Same idealne",
+  "Quick storm 30 s": "Szybka burza 30 s",
+  "Practice 75 %": "Ćwicz 75 %",
+  "Practice: {0}": "Ćwiczenie: {0}",
+  "Quick storm: {0}": "Szybka burza: {0}",
+  "Crown! Full combo": "Korona! Full combo",
+  "Gold lamp! Every buoy perfect": "Złota lampa! Każda boja idealna",
+  "Practice gives no stars or cargo. Play it for real when you are ready.": "Ćwiczenie nie daje gwiazdek ani ładunku. Zagraj na serio, gdy będziesz gotów.",
+  "With the Master's Pass: +{0} more cargo": "Z Przepustką latarnika: +{0} ładunku więcej",
+  "Play it for real": "Zagraj na serio",
+  "Play the whole song": "Zagraj cały utwór",
+  "Chart": "Mapa",
+  "The light on {0}": "Światło na {0}",
+  "The light is lit": "Światło płonie",
+  "The inn plays: the sea shanty": "Karczma gra: szantę",
+  "The inn plays: {0}": "Karczma gra: {0}",
+  "Built: {0}! {1}": "Zbudowano: {0}! {1}",
+  "Everything in the Lighthouse": "Wszystko w latarni",
+  "The Master's Pass, the Northern Lights Lamp and 3,000 cargo for the harbour.": "Przepustka latarnika, Lampa zorzy i 3000 ładunku dla portu.",
+  "Lamp Glass Pack": "Pakiet szkieł lampy",
+  "Ruby, emerald and sapphire glass for your lamp right away.": "Szkła lampy w kolorze rubinu, szmaragdu i szafiru od razu.",
+  "Grim's thunder chart: sail into Storm Night right away. Six dark synth songs, lightning and black waves.": "Grzmiąca mapa Grima: wpłyń od razu w Burzową Noc. Sześć mrocznych utworów synth, błyskawice i czarne fale.",
+  "The whale charts: sail into Whale Fjord right away. Five of the hardest songs under the northern lights.": "Mapy wielorybów: wpłyń od razu do Fiordu Wielorybów. Pięć najtrudniejszych utworów pod zorzą polarną.",
+  "Today": "Dziś",
+  "This week's storm": "Burza tygodnia",
+  "Week {0} · every day counts · new week on Monday": "Tydzień {0} · liczy się każdy dzień · nowy tydzień w poniedziałek",
+  "Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?": "Beacon Beat – {0}\n{1}  {2} pkt\nCzy doprowadzisz do domu więcej statków?",
+  "Lighthouse songs in a storm": "Piosenki latarni w burzy",
+  "Sailing into the storm …": "Wpływamy w burzę …",
+  "{0} IN A ROW!": "{0} Z RZĘDU!",
+  "The storm gives way!": "Burza ustępuje!",
+  "{0} of {1} ships in harbour": "{0} z {1} statków w porcie",
+  "Quick storm": "Szybka burza",
+  "Practice · 75 % tempo": "Ćwiczenie · tempo 75 %",
+  "Difficulty": "Trudność",
+  "Tap now!": "Stuknij teraz!",
+  "Most popular": "Najpopularniejszy",
+  "Best value": "Najlepsza oferta"
+ },
+ "nytt": "Wielka aktualizacja burzy!\n• Spokojniejszy pierwszy utwór: Grim mówi, gdy grasz, a dłoń pokazuje, gdzie stukać.\n• Większe boje i liny oraz statki, które naprawdę widać, z zapalonymi latarniami.\n• Łatwy, Normalny i Mistrz w każdym utworze, każdy z własnymi gwiazdkami.\n• Korony za full combo i złote lampy za same idealne.\n• Szybka burza (30 s) i ćwiczenie w tempie 75 %.\n• Burza tygodnia: tygodniowa liga ze znajomymi.\n• Prawdziwe błyskawice, rogi mgłowe, zorza i wieloryby na każdej wyspie.\n• Grim opowiada historię każdej wyspy, którą ukończysz.\n• Łodzie przywożą ładunek do portu, gdy cię nie ma.\n• Nowość: Wszystko w latarni i Pakiet szkieł lampy.\n• Graj w 15 językach.",
+ "iap": {
+  "allt": [
+   "Wszystko w latarni",
+   "Przepustka, Lampa zorzy i 3000 ładunku"
+  ],
+  "glaspaket": [
+   "Pakiet szkieł lampy",
+   "Szkła lampy: rubin, szmaragd i szafir"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.krona": [
+   "Korona",
+   "Zagraj cały utwór, nie pudłując żadnej boi."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Złota lampa",
+   "Trafiaj każdą boję w utworze idealnie."
+  ]
+ }
+}

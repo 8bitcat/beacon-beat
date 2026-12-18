@@ -1,98 +1,114 @@
 {
-  "appstore": {
-    "namn": "Beacon Beat",
-    "undertitel": "Ritim Oyunu: Fener ve Fırtına",
-    "promo": "Fırtına geliyor ve gemiler kayaları göremiyor. Feneri müziğin ritmiyle yak, her gemiyi eve ulaştır ve Ringa Adası'nda limanı kur.",
-    "beskrivning": "Ringa Adası'ndaki huysuz yaşlı fener bekçisi Grim'in çırağısın. Fırtına geldiğinde gemilere yolu yalnızca fenerdeki müzik gösterebilir: tutturduğun her vuruş, kara dalgaların üzerinde bir ışık çakmasına dönüşür.\n\nRİTME GÖRE DOKUN, BASILI TUT VE KAYDIR\nParlayan şamandıralar bir halat boyunca can simidine doğru süzülür. Geldiklerinde dokun, mavilerde basılı tut, kırmızılarda kaydır. Her isabet lambayı bir gemiye doğru çaktırır ve uzun bir kombo ışık huzmesini güçlendirir. Çok fazla ıskalarsan bir gemi kayalara sürüklenir.\n\nGEMİLERİ KURTAR, LİMANI KUR\nHer şarkı küçük bir filoyu fırtınanın içinden geçirir. Kurtarılan gemiler yük getirir ve yükler limanı parça parça kurar: bir iskele, bir balıkçı barakası, bir kulübe, bir tütsühane, denizcilerin senin şarkılarını söylediği bir han ve sonunda gerçek bir bekçi evi.\n\nMÜZİKLE DOLU ADALAR\nDeniz haritasında adadan adaya yelken aç. Her adanın kendi müziği var: Ringa Adası'nda sakin deniz şarkıları, Fırtına Gecesi'nde karanlık ve gürleyen parçalar, Balina Fiyordu'nda kuzey ışıkları altında İskandinav folk müziği. Şarkılardan kazandığın yıldızlar bir sonraki adayı açar.\n\nIşığa renk veren lamba camları topla, fenerin yanında yaşayan hayvanlarla tanış ve Game Center'da yarış.\n\nGÜNÜN FIRTINASI\nHer gün herkes için aynı şarkı ve aynı şamandıralarla yeni bir fırtına. Puanını arkadaşlarınla karşılaştır, lamba serini yanık tut ve günün hediyesini al.\n\nADİL ZAMANLAMA\nNotalar müziğin kendi saatini izler ve ayarlardaki kısa bir zamanlama testi oyunu telefonuna ve kulaklığına göre ayarlar.\n\nAtmosferik 16-bit piksel grafikler: kayalık bir adada kırmızı beyaz bir deniz feneri, büyük karanlık dalgalar, sisin içinde siluet hâlinde gemiler ve dönen bir ışık huzmesi.\n\nÜcretsiz oyna; reklam yok, takip yok. Her ada yıldızlarla açılabilir. İsteğe bağlı tek seferlik satın alımlar adaları daha erken açar: Kılavuz Başlangıç Paketi, Fırtına Gecesi, Balina Fiyordu, Kuzey Işıkları Lambası ve Fener Ustası Kartı.",
-    "nyckelord": "müzik,şarkı,davul,tempo,beat,dokun,gemi,deniz,okyanus,denizci,halk,synth,piksel,retro,liman,bekçi",
-    "nytt": "Beacon Beat artık 15 dil konuşuyor!\n• İngilizce, İsveççe, Danca, Almanca, İspanyolca, Fransızca, Endonezce, İtalyanca, Norveççe, Felemenkçe, Lehçe, Portekizce, Türkçe, Vietnamca ya da Arapça oyna.\n• Dilini Ayarlar'dan seç. Oyun telefonunun dilinde başlar.\n• Piksel yazı tipine her dil için yeni harfler eklendi.\n• Henüz gitmediysen Balina Fiyordu, fener odası ve hayvan dostların seni bekliyor."
-  },
-  "iap": {
-    "lotsen": [
-      "Kılavuz Başlangıç Paketi",
-      "Sis Kayası hemen açılır, üstüne 300 yük"
-    ],
-    "stormnatten": [
-      "Fırtına Gecesi",
-      "6 yeni şarkılı karanlık bir ada"
-    ],
-    "pass": [
-      "Fener Ustası Kartı",
-      "Şimdiki ve gelecek tüm adalar, çift yük"
-    ],
-    "valfjarden": [
-      "Balina Fiyordu",
-      "5 yeni şarkılı kuzeyde bir ada"
-    ],
-    "norrsken": [
-      "Kuzey Işıkları Lambası",
-      "Altı lamba camının hepsi ve aurora ışığı"
-    ]
-  },
-  "ach": {
-    "beaconbeat.ach.forsta_lat": [
-      "İlk Sinyal",
-      "Fenerde ilk şarkını çal."
-    ],
-    "beaconbeat.ach.sillholmen": [
-      "Ringa Adası'nın Bekçisi",
-      "Ringa Adası'ndaki tüm şarkıları çal."
-    ],
-    "beaconbeat.ach.dimskar": [
-      "Sisin İçinden",
-      "Sis Kayası'ndaki tüm şarkıları çal."
-    ],
-    "beaconbeat.ach.stormnatten": [
-      "Fırtınanın Efendisi",
-      "Fırtına Gecesi'ndeki tüm şarkıları çal."
-    ],
-    "beaconbeat.ach.valfjarden": [
-      "Fiyordun Kralı",
-      "Balina Fiyordu'ndaki tüm şarkıları çal."
-    ],
-    "beaconbeat.ach.tre_stjarnor": [
-      "Üç Yıldız",
-      "Bir şarkıda üç yıldız al."
-    ],
-    "beaconbeat.ach.lampglas": [
-      "Kuzey Işıkları Lambası",
-      "Altı lamba camının hepsini topla."
-    ],
-    "beaconbeat.ach.djur": [
-      "Işığın Dostları",
-      "Beş hayvanın hepsini fenerin yanına yerleştir."
-    ],
-    "beaconbeat.ach.svit7": [
-      "Lambada Bir Hafta",
-      "Yedi gece üst üste oyna."
-    ],
-    "beaconbeat.ach.hamnen": [
-      "Liman Ustası",
-      "Limandaki tüm binaları inşa et."
-    ]
-  },
-  "lb": {
-    "beaconbeat.lb.stjarnor": [
-      "En Çok Yıldız",
-      " yıldız",
-      " yıldız"
-    ],
-    "beaconbeat.lb.storm": [
-      "En İyi Günlük Fırtına",
-      " puan",
-      " puan"
-    ],
-    "beaconbeat.lb.valfjarden": [
-      "Balina Fiyordu",
-      " puan",
-      " puan"
-    ]
-  },
-  "event": {
-    "norrsken26": [
-      "Kuzey Işıkları Haftası",
-      "Yeni dünya: aurora altında Balina Fiyordu",
-      "Ekstra yük için Balina Fiyordu'nda günde 20 gemi kurtar. Üç günü tamamla, lamban için İnci camı kazan."
-    ]
-  }
+ "appstore": {
+  "namn": "Music Game: Rhythm & Beat Tap",
+  "undertitel": "Lighthouse songs in a storm",
+  "promo": "Fırtına geliyor ve gemiler kayaları göremiyor. Feneri müziğin ritmiyle yak, her gemiyi eve ulaştır ve Ringa Adası'nda limanı kur.",
+  "beskrivning": "Ringa Adası'ndaki huysuz yaşlı fener bekçisi Grim'in çırağısın. Fırtına geldiğinde gemilere yolu yalnızca fenerdeki müzik gösterebilir: tutturduğun her vuruş, kara dalgaların üzerinde bir ışık çakmasına dönüşür.\n\nRİTME GÖRE DOKUN, BASILI TUT VE KAYDIR\nParlayan şamandıralar bir halat boyunca can simidine doğru süzülür. Geldiklerinde dokun, mavilerde basılı tut, kırmızılarda kaydır. Her isabet lambayı bir gemiye doğru çaktırır ve uzun bir kombo ışık huzmesini güçlendirir. Çok fazla ıskalarsan bir gemi kayalara sürüklenir.\n\nGEMİLERİ KURTAR, LİMANI KUR\nHer şarkı küçük bir filoyu fırtınanın içinden geçirir. Kurtarılan gemiler yük getirir ve yükler limanı parça parça kurar: bir iskele, bir balıkçı barakası, bir kulübe, bir tütsühane, denizcilerin senin şarkılarını söylediği bir han ve sonunda gerçek bir bekçi evi.\n\nMÜZİKLE DOLU ADALAR\nDeniz haritasında adadan adaya yelken aç. Her adanın kendi müziği var: Ringa Adası'nda sakin deniz şarkıları, Fırtına Gecesi'nde karanlık ve gürleyen parçalar, Balina Fiyordu'nda kuzey ışıkları altında İskandinav folk müziği. Şarkılardan kazandığın yıldızlar bir sonraki adayı açar.\n\nIşığa renk veren lamba camları topla, fenerin yanında yaşayan hayvanlarla tanış ve Game Center'da yarış.\n\nGÜNÜN FIRTINASI\nHer gün herkes için aynı şarkı ve aynı şamandıralarla yeni bir fırtına. Puanını arkadaşlarınla karşılaştır, lamba serini yanık tut ve günün hediyesini al.\n\nADİL ZAMANLAMA\nNotalar müziğin kendi saatini izler ve ayarlardaki kısa bir zamanlama testi oyunu telefonuna ve kulaklığına göre ayarlar.\n\nAtmosferik 16-bit piksel grafikler: kayalık bir adada kırmızı beyaz bir deniz feneri, büyük karanlık dalgalar, sisin içinde siluet hâlinde gemiler ve dönen bir ışık huzmesi.\n\nÜcretsiz oyna; reklam yok, takip yok. Her ada yıldızlarla açılabilir. İsteğe bağlı tek seferlik satın alımlar adaları daha erken açar: Kılavuz Başlangıç Paketi, Fırtına Gecesi, Balina Fiyordu, Kuzey Işıkları Lambası ve Fener Ustası Kartı.",
+  "nyckelord": "müzik,şarkı,davul,tempo,beat,dokun,gemi,deniz,okyanus,denizci,halk,synth,piksel,retro,liman,bekçi",
+  "nytt": "Büyük fırtına güncellemesi!\n• Daha sakin bir ilk şarkı: sen oynarken Grim konuşur, bir el de nereye dokunacağını gösterir.\n• Daha büyük şamandıralar ve halat, bir de fenerleriyle gerçekten görünen gemiler.\n• Her şarkıda Kolay, Normal ve Fener Ustası seviyeleri, her birinin kendi yıldızlarıyla.\n• Full combo için taçlar, hepsi mükemmel için altın lambalar.\n• Hızlı fırtına (30 sn) ve %75 hızda alıştırma.\n• Haftanın fırtınası: arkadaşlarınla haftalık lig.\n• Her adada gerçek şimşekler, sis düdükleri, kuzey ışıkları ve balinalar.\n• Grim, bitirdiğin her adanın hikâyesini anlatır.\n• Sen yokken tekneler limana yük getirir.\n• Yeni: Fenerde Her Şey ve Lamba Camı Paketi.\n• 15 dilde oyna."
+ },
+ "iap": {
+  "lotsen": [
+   "Kılavuz Başlangıç Paketi",
+   "Sis Kayası hemen açılır, üstüne 300 yük"
+  ],
+  "stormnatten": [
+   "Fırtına Gecesi",
+   "6 yeni şarkılı karanlık bir ada"
+  ],
+  "pass": [
+   "Fener Ustası Kartı",
+   "Şimdiki ve gelecek tüm adalar, çift yük"
+  ],
+  "valfjarden": [
+   "Balina Fiyordu",
+   "5 yeni şarkılı kuzeyde bir ada"
+  ],
+  "norrsken": [
+   "Kuzey Işıkları Lambası",
+   "Altı lamba camının hepsi ve aurora ışığı"
+  ],
+  "allt": [
+   "Fenerde Her Şey",
+   "Kart, Kuzey Işıkları Lambası, 3.000 yük"
+  ],
+  "glaspaket": [
+   "Lamba Camı Paketi",
+   "Yakut, zümrüt ve safir lamba camı"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.forsta_lat": [
+   "İlk Sinyal",
+   "Fenerde ilk şarkını çal."
+  ],
+  "beaconbeat.ach.sillholmen": [
+   "Ringa Adası'nın Bekçisi",
+   "Ringa Adası'ndaki tüm şarkıları çal."
+  ],
+  "beaconbeat.ach.dimskar": [
+   "Sisin İçinden",
+   "Sis Kayası'ndaki tüm şarkıları çal."
+  ],
+  "beaconbeat.ach.stormnatten": [
+   "Fırtınanın Efendisi",
+   "Fırtına Gecesi'ndeki tüm şarkıları çal."
+  ],
+  "beaconbeat.ach.valfjarden": [
+   "Fiyordun Kralı",
+   "Balina Fiyordu'ndaki tüm şarkıları çal."
+  ],
+  "beaconbeat.ach.tre_stjarnor": [
+   "Üç Yıldız",
+   "Bir şarkıda üç yıldız al."
+  ],
+  "beaconbeat.ach.lampglas": [
+   "Kuzey Işıkları Lambası",
+   "Altı lamba camının hepsini topla."
+  ],
+  "beaconbeat.ach.djur": [
+   "Işığın Dostları",
+   "Beş hayvanın hepsini fenerin yanına yerleştir."
+  ],
+  "beaconbeat.ach.svit7": [
+   "Lambada Bir Hafta",
+   "Yedi gece üst üste oyna."
+  ],
+  "beaconbeat.ach.hamnen": [
+   "Liman Ustası",
+   "Limandaki tüm binaları inşa et."
+  ],
+  "beaconbeat.ach.krona": [
+   "Full Combo Tacı",
+   "Tek bir şamandırayı kaçırmadan bütün bir şarkıyı çal."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Altın Lamba",
+   "Bir şarkıdaki her şamandırayı Mükemmel zamanlamayla vur."
+  ]
+ },
+ "lb": {
+  "beaconbeat.lb.stjarnor": [
+   "En Çok Yıldız",
+   " yıldız",
+   " yıldız"
+  ],
+  "beaconbeat.lb.storm": [
+   "En İyi Günlük Fırtına",
+   " puan",
+   " puan"
+  ],
+  "beaconbeat.lb.valfjarden": [
+   "Balina Fiyordu",
+   " puan",
+   " puan"
+  ]
+ },
+ "event": {
+  "norrsken26": [
+   "Kuzey Işıkları Haftası",
+   "Yeni dünya: aurora altında Balina Fiyordu",
+   "Ekstra yük için Balina Fiyordu'nda günde 20 gemi kurtar. Üç günü tamamla, lamban için İnci camı kazan."
+  ]
+ }
 }

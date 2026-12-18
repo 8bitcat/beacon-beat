@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 import { startServer } from './serve.mjs';
 import fs from 'fs';
-const DEL = process.argv[2] || 'alla', OUT = 'shots/12/';
+const DEL = process.argv[2] || 'alla', SPRAK = process.env.SPRAK || 'sv', OUT = SPRAK === 'sv' ? 'shots/12/' : 'shots/12/' + SPRAK + '/';
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = 9500 + Math.floor(Math.random() * 300);
 const srv = await startServer(PORT);
@@ -51,7 +51,7 @@ const modal = async (m, d = {}) => { await ev(([m, d]) => { const G = window.__b
 const fakta = {};
 
 if (DEL === 'ny' || DEL === 'alla') {
-  await pg.goto(`http://127.0.0.1:${PORT}/?lang=sv&notch=1`);
+  await pg.goto(`http://127.0.0.1:${PORT}/?lang=${SPRAK}&notch=1`);
   await pg.waitForFunction(() => window.__bb?.ready, null, { timeout: 20000 });
   await shot('n01-segling', 250);
   await waitState('play', 15000);
@@ -94,7 +94,7 @@ if (DEL === 'ny' || DEL === 'alla') {
 
 if (DEL === 'lang' || DEL === 'alla') {
   // en spelare som kommit en bit: Sillholmen klar, två låtar på Dimskär
-  await pg.goto(`http://127.0.0.1:${PORT}/?lang=sv&notch=1&dag=2026-12-21`);
+  await pg.goto(`http://127.0.0.1:${PORT}/?lang=${SPRAK}&notch=1&dag=2026-12-21`);
   await pg.waitForFunction(() => window.__bb?.ready, null, { timeout: 20000 });
   await ev(() => {
     const { S, SONGS, persist } = window.__bb, b = {};

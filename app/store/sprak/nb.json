@@ -1,11 +1,11 @@
 {
  "appstore": {
-  "namn": "Beacon Beat",
-  "undertitel": "Rytmespill med fyr og storm",
+  "namn": "Music Game: Rhythm & Beat Tap",
+  "undertitel": "Lighthouse songs in a storm",
   "promo": "En storm er på vei inn, og skipene ser ikke skjærene. Blink med fyret i takt med musikken, los hvert skip hjem og bygg opp havna på Sildholmen.",
   "beskrivning": "Du er lærling hos Grim, den gretne gamle fyrvokteren på Sildholmen. Når stormen kommer, kan bare musikken i fyret vise skipene veien: hvert slag du treffer, blir et lysglimt over de svarte bølgene.\n\nTRYKK, HOLD OG SVEIP I TAKT\nLysende bøyer flyter langs et tau mot livbøyen. Trykk når de kommer fram, hold på de blå, sveip på de røde. Hvert treff blinker lampen mot et skip, og en lang combo gjør lysstrålen sterkere. Bommer du for mange, driver et skip mot skjærene.\n\nREDD SKIPENE, BYGG HAVNA\nHver låt loser en liten flåte gjennom stormen. Reddede skip gir last, og lasten bygger havna bit for bit: en brygge, en sjøbu, en hytte, et røykeri, en kro der sjøfolkene synger låtene dine, helt fram til et ordentlig fyrvokterhus.\n\nØYER FULLE AV MUSIKK\nSeil på sjøkartet fra øy til øy. Hver øy har sin egen musikk, fra rolige sjømannsviser på Sildholmen til mørke, buldrende låter i Stormnatten og nordisk folkemusikk under nordlyset i Hvalfjorden. Stjerner fra låtene åpner neste øy.\n\nSamle lampeglass som farger lyset, få dyr som bor ved fyret, og konkurrer i Game Center.\n\nDAGENS STORM\nHver dag en ny storm med samme låt og samme bøyer for alle. Sammenlign poengene med vennene dine, hold lamperekka tent og ta dagens gave.\n\nRETTFERDIG TAKT\nTonene følger musikkens egen klokke, og en kort timingtest i innstillingene stiller inn spillet etter telefonen og hodetelefonene dine.\n\nStemningsfull 16-bits pikselgrafikk: et rødt og hvitt fyr på en klippeøy, store mørke bølger, skip som silhuetter i tåka og en lysstråle som sveiper over havet.\n\nGratis å spille, uten reklame og uten sporing. Alle øyer kan åpnes med stjerner. Frivillige engangskjøp åpner øyene raskere: Losens startpakke, Stormnatten, Hvalfjorden, Nordlyslampen og Fyrmesterens pass.",
   "nyckelord": "musikk,musikkspill,takt,låter,tromme,skip,hav,sjø,shanty,folkemusikk,synth,pixel,retro,havn,trykk",
-  "nytt": "Beacon Beat finnes nå på 15 språk!\n• Spill på engelsk, svensk, dansk, tysk, spansk, fransk, indonesisk, italiensk, norsk, nederlandsk, polsk, portugisisk, tyrkisk, vietnamesisk og arabisk.\n• Velg språk under Innstillinger. Spillet starter på telefonens språk.\n• Pikselskriften har fått nye bokstaver for alle språk.\n• Hvalfjorden, lamperommet og dyrene ved fyret venter hvis du ikke har vært der ennå."
+  "nytt": "Den store stormoppdateringen!\n• En roligere første låt: Grim snakker mens du spiller, og en hånd viser hvor du skal trykke.\n• Større bøyer og tau, og skip du faktisk kan se, med tente lanterner.\n• Lett, Normal og Fyrmester på hver låt, med egne stjerner.\n• Kroner for full combo og gulllamper for alle perfekte.\n• Lynstorm (30 s) og øving i 75 % tempo.\n• Ukas storm: en ukeliga med vennene dine.\n• Ekte lyn, tåkehorn, nordlys og hvaler på øyene.\n• Grim forteller om hver øy du klarer.\n• Båter kommer inn med last til havna mens du er borte.\n• Nytt: Alt i fyret og Lampeglasspakken.\n• Spill på 15 språk."
  },
  "iap": {
   "lotsen": [
@@ -27,6 +27,14 @@
   "norrsken": [
    "Nordlyslampen",
    "Alle seks lampeglassene og nordlyset"
+  ],
+  "allt": [
+   "Alt i fyret",
+   "Passet, Nordlyslampen og 3 000 last"
+  ],
+  "glaspaket": [
+   "Lampeglasspakken",
+   "Lampeglass i rubin, smaragd og safir"
   ]
  },
  "ach": {
@@ -69,6 +77,14 @@
   "beaconbeat.ach.hamnen": [
    "Havnebyggeren",
    "Bygg alle bygningene i havna."
+  ],
+  "beaconbeat.ach.krona": [
+   "Kronen",
+   "Spill en hel låt uten å bomme på en eneste bøye."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Gulllampa",
+   "Treff hver bøye i en låt med Perfekt timing."
   ]
  },
  "lb": {

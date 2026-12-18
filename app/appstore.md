@@ -5,21 +5,28 @@ Läses av `node asc/asc-app.mjs` (kodblocken under varje fetstilt rubrik). Engel
 
 **Name** (max 30)
 ```
-Beacon Beat
+Music Game: Rhythm & Beat Tap
 ```
 
 **Subtitle** (max 30)
 ```
-Rytmspel med fyr och storm
+Lighthouse songs in a storm
 ```
 
 **What's New** (max 4000, visas från 1.1)
 ```
-Beacon Beat finns nu på 15 språk!
-• Spela på engelska, svenska, danska, tyska, spanska, franska, indonesiska, italienska, norska, nederländska, polska, portugisiska, turkiska, vietnamesiska och arabiska.
-• Välj språk under Inställningar. Spelet startar på telefonens språk.
-• Pixeltypsnittet har fått nya bokstäver för alla språk.
-• Valfjärden, lanterninen och djuren vid fyren väntar om du inte varit där än.
+Den stora stormuppdateringen!
+• En lugnare första låt: Grim pratar medan du spelar, och en hand visar var du ska trycka.
+• Större bojar och rep, och skepp som syns, med tända lanternor.
+• Lätt, Normal och Fyrmästare på varje låt, med egna stjärnor.
+• Kronor för full combo och guldlampor för alla perfekta.
+• Snabbstorm (30 s) och övning i 75 % tempo.
+• Veckans storm: en veckoliga med dina kompisar.
+• Riktiga blixtar, mistlurar, norrsken och valar på öarna.
+• Grim berättar om varje ö du klarar.
+• Båtar kommer in med last till hamnen medan du är borta.
+• Nytt: Allt i fyren och Lampglaspaketet.
+• Spela på 15 språk.
 ```
 
 **Promotional Text** (max 170)

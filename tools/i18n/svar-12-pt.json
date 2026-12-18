@@ -1,0 +1,89 @@
+{
+ "spel": {
+  "All {0} in harbour! Hit more buoys for more stars.": "Todos os {0} no porto! Acerte mais boias para ganhar mais estrelas.",
+  "Every ship is home, apprentice. Now polish your timing.": "Todos os navios estão em casa, aprendiz. Agora vamos afinar o ritmo.",
+  "My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.": "Meu pai cuidou deste farol, e o pai dele antes dele. Quando o arenque foi embora, o porto ficou em silêncio. Você fez os navios voltarem, aprendiz. Agora o farol da Ilha do Arenque brilha para você.",
+  "On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.": "Na Ilhota da Névoa a neblina nunca se desfaz, então o velho faroleiro usava uma buzina de neblina em vez de uma lâmpada. Os navios ouviam o compasso. Você manteve esse compasso. A ilhota tem seu farol de volta.",
+  "Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.": "Foi em Noite de Tempestade que perdi meu primeiro navio, há quarenta invernos. Nunca mais naveguei até lá. Você navegou, noite após noite, e os navios voltaram para casa. Obrigado, aprendiz.",
+  "The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.": "As baleias sempre cantaram sob o gelo do fiorde. Os velhos faroleiros diziam que a luz só queima quando alguém canta de volta. Escute, elas estão respondendo às suas músicas.",
+  "The boats came in!": "Os barcos chegaram!",
+  "While you were away the boats brought {0} cargo to the harbour.": "Enquanto você esteve fora, os barcos trouxeram {0} de carga para o porto.",
+  "Streak": "Sequência",
+  "Menu": "Menu",
+  "Gift": "Presente",
+  "Every island: {0}": "Todas as ilhas: {0}",
+  "{0} cargo · the harbour is complete": "{0} de carga · o porto está completo",
+  "{0} cargo · Build: {1}!": "{0} de carga · Construa: {1}!",
+  "{0} cargo · {1}: {2}": "{0} de carga · {1}: {2}",
+  "New island!": "Ilha nova!",
+  "The ships brought cargo! Tap the Harbour and build the pier.": "Os navios trouxeram carga! Toque no Porto e construa o cais.",
+  "Saved ships bring cargo. Tap the Harbour to see what you can build.": "Navios salvos trazem carga. Toque no Porto para ver o que dá para construir.",
+  "A gift waits for you every day. Tap the gift.": "Todo dia tem um presente esperando. Toque no presente.",
+  "Ready for the next storm? Tap PLAY.": "Pronto para a próxima tempestade? Toque em JOGAR.",
+  "Easy": "Fácil",
+  "Normal": "Normal",
+  "Master": "Mestre",
+  "The master level: more buoys, faster. For the steadiest hands.": "O nível mestre: mais boias, mais rápido. Para as mãos mais firmes.",
+  "The easy level: fewer buoys. Counts up to two stars for the islands.": "O nível fácil: menos boias. Vale até duas estrelas para as ilhas.",
+  "Full combo": "Full combo",
+  "All perfect": "Todos perfeitos",
+  "Quick storm 30 s": "Tempestade rápida 30 s",
+  "Practice 75 %": "Treino 75 %",
+  "Practice: {0}": "Treino: {0}",
+  "Quick storm: {0}": "Tempestade rápida: {0}",
+  "Crown! Full combo": "Coroa! Full combo",
+  "Gold lamp! Every buoy perfect": "Lâmpada de ouro! Toda boia perfeita",
+  "Practice gives no stars or cargo. Play it for real when you are ready.": "O treino não dá estrelas nem carga. Jogue valendo quando estiver pronto.",
+  "With the Master's Pass: +{0} more cargo": "Com o Passe do Mestre: +{0} de carga a mais",
+  "Play it for real": "Jogar valendo",
+  "Play the whole song": "Música inteira",
+  "Chart": "Carta",
+  "The light on {0}": "O farol: {0}",
+  "The light is lit": "O farol está aceso",
+  "The inn plays: the sea shanty": "A taverna toca: a canção do mar",
+  "The inn plays: {0}": "A taverna toca: {0}",
+  "Built: {0}! {1}": "Construído: {0}! {1}",
+  "Everything in the Lighthouse": "Tudo no farol",
+  "The Master's Pass, the Northern Lights Lamp and 3,000 cargo for the harbour.": "O Passe do Mestre, a Lâmpada Boreal e 3.000 de carga para o porto.",
+  "Lamp Glass Pack": "Pacote de vidros",
+  "Ruby, emerald and sapphire glass for your lamp right away.": "Vidros rubi, esmeralda e safira para a sua lâmpada, na hora.",
+  "Grim's thunder chart: sail into Storm Night right away. Six dark synth songs, lightning and black waves.": "A carta do trovão de Grim: navegue já para Noite de Tempestade. Seis músicas de synth sombrio, raios e ondas negras.",
+  "The whale charts: sail into Whale Fjord right away. Five of the hardest songs under the northern lights.": "As cartas das baleias: navegue já para o Fiorde das Baleias. Cinco das músicas mais difíceis sob a aurora boreal.",
+  "Today": "Hoje",
+  "This week's storm": "Tempestade semanal",
+  "Week {0} · every day counts · new week on Monday": "Semana {0} · cada dia conta · semana nova na segunda",
+  "Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?": "Beacon Beat – {0}\n{1}  {2} pontos\nVocê consegue guiar mais navios para casa?",
+  "Lighthouse songs in a storm": "Músicas de farol na tempestade",
+  "Sailing into the storm …": "Navegando rumo à tempestade …",
+  "{0} IN A ROW!": "{0} SEGUIDOS!",
+  "The storm gives way!": "A tempestade cede!",
+  "{0} of {1} ships in harbour": "{0} de {1} navios no porto",
+  "Quick storm": "Tempestade rápida",
+  "Practice · 75 % tempo": "Treino · ritmo 75 %",
+  "Difficulty": "Dificuldade",
+  "Tap now!": "Toque agora!",
+  "Most popular": "Mais popular",
+  "Best value": "Melhor oferta"
+ },
+ "nytt": "A grande atualização da tempestade!\n• Uma primeira música mais tranquila: Grim fala enquanto você joga, e uma mão mostra onde tocar.\n• Boias e corda maiores, e navios que dá para ver de verdade, com lanternas.\n• Fácil, Normal e Mestre do farol em cada música, cada um com suas estrelas.\n• Coroas para o full combo e lâmpadas de ouro para todos perfeitos.\n• Tempestade rápida (30 s) e treino a 75 % da velocidade.\n• A tempestade da semana: uma liga semanal com seus amigos.\n• Raios de verdade, buzinas de neblina, auroras boreais e baleias em cada ilha.\n• Grim conta a história de cada ilha que você completa.\n• Os barcos trazem carga para o porto enquanto você está fora.\n• Novidade: Tudo no farol e o Pacote de vidros da lâmpada.\n• Jogue em 15 idiomas.",
+ "iap": {
+  "allt": [
+   "Tudo no farol",
+   "Passe, Lâmpada Boreal e 3.000 de carga"
+  ],
+  "glaspaket": [
+   "Pacote de vidros",
+   "Vidros de lâmpada rubi, esmeralda, safira"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.krona": [
+   "Coroa Full Combo",
+   "Toque uma música inteira sem errar nenhuma boia."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Lâmpada de ouro",
+   "Acerte todas as boias de uma música com timing PERFEITO."
+  ]
+ }
+}

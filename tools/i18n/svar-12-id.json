@@ -1,0 +1,89 @@
+{
+ "spel": {
+  "All {0} in harbour! Hit more buoys for more stars.": "Semua {0} sudah di pelabuhan! Kenai lebih banyak boya untuk lebih banyak bintang.",
+  "Every ship is home, apprentice. Now polish your timing.": "Semua kapal sudah pulang, murid. Sekarang asah ketepatan iramamu.",
+  "My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.": "Ayahku menjaga mercusuar ini, dan ayahnya sebelum dia. Saat ikan haring pergi, pelabuhan jadi sunyi. Kamu membawa kapal-kapal kembali, murid. Sekarang cahaya di Pulau Haring menyala untukmu.",
+  "On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.": "Di Karang Kabut, kabut tak pernah menghilang, jadi penjaga tua memakai terompet kabut, bukan lampu. Kapal-kapal mendengarkan iramanya. Kamu menjaga irama itu. Karang ini punya cahayanya lagi.",
+  "Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.": "Malam Badai adalah tempat aku kehilangan kapal pertamaku, empat puluh musim dingin lalu. Aku tak pernah berlayar ke sana lagi. Kamu berlayar, malam demi malam, dan setiap kapal pulang. Terima kasih, murid.",
+  "The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.": "Paus selalu bernyanyi di bawah es fjord. Para penjaga tua bilang cahaya hanya menyala kalau ada yang bernyanyi membalas. Dengarkan, mereka menjawab lagumu.",
+  "The boats came in!": "Perahu-perahu tiba!",
+  "While you were away the boats brought {0} cargo to the harbour.": "Selama kamu pergi, perahu-perahu membawa {0} muatan ke pelabuhan.",
+  "Streak": "Rentetan",
+  "Menu": "Menu",
+  "Gift": "Hadiah",
+  "Every island: {0}": "Semua pulau: {0}",
+  "{0} cargo · the harbour is complete": "{0} muatan · pelabuhan lengkap",
+  "{0} cargo · Build: {1}!": "{0} muatan · Bangun: {1}!",
+  "{0} cargo · {1}: {2}": "{0} muatan · {1}: {2}",
+  "New island!": "Pulau baru!",
+  "The ships brought cargo! Tap the Harbour and build the pier.": "Kapal-kapal membawa muatan! Ketuk Pelabuhan dan bangun dermaganya.",
+  "Saved ships bring cargo. Tap the Harbour to see what you can build.": "Kapal yang selamat membawa muatan. Ketuk Pelabuhan untuk lihat apa yang bisa dibangun.",
+  "A gift waits for you every day. Tap the gift.": "Setiap hari ada hadiah menunggu. Ketuk hadiahnya.",
+  "Ready for the next storm? Tap PLAY.": "Siap untuk badai berikutnya? Ketuk MAIN.",
+  "Easy": "Mudah",
+  "Normal": "Normal",
+  "Master": "Master",
+  "The master level: more buoys, faster. For the steadiest hands.": "Level master: boya lebih banyak, lebih cepat. Untuk tangan yang paling mantap.",
+  "The easy level: fewer buoys. Counts up to two stars for the islands.": "Level mudah: boya lebih sedikit. Dihitung hingga dua bintang untuk pulau.",
+  "Full combo": "Full combo",
+  "All perfect": "Semua sempurna",
+  "Quick storm 30 s": "Badai cepat 30 dtk",
+  "Practice 75 %": "Latihan 75 %",
+  "Practice: {0}": "Latihan: {0}",
+  "Quick storm: {0}": "Badai cepat: {0}",
+  "Crown! Full combo": "Mahkota! Full combo",
+  "Gold lamp! Every buoy perfect": "Lampu emas! Setiap boya sempurna",
+  "Practice gives no stars or cargo. Play it for real when you are ready.": "Latihan tidak memberi bintang atau muatan. Mainkan sungguhan kalau sudah siap.",
+  "With the Master's Pass: +{0} more cargo": "Dengan Pas Master: +{0} muatan lagi",
+  "Play it for real": "Main sungguhan",
+  "Play the whole song": "Mainkan seluruh lagu",
+  "Chart": "Peta",
+  "The light on {0}": "Mercusuar di {0}",
+  "The light is lit": "Mercusuar menyala",
+  "The inn plays: the sea shanty": "Kedai memutar: lagu pelaut",
+  "The inn plays: {0}": "Kedai memutar: {0}",
+  "Built: {0}! {1}": "Terbangun: {0}! {1}",
+  "Everything in the Lighthouse": "Semua di Mercusuar",
+  "The Master's Pass, the Northern Lights Lamp and 3,000 cargo for the harbour.": "Pas Master, Lampu Cahaya Utara, dan 3.000 muatan untuk pelabuhan.",
+  "Lamp Glass Pack": "Paket Kaca Lampu",
+  "Ruby, emerald and sapphire glass for your lamp right away.": "Kaca lampu rubi, zamrud, dan safir, langsung untukmu.",
+  "Grim's thunder chart: sail into Storm Night right away. Six dark synth songs, lightning and black waves.": "Peta guntur Grim: langsung berlayar ke Malam Badai. Enam lagu synth kelam, kilat, dan ombak hitam.",
+  "The whale charts: sail into Whale Fjord right away. Five of the hardest songs under the northern lights.": "Peta paus: langsung berlayar ke Fjord Paus. Lima lagu tersulit di bawah cahaya utara.",
+  "Today": "Hari ini",
+  "This week's storm": "Badai pekan ini",
+  "Week {0} · every day counts · new week on Monday": "Pekan {0} · setiap hari berarti · pekan baru hari Senin",
+  "Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?": "Beacon Beat – {0}\n{1}  {2} poin\nBisakah kamu memandu lebih banyak kapal pulang?",
+  "Lighthouse songs in a storm": "Lagu mercusuar di tengah badai",
+  "Sailing into the storm …": "Berlayar ke dalam badai …",
+  "{0} IN A ROW!": "{0} BERTURUT-TURUT!",
+  "The storm gives way!": "Badai mereda!",
+  "{0} of {1} ships in harbour": "{0} dari {1} kapal di pelabuhan",
+  "Quick storm": "Badai cepat",
+  "Practice · 75 % tempo": "Latihan · tempo 75 %",
+  "Difficulty": "Kesulitan",
+  "Tap now!": "Ketuk sekarang!",
+  "Most popular": "Terpopuler",
+  "Best value": "Paling hemat"
+ },
+ "nytt": "Pembaruan badai besar!\n• Lagu pertama yang lebih tenang: Grim bicara saat kamu bermain, dan sebuah tangan menunjukkan di mana harus mengetuk.\n• Boya dan tali lebih besar, serta kapal yang benar-benar terlihat, lengkap dengan lentera.\n• Mudah, Normal, dan Master Mercusuar di setiap lagu, masing-masing dengan bintangnya sendiri.\n• Mahkota untuk full combo dan lampu emas untuk semua sempurna.\n• Badai cepat (30 dtk) dan latihan dengan kecepatan 75 %.\n• Badai pekan ini: liga mingguan bersama teman-temanmu.\n• Kilat sungguhan, terompet kabut, cahaya utara, dan paus di setiap pulau.\n• Grim menceritakan kisah setiap pulau yang kamu selesaikan.\n• Perahu membawa muatan ke pelabuhan saat kamu pergi.\n• Baru: Semua di Mercusuar dan Paket Kaca Lampu.\n• Mainkan dalam 15 bahasa.",
+ "iap": {
+  "allt": [
+   "Semua di Mercusuar",
+   "Pas, Lampu Cahaya Utara, 3.000 muatan"
+  ],
+  "glaspaket": [
+   "Paket Kaca Lampu",
+   "Kaca lampu rubi, zamrud, dan safir"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.krona": [
+   "Mahkota Full Combo",
+   "Mainkan satu lagu penuh tanpa melewatkan satu boya pun."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Lampu Emas",
+   "Kenai setiap boya dalam satu lagu dengan waktu Sempurna."
+  ]
+ }
+}

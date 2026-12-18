@@ -1,11 +1,11 @@
 {
  "appstore": {
-  "namn": "Beacon Beat",
-  "undertitel": "Jeu de rythme dans la tempête",
+  "namn": "Music Game: Rhythm & Beat Tap",
+  "undertitel": "Lighthouse songs in a storm",
   "promo": "Une tempête approche et les navires ne voient plus les rochers. Fais clignoter le phare en rythme, guide chaque navire au port et bâtis l'Île-aux-Harengs.",
   "beskrivning": "Tu es l'apprenti de Grim, le vieux gardien de phare bougon de l'Île-aux-Harengs. Quand la tempête arrive, seule la musique du phare peut montrer la route aux navires : chaque note réussie devient un éclair de lumière sur les vagues noires.\n\nTOUCHE, MAINTIENS ET GLISSE EN RYTHME\nDes bouées lumineuses glissent le long d'une corde vers la bouée de sauvetage. Touche quand elles arrivent, maintiens les bleues, glisse sur les rouges. Chaque coup réussi fait clignoter la lampe vers un navire, et un long combo renforce le faisceau. Rate trop de notes et un navire dérive vers les rochers.\n\nSAUVE LES NAVIRES, BÂTIS LE PORT\nChaque chanson guide une petite flotte à travers la tempête. Les navires sauvés rapportent de la cargaison, et la cargaison bâtit le port pièce par pièce : un ponton, une cabane de pêche, une chaumière, un fumoir, une auberge où les marins chantent tes chansons, jusqu'à une vraie maison du gardien.\n\nDES ÎLES PLEINES DE MUSIQUE\nNavigue sur la carte marine d'île en île. Chaque île a sa propre musique : des chants de marins paisibles sur l'Île-aux-Harengs, des morceaux sombres et grondants dans la Nuit de tempête, du folk nordique sous l'aurore boréale au Fjord des Baleines. Les étoiles gagnées sur chaque chanson ouvrent l'île suivante.\n\nCollectionne des verres de lampe qui colorent la lumière, accueille les animaux qui vivent près du phare et défie les autres joueurs dans Game Center.\n\nLA TEMPÊTE DU JOUR\nChaque jour, une nouvelle tempête avec la même chanson et les mêmes bouées pour tous. Compare ton score avec tes amis, garde ta série allumée et prends le cadeau du jour.\n\nUN RYTHME JUSTE\nLes notes suivent l'horloge de la musique elle-même, et un court test de synchro dans les réglages adapte le jeu à ton téléphone et à tes écouteurs.\n\nUn pixel art 16 bits plein d'atmosphère : un phare rouge et blanc sur une île rocheuse, de grandes vagues sombres, des navires en silhouette dans le brouillard et un faisceau de lumière qui balaie la mer.\n\nGratuit, sans publicité et sans pistage. Chaque île peut s'ouvrir avec des étoiles. Des achats uniques facultatifs ouvrent les îles plus tôt : le Pack de départ du pilote, la Nuit de tempête, le Fjord des Baleines, la Lampe aurore boréale et le Pass du maître du phare.",
   "nyckelord": "musique,phare,tap,tempo,chanson,bateaux,navires,mer,océan,marin,folk,synth,pixel,rétro,port,gardien",
-  "nytt": "Beacon Beat parle désormais 15 langues !\n• Joue en anglais, suédois, danois, allemand, espagnol, français, indonésien, italien, norvégien, néerlandais, polonais, portugais, turc, vietnamien et arabe.\n• Choisis ta langue dans Réglages. Le jeu démarre dans la langue de ton téléphone.\n• La police pixel a de nouvelles lettres pour chaque langue.\n• Le Fjord des Baleines, la lanterne et les amis du phare t'attendent si tu n'y es pas encore allé."
+  "nytt": "La grande mise à jour de la tempête !\n• Une première chanson plus calme : Grim te parle pendant que tu joues, et une main montre où toucher.\n• Des bouées et une corde plus grandes, et des navires bien visibles, avec leurs lanternes.\n• Facile, Normal et Maître du phare sur chaque chanson, chacun avec ses étoiles.\n• Des couronnes pour le full combo et des lampes d'or pour le tout parfait.\n• Tempête éclair (30 s) et pratique à 75 % de vitesse.\n• La tempête de la semaine : une ligue hebdomadaire avec tes amis.\n• De vrais éclairs, des cornes de brume, des aurores boréales et des baleines sur chaque île.\n• Grim raconte l'histoire de chaque île que tu termines.\n• Les bateaux rapportent de la cargaison au port pendant ton absence.\n• Nouveau : Tout dans le phare et le Pack de verres de lampe.\n• Joue en 15 langues."
  },
  "iap": {
   "lotsen": [
@@ -27,6 +27,14 @@
   "norrsken": [
    "Lampe aurore boréale",
    "Les six verres et la lumière de l'aurore"
+  ],
+  "allt": [
+   "Tout dans le phare",
+   "Pass, Lampe aurore et 3 000 de cargaison"
+  ],
+  "glaspaket": [
+   "Pack de verres de lampe",
+   "Verres de lampe rubis, émeraude, saphir"
   ]
  },
  "ach": {
@@ -69,6 +77,14 @@
   "beaconbeat.ach.hamnen": [
    "Bâtisseur du port",
    "Construis tous les bâtiments du port."
+  ],
+  "beaconbeat.ach.krona": [
+   "Couronne Full Combo",
+   "Joue une chanson entière sans rater une seule bouée."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "Lampe d'or",
+   "Touche toutes les bouées d'une chanson avec un timing PARFAIT."
   ]
  },
  "lb": {

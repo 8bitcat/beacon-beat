@@ -1,0 +1,89 @@
+{
+ "spel": {
+  "All {0} in harbour! Hit more buoys for more stars.": "كل {0} في الميناء! اضرب عوامات أكثر لتحصل على نجوم أكثر.",
+  "Every ship is home, apprentice. Now polish your timing.": "كل السفن عادت إلى الديار يا تلميذي. الآن لنصقل توقيتك.",
+  "My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.": "أبي كان يحرس هذه المنارة، وجدي من قبله. حين رحلت الرنجة صمت الميناء. لقد أعدت السفن يا تلميذي. ونور جزيرة الرنجة يضيء الآن من أجلك.",
+  "On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.": "في صخرة الضباب لا ينقشع الضباب أبدا، فاستعمل الحارس القديم بوق الضباب بدل المصباح. كانت السفن تصغي إلى الإيقاع، وأنت حافظت عليه. صار للصخرة منارتها من جديد.",
+  "Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.": "ليلة العاصفة هي حيث خسرت أول سفينة لي، قبل أربعين شتاء. لم أبحر إلى هناك بعدها. أما أنت فأبحرت ليلة بعد ليلة، وعادت كل السفن. شكرا يا تلميذي.",
+  "The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.": "الحيتان تغني دائما تحت جليد المضيق. قال الحراس القدامى إن النور لا يشتعل إلا إذا غنى أحدهم ردا. اسمع، إنها تجيب على أغانيك.",
+  "The boats came in!": "وصلت القوارب!",
+  "While you were away the boats brought {0} cargo to the harbour.": "بينما كنت غائبا جلبت القوارب {0} حمولة إلى الميناء.",
+  "Streak": "السلسلة",
+  "Menu": "القائمة",
+  "Gift": "هدية",
+  "Every island: {0}": "كل الجزر: {0}",
+  "{0} cargo · the harbour is complete": "{0} حمولة · الميناء مكتمل",
+  "{0} cargo · Build: {1}!": "{0} حمولة · ابن: {1}!",
+  "{0} cargo · {1}: {2}": "{0} حمولة · {1}: {2}",
+  "New island!": "جزيرة جديدة!",
+  "The ships brought cargo! Tap the Harbour and build the pier.": "جلبت السفن حمولة! انقر الميناء وابن الرصيف.",
+  "Saved ships bring cargo. Tap the Harbour to see what you can build.": "السفن التي تنقذها تجلب الحمولة. انقر الميناء لترى ما يمكنك بناءه.",
+  "A gift waits for you every day. Tap the gift.": "هدية تنتظرك كل يوم. انقر الهدية.",
+  "Ready for the next storm? Tap PLAY.": "مستعد للعاصفة التالية؟ انقر العب.",
+  "Easy": "سهل",
+  "Normal": "عادي",
+  "Master": "خبير",
+  "The master level: more buoys, faster. For the steadiest hands.": "مستوى سيد المنارة: عوامات أكثر وأسرع. لأثبت الأيدي.",
+  "The easy level: fewer buoys. Counts up to two stars for the islands.": "المستوى السهل: عوامات أقل. يحتسب حتى نجمتين للجزر.",
+  "Full combo": "كومبو كامل",
+  "All perfect": "الكل مثالي",
+  "Quick storm 30 s": "عاصفة سريعة 30 ث",
+  "Practice 75 %": "تدريب 75 %",
+  "Practice: {0}": "تدريب: {0}",
+  "Quick storm: {0}": "عاصفة سريعة: {0}",
+  "Crown! Full combo": "تاج! كومبو كامل",
+  "Gold lamp! Every buoy perfect": "المصباح الذهبي! كل عوامة مثالية",
+  "Practice gives no stars or cargo. Play it for real when you are ready.": "التدريب لا يمنح نجوما ولا حمولة. العب فعلا حين تكون جاهزا.",
+  "With the Master's Pass: +{0} more cargo": "مع تذكرة سيد المنارة: +{0} حمولة إضافية",
+  "Play it for real": "العب فعلا",
+  "Play the whole song": "العب الأغنية كاملة",
+  "Chart": "الخريطة",
+  "The light on {0}": "منارة {0}",
+  "The light is lit": "المنارة مضاءة",
+  "The inn plays: the sea shanty": "الحانة تعزف: أغنية البحارة",
+  "The inn plays: {0}": "الحانة تعزف: {0}",
+  "Built: {0}! {1}": "تم البناء: {0}! {1}",
+  "Everything in the Lighthouse": "كل شيء في المنارة",
+  "The Master's Pass, the Northern Lights Lamp and 3,000 cargo for the harbour.": "تذكرة سيد المنارة ومصباح الشفق القطبي و3000 حمولة للميناء.",
+  "Lamp Glass Pack": "حزمة زجاج المصباح",
+  "Ruby, emerald and sapphire glass for your lamp right away.": "زجاج مصباح بالياقوت الأحمر والزمرد والياقوت الأزرق فورا.",
+  "Grim's thunder chart: sail into Storm Night right away. Six dark synth songs, lightning and black waves.": "خريطة رعد غريم: أبحر إلى ليلة العاصفة فورا. ست أغان سينث مظلمة وبرق وأمواج سوداء.",
+  "The whale charts: sail into Whale Fjord right away. Five of the hardest songs under the northern lights.": "خرائط الحيتان: أبحر إلى مضيق الحيتان فورا. خمس من أصعب الأغاني تحت الشفق القطبي.",
+  "Today": "اليوم",
+  "This week's storm": "عاصفة الأسبوع",
+  "Week {0} · every day counts · new week on Monday": "الأسبوع {0} · كل يوم يحسب · أسبوع جديد يوم الاثنين",
+  "Beacon Beat – {0}\n{1}  {2} points\nCan you guide more ships home?": "Beacon Beat – {0}\n{1}  {2} نقطة\nهل تستطيع إرشاد سفن أكثر إلى بر الأمان؟",
+  "Lighthouse songs in a storm": "أغاني المنارة في العاصفة",
+  "Sailing into the storm …": "الإبحار نحو العاصفة …",
+  "{0} IN A ROW!": "{0} على التوالي!",
+  "The storm gives way!": "العاصفة تتراجع!",
+  "{0} of {1} ships in harbour": "{0} من {1} سفينة في الميناء",
+  "Quick storm": "عاصفة سريعة",
+  "Practice · 75 % tempo": "تدريب · سرعة 75 %",
+  "Difficulty": "الصعوبة",
+  "Tap now!": "انقر الآن!",
+  "Most popular": "الأكثر شعبية",
+  "Best value": "أفضل قيمة"
+ },
+ "nytt": "تحديث العاصفة الكبير!\n• أغنية أولى أهدأ: يتحدث غريم أثناء اللعب، ويد تريك أين تنقر.\n• عوامات وحبال أكبر، وسفن واضحة للعين بفوانيسها.\n• سهل وعادي وسيد المنارة في كل أغنية، ولكل مستوى نجومه.\n• تيجان للكومبو الكامل ومصابيح ذهبية للأداء المثالي.\n• عاصفة سريعة (30 ثانية) وتدريب بسرعة 75 %.\n• عاصفة الأسبوع: دوري أسبوعي مع أصدقائك.\n• برق حقيقي وأبواق ضباب وشفق قطبي وحيتان في كل جزيرة.\n• يروي لك غريم حكاية كل جزيرة تنهيها.\n• القوارب تجلب الحمولة إلى الميناء وأنت غائب.\n• جديد: كل شيء في المنارة وحزمة زجاج المصباح.\n• العب بـ 15 لغة.",
+ "iap": {
+  "allt": [
+   "كل شيء في المنارة",
+   "التذكرة ومصباح الشفق و3000 حمولة"
+  ],
+  "glaspaket": [
+   "حزمة زجاج المصباح",
+   "زجاج مصباح بالياقوت والزمرد والياقوت الأزرق"
+  ]
+ },
+ "ach": {
+  "beaconbeat.ach.krona": [
+   "تاج الكومبو الكامل",
+   "العب أغنية كاملة دون أن تخطئ عوامة واحدة."
+  ],
+  "beaconbeat.ach.guldlampa": [
+   "المصباح الذهبي",
+   "أصب كل عوامة في الأغنية بتوقيت مثالي."
+  ]
+ }
+}
