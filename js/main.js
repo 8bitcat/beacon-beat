@@ -122,7 +122,7 @@ function boot() {
   markDay();
   S.sessions = (S.sessions | 0) + 1; persist();
   // NY-märkena (1.1) gäller bara den som spelade före 1.1; för en ny spelare är allt nytt (m6)
-  if (isNew) { S.seen.ny12 = 1; for (const k of ['fyren', 'butik', 'o_val']) sett(k); persist(); }
+  if (isNew) { S.seen.ny12 = 1; for (const k of ['fyren', 'butik', 'o_val', 'o_sal']) sett(k); persist(); }
   if (!isNew) hamnenLever(); else { S.lastSeen = Date.now(); persist(); }
   startShop((k) => { if (k) { G.show('reward', { icon: 'check', title: productName(k), body: L(['Thank you! Your purchase is ready.', 'Tack! Ditt köp är klart.']) }); G.kolla(); } });
   // samlingen tyst vid start (t.ex. glas från öar man klarat i 1.0), sedan Game Center

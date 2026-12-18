@@ -43,7 +43,7 @@ let view = -1;                                   // vilken ö sjökortet visar (
 const shownIsland = () => (view >= 0 ? view : nextSong().ii);
 function islandShape(c, ii, cx, cy, rx, ry, open) {
   const seed = hash('ö' + ii);
-  const land = ii === 3 ? [PAL.rock0, PAL.paper, PAL.paper1] : ii === 2 ? [PAL.rock1, PAL.rock0, PAL.rock2] : ii === 1 ? [PAL.grn2, PAL.rock0, PAL.rock1] : [PAL.grn1, PAL.grn0, PAL.grn2];
+  const land = ii === 4 ? [PAL.rock1, PAL.rock0, PAL.grn1] : ii === 3 ? [PAL.rock0, PAL.paper, PAL.paper1] : ii === 2 ? [PAL.rock1, PAL.rock0, PAL.rock2] : ii === 1 ? [PAL.grn2, PAL.rock0, PAL.rock1] : [PAL.grn1, PAL.grn0, PAL.grn2];
   const sand = PAL.rope0;
   // grunt vatten runt ön (sjökortets streckade djupkurva)
   for (let a = 0; a < 64; a++) { const an = a / 64 * Math.PI * 2; if (a % 2) rect(c, cx + Math.cos(an) * (rx + 10), cy + Math.sin(an) * (ry + 8), 1, 1, PAL.sea3); }
@@ -116,11 +116,12 @@ export function drawHome(c) {
   if (!is.soon) { const s = `★ ${islandStars(ii)}/${maxStars(ii)}`; text(c, s, V.W / 2, my + 19, { align: 'c', color: PAL.lamp3 }); }
   // pilarna till de andra öarna: 30 × 30 (50 punkter) i kortets övre hörn (u3)
   if (ii > 0) button(c, mx + 4, my + 4, 30, 30, '<', () => { view = ii - 1; }, { kind: 'paper' });
-  if (ii < ISLANDS.length - 1) button(c, mx + mw - 34, my + 4, 30, 30, '>', () => { view = ii + 1; }, { kind: 'paper', dot: ii + 1 < ISLANDS.length && ((islandOpen(ii + 1) && !ISLANDS[ii + 1].songs.some((s) => played(s.id))) || (!S.seen.ny12 && ISLANDS.slice(ii + 1).some((q) => q.nytt && nytt('o_' + q.id)))) });
+  if (ii < ISLANDS.length - 1) button(c, mx + mw - 34, my + 4, 30, 30, '>', () => { view = ii + 1; }, { kind: 'paper', dot: ii + 1 < ISLANDS.length && ((islandOpen(ii + 1) && !ISLANDS[ii + 1].songs.some((s) => played(s.id))) || ISLANDS.slice(ii + 1).some((q) => q.nytt && nytt('o_' + q.id) && (q.id === 'sal' || !S.seen.ny12))) });
   // ön och låtarna runt den
   const ax = mx + 8, ay = my + 28, aw = mw - 16, ah = mh - 40;
   islandShape(c, ii, ax + aw / 2, ay + ah / 2 + 6, aw * 0.26, ah * 0.2, open);
   if (ii === 1 && open) fog(c, ax, ay + ah * 0.2, aw, ah * 0.6, t, 0.12);
+  if (ii === 4) sett('o_sal');
   if (ii === 3) { sett('o_val'); for (let xx = 0; xx < aw; xx += 2) { const yy = ay + 6 + Math.sin(xx * 0.05 + t * 0.8) * 5 + Math.sin(xx * 0.013) * 6; rect(c, ax + xx, yy, 2, 6, `hsla(${130 + Math.sin(xx * 0.02 + t * 0.5) * 50},80%,60%,0.35)`); } }
   // ett litet skepp som seglar runt på kartan
   const su = (t * 0.03) % 1;

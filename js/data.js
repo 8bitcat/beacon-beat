@@ -41,8 +41,17 @@ export const ISLANDS = [
       { id: 's4_djupet', name: ['The Deep', 'Djupet'], style: ['epic folk', 'episk folk'], bpm: 120, meter: 4, diff: 5, ships: 12 },
       { id: 's4_fjordkung', name: ['King of the Fjord', 'Fjordkungen'], style: ['viking march', 'vikingamarsch'], bpm: 120, meter: 4, diff: 5, ships: 14 },
     ] },
-  { id: 'sal', name: ['Seal Rocks', 'Sälskären'], need: 999, pack: 'pass', soon: true, sea: 0.4, songs: [],
-    about: ['New songs are on their way. The Lighthouse Master\'s Pass gets every new island.', 'Nya låtar är på väg. Fyrmästarens pass får varje ny ö.'] },
+  // 1.3.1: Sälskären (s7), andra utbyggnaden. Glada sjömanslåtar, sälar på klipporna i kvällssol. Öppnas med
+  // stjärnor eller Fyrmästarens pass (som sedan 1.0 lovar varje ny ö).
+  { id: 'sal', name: ['Seal Rocks', 'Sälskären'], need: 42, pack: 'pass', sea: 0.4, nytt: '1.3.1',
+    about: ['Sunny skerries full of seals. Happy sea songs, and the seals clap for every ship that makes it home.', 'Soliga skär fulla av sälar. Glada sjömanslåtar, och sälarna klappar för varje skepp som kommer hem.'],
+    songs: [
+      { id: 's5_salvals', name: ['Seal Waltz', 'Sälvalsen'], style: ['calypso shanty', 'calypsoshanty'], bpm: 95.7, meter: 4, diff: 4, ships: 12 },
+      { id: 's5_simtag', name: ['Swim Race', 'Simtaget'], style: ['sea reel', 'havsreel'], bpm: 126.05, meter: 4, diff: 5, ships: 12 },
+      { id: 's5_tidvatten', name: ['Tide', 'Tidvatten'], style: ['island ska', 'ö-ska'], bpm: 132.51, meter: 4, diff: 5, ships: 12 },
+      { id: 's5_klippdans', name: ['Rock Dance', 'Klippdansen'], style: ['brass funk', 'mässingsfunk'], bpm: 132.51, meter: 4, diff: 5, ships: 14 },
+      { id: 's5_salkungen', name: ['The Seal King', 'Sälkungen'], style: ['sea anthem', 'havshymn'], bpm: 120.19, meter: 4, diff: 5, ships: 14 },
+    ] },
 ];
 export const SONGS = ISLANDS.flatMap((is, ii) => is.songs.map((s, k) => ({ ...s, island: is.id, ii, k })));
 export const songById = (id) => SONGS.find((s) => s.id === id);
