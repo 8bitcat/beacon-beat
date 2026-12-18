@@ -73,3 +73,6 @@
   den också. Pages visar 1.1.1, sha256 81ff3fa0… stämmer. Prov: ljudprov.mjs (ny), prov.mjs och fel.mjs gav status 0.
   `tools/spelprov.mjs` är en gammal kopia från ett annat spel (`currentMatch`) och fungerar inte.
 - Ingen miljöslinga: spelet behåller musiken (rytmspel), och amb_hav/amb_storm rördes inte.
+
+## 18 dec, natt
+- 2026-12-18 Apprapporten (rules/rapport.md, fem flikar, 34 förslag med «Börja med detta») ligger på https://kingensdator.taildec823.ts.net/rapport/beacon-beat/ (källa och verktyg i kontrolltorn/app/rapporter/beacon-beat och _verktyg/beacon-beat). Största fynden: 67 % slutar under Grims pratbubblor och 6,4 s väntan på första bojen, 95 % i App Store öppnar aldrig sidan (namnbytet enligt NAMNVAL tas med nästa version), Startpaket Lotsen säljer Dimskär som spelaren redan har, och blixten är en grå ruta. Ingen kod ändrad. Prio: p1 mätning, u1+m1 första minuten, p3 namn, p2 erbjudandet.
