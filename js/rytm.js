@@ -25,51 +25,70 @@ export function synthMap(song, dur) {
 }
 
 // ---------- notbanan ----------
-// → [{ t, type: 'tap'|'hold'|'swipe', end?, i }] sorterad på tid. opts: { diff 1–5, tutorial, seed }
+// → [{ t, type: 'tap'|'hold'|'swipe', end?, i }] sorterad på tid.
+// opts: { diff 0–6 (0 = Lätt på en lätt låt, 6 = Fyrmästare på en svår), tutorial, seed }
+// Låten kan ha egna värden för mellannivån (m3, 18 dec): halv = gräns för halvslag, gap = minsta avstånd mellan tonerna.
 export function buildChart(song, map, opts = {}) {
-  const diff = Math.max(1, Math.min(5, opts.diff || song.diff)), meter = map.meter || song.meter || 4;
-  const beats = map.beats, n = beats.length, seed = opts.seed || 1;
+  const diff = Math.max(0, Math.min(6, opts.diff ?? song.diff)), meter = map.meter || song.meter || 4;
+  const beats = map.beats, n = beats.length, seed = opts.seed || 1, tut = opts.tutorial;
   const sp = n > 1 ? (beats[n - 1] - beats[0]) / (n - 1) : 0.5;
-  const tEnd = (map.dur || beats[n - 1] + 2) - 1.8;
-  const minGap = diff <= 2 ? 0.3 : diff === 3 ? 0.22 : 0.18;
+  // guiden (första låten för en ny spelare) är 40 s i stället för hela låten (m1, 18 dec)
+  const tEnd = Math.min((map.dur || beats[n - 1] + 2) - 1.8, tut ? 38 : 1e9);
+  const minGap = song.gap && diff === song.diff ? song.gap : diff <= 2 ? 0.3 : diff === 3 ? 0.22 : diff === 4 ? 0.18 : diff === 5 ? 0.18 : 0.16;
   const first = Math.max(0, map.first | 0);
   const notes = [];
   let blockUntil = -1, count = 0;
   const add = (t, type, end) => { if (t < blockUntil || t > tEnd) return false; const last = notes[notes.length - 1]; if (last && t - (last.end || last.t) < minGap) return false; notes.push({ t, type, ...(end ? { end } : {}) }); count++; if (end) blockUntil = end + minGap; return true; };
-  // de första slagen är upptakt: banan börjar på första taktslaget efter 1,5 s
+  // de första slagen är upptakt: banan börjar på första taktslaget efter 1,5 s.
+  // Guiden börjar på första slaget efter 1 s, så att första bojen syns inom två sekunder (u1, 18 dec).
   let start = first;
-  while (start < n && beats[start] < 1.5) start += meter;
+  if (tut) { start = 0; while (start < n && beats[start] < 1.0) start++; } else while (start < n && beats[start] < 1.5) start += meter;
   for (let i = start; i < n; i++) {
     const t = beats[i], rel = i - start, bar = Math.floor(rel / meter), p = rel % meter;
     const s = map.str?.[i] ?? 0.6, h = map.half?.[i] ?? 0.4, r = rnd(seed * 7919 + i * 13);
-    const tut = opts.tutorial;
     // tyst slag (inget anslag i musiken, styrka under 0,05): ingen ton, så att varje ton landar på ett hörbart slag
     if (map.str && s < 0.05) continue;
     // fras: var åttonde takt slutar med en hållton över resten av takten (inte i början av guiden)
     const phraseEnd = bar % 8 === 7 && p === 0;
     const holdOk = !tut || count >= 10;
-    if (phraseEnd && holdOk && diff >= 1 && i + meter - 1 < n) {
+    if (phraseEnd && holdOk && i + meter - 1 < n) {
       add(t, 'hold', beats[Math.min(n - 1, i + meter - 1)]);
       continue;
     }
-    // vilka slag som får en ton
+    // vilka slag som får en ton. Guiden: varannat slag de första åtta, sedan varje slag (tätare mot slutet).
     let on;
-    if (tut && count < 8) on = p % 2 === 0;
+    if (tut) on = count < 8 ? p % 2 === 0 : true;
+    else if (diff === 0) on = p % 2 === 0 && (p === 0 || s > 0.3);
     else if (diff === 1) on = meter === 3 ? p === 0 || (p === 1 && s > 0.75) : p % 2 === 0 || s > 0.8;
     else if (diff === 2) on = !(p === meter - 1 && s < 0.35 && r < 0.6);
     else on = true;
     if (on) {
-      // svep på taktslaget: var fjärde takt (svårighet 2–3), varannan (4–5). Guiden visar svep först efter 18 toner.
+      // svep på taktslaget: var fjärde takt (svårighet 2–3), varannan (4–6). Inga svep i guiden.
       const swEvery = diff >= 4 ? 2 : diff >= 2 ? 4 : 0;
-      const swipe = swEvery && p === 0 && bar > 0 && bar % swEvery === 0 && (!tut || count >= 18);
+      const swipe = !tut && swEvery && p === 0 && bar > 0 && bar % swEvery === 0;
       add(t, swipe ? 'swipe' : 'tap');
     }
-    // halvslag när musiken har något där (svårighet 3+)
-    const hThr = diff === 3 ? 0.6 : diff === 4 ? 0.45 : diff >= 5 ? 0.3 : 9;
-    if (!tut && h > hThr && sp > 0.36 && !(bar % 8 === 6 && p === meter - 1)) add(t + sp / 2, 'tap');
+    // halvslag när musiken har något där (svårighet 3+). Guiden får halvslag de sista 14 sekunderna.
+    let hThr = diff === 3 ? 0.6 : diff === 4 ? 0.45 : diff === 5 ? 0.3 : diff >= 6 ? 0.18 : 9;
+    if (song.halv && diff === song.diff) hThr = song.halv;
+    if (tut) hThr = t > 24 ? 0.3 : 9;
+    // halvTakt: halvslag bara i varannan takt (mellannivån)
+    if (song.halvTakt && diff === song.diff && bar % song.halvTakt !== 1) hThr = 9;
+    if (h > hThr && sp > 0.36 && !(bar % 8 === 6 && p === meter - 1)) add(t + sp / 2, 'tap');
   }
   notes.forEach((nt, i) => { nt.i = i; });
   return notes;
+}
+// Snabbstormen (s4): de 30 tätaste sekunderna av notbanan → { off, notes } där off = var fönstret börjar
+export function windowChart(notes, len = 30) {
+  let best = 0, bi = 0, j = 0;
+  for (let i = 0; i < notes.length; i++) {
+    while (j < notes.length && notes[j].t < notes[i].t + len) j++;
+    if (j - i > best) { best = j - i; bi = i; }
+  }
+  const t0 = notes[bi]?.t || 0;
+  const out = notes.filter((n) => n.t >= t0 && (n.end || n.t) < t0 + len).map((n, i) => ({ ...n, i }));
+  return { off: Math.max(0, t0 - 2.5), notes: out };
 }
 
 // ---------- bedömningen ----------
@@ -163,5 +182,7 @@ export function summary(run) {
   const stars = acc >= 0.93 ? 3 : acc >= 0.8 ? 2 : acc >= 0.55 ? 1 : 0;
   const grade = acc >= 0.97 ? 'S' : acc >= 0.9 ? 'A' : acc >= 0.8 ? 'B' : acc >= 0.6 ? 'C' : 'D';
   const full = h.miss === 0 && !run.notes.some((x) => x.broke);
-  return { score: run.score, acc: Math.round(acc * 1000) / 1000, stars, grade, saved, ships: run.ships, maxCombo: run.maxCombo, hits: { ...h }, full };
+  // medaljerna (s2): kronan för full combo, guldlampan när varje boj är perfekt
+  const perfect = full && h.bra === 0 && run.notes.length > 0;
+  return { score: run.score, acc: Math.round(acc * 1000) / 1000, stars, grade, saved, ships: run.ships, maxCombo: run.maxCombo, hits: { ...h }, full, perfect };
 }

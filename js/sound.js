@@ -105,12 +105,13 @@ export function setSfx(on) { S.sfx = !!on; persist(); if (ac) ambGain.gain.setTa
 export async function loadSong(id) { if (!ctxOk()) return null; return loadBuf(`audio/music/${id}.m4a`); }
 let song = null;   // { src, t0 }
 // starta låten så att dess tid 0 ligger på ljudklockans t0. → t0
-export function startSong(buf, delay = 1.6) {
+// off = var i låten den börjar (snabbstormen, s4), rate = tempo (övningsläget 0,75, s3)
+export function startSong(buf, delay = 1.6, off = 0, rate = 1) {
   stopSong();
   if (!ctxOk()) return 0;
   const t0 = ac.currentTime + delay;
   if (buf) {
-    const src = ac.createBufferSource(); src.buffer = buf; src.connect(songGain); src.start(t0);
+    const src = ac.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate; src.connect(songGain); src.start(t0, off);
     song = { src, t0 };
   } else song = { src: null, t0 };
   // menymusiken tystnar under låten

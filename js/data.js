@@ -2,6 +2,7 @@
 // All text är par [engelska, svenska].
 
 // Låtarna görs av ACE-Step (ai-ljud/gen_bb_musik.py), beatkartorna av ai-ljud/bb_beat.py (data/kartor/<id>.json).
+// halv/gap/halvTakt = mellannivå för en låt (m3, 18 dec: Kompassrosen 2,74 → 2,04 bojar/s, Lotsens jakt 2,36 → 2,19).
 // bpm = kartans uppmätta takt (visas på låtkortet; reserv om kartan saknas). Tempo och svårighet stiger ö för ö (Carl 16 dec), meter = slag per takt, diff 1–5, ships = skepp att lotsa in.
 export const ISLANDS = [
   { id: 'sill', name: ['Herring Holm', 'Sillholmen'], need: 0, pack: null, sea: 0.35,
@@ -17,8 +18,8 @@ export const ISLANDS = [
     songs: [
       { id: 's2_dimljus', name: ['Fog Lights', 'Dimljus'], style: ['folk rock', 'folkrock'], bpm: 92, meter: 4, diff: 2, ships: 8 },
       { id: 's2_mistlur', name: ['The Foghorn', 'Mistluren'], style: ['folk rock', 'folkrock'], bpm: 115, meter: 4, diff: 2, ships: 10 },
-      { id: 's2_kompass', name: ['Compass Rose', 'Kompassrosen'], style: ['celtic rock', 'keltisk rock'], bpm: 120, meter: 4, diff: 3, ships: 10 },
-      { id: 's2_lotsen', name: ['The Pilot\'s Chase', 'Lotsens jakt'], style: ['folk rock reel', 'folkrock'], bpm: 94, meter: 4, diff: 3, ships: 12 },
+      { id: 's2_kompass', name: ['Compass Rose', 'Kompassrosen'], style: ['celtic rock', 'keltisk rock'], bpm: 120, meter: 4, diff: 3, ships: 10, halv: 0.7, gap: 0.24, halvTakt: 2 },
+      { id: 's2_lotsen', name: ['The Pilot\'s Chase', 'Lotsens jakt'], style: ['folk rock reel', 'folkrock'], bpm: 94, meter: 4, diff: 3, ships: 12, halv: 0.95 },
     ] },
   { id: 'storm', name: ['Storm Night', 'Stormnatten'], need: 16, pack: 'stormnatten', sea: 0.85,
     about: ['Far out where the storm never sleeps. Darker synth songs, thunder and black waves.', 'Långt ut där stormen aldrig sover. Mörkare synthlåtar, åska och svarta vågor.'],
@@ -104,6 +105,16 @@ export const GRIM = {
   good: [['Steady hands, apprentice!', 'Stadiga händer, lärling!'], ['That\'s how a lighthouse sings!', 'Så sjunger en fyr!'], ['Ha! The herring boats are home!', 'Ha! Sillbåtarna är hemma!'], ['Not bad. Not bad at all.', 'Inte illa. Inte illa alls.']],
   ok: [['A few drifted, but most are safe.', 'Några drev iväg, men de flesta är i säkerhet.'], ['Keep the beat and the ships will follow.', 'Håll takten så följer skeppen.']],
   bad: [['The storm won this one. Again, lad!', 'Stormen vann den här. En gång till!'], ['Listen to the drum, not the waves.', 'Lyssna på trumman, inte på vågorna.']],
+  // 1.2 (m5): alla skepp i hamn men inte tre stjärnor. {0} = antal skepp.
+  alla: [['All {0} in harbour! Hit more buoys for more stars.', 'Alla {0} i hamn! Träffa fler bojar för fler stjärnor.'], ['Every ship is home, apprentice. Now polish your timing.', 'Varje skepp är hemma, lärling. Nu finslipar vi takten.']],
+};
+
+// 1.2 (s8): Grims berättelse när en ö är klar. Fyren där tänds.
+export const STORY = {
+  sill: ['My father kept this light, and his father before him. When the herring left, the harbour went quiet. You brought the ships back, apprentice. The light on Herring Holm burns for you now.', 'Min far skötte den här fyren, och hans far före honom. När sillen försvann blev hamnen tyst. Du har fått skeppen att komma tillbaka, lärling. Nu lyser fyren på Sillholmen för dig.'],
+  dim: ['On Mist Skerry the fog never lifts, so the old keeper used a foghorn instead of a lamp. Ships listened for the beat. You kept that beat. The skerry has its light again.', 'På Dimskär lättar dimman aldrig, så den gamla fyrvaktaren använde en mistlur i stället för en lampa. Skeppen lyssnade efter takten. Du höll den takten. Nu har skäret sin fyr igen.'],
+  storm: ['Storm Night was where I lost my first ship, forty winters ago. I never sailed out there again. You did, every night, and every ship came home. Thank you, apprentice.', 'I Stormnatten förlorade jag mitt första skepp, för fyrtio vintrar sedan. Jag seglade aldrig dit igen. Det gjorde du, natt efter natt, och skeppen kom hem. Tack, lärling.'],
+  val: ['The whales have always sung under the fjord ice. The old keepers said the light only burns when someone sings back. Listen, they are answering your songs.', 'Valarna har alltid sjungit under fjordens is. De gamla fyrvaktarna sa att ljuset bara brinner när någon sjunger tillbaka. Lyssna, de svarar på dina låtar.'],
 };
 
 // smeknamn till kompislistan (ingen textinmatning)
