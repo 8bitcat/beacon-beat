@@ -39,7 +39,7 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
     localStorage.setItem('beacon.save', JSON.stringify({ v: 1,
       best: { s1_lugna: b(41200, 3, 0.95, 6), s1_sill: b(52800, 3, 0.94, 8), s1_nordan: b(48100, 2, 0.86, 7), s1_vals: b(50300, 2, 0.84, 9), s2_dimljus: b(39900, 2, 0.83, 7) },
       cargo: 310, cargoTotal: 1100, built: 5, plays: 14, sessions: 6, ships: 60, gift: { i: 4, last: idag }, streak: { n: 6, last: idag, best: 6, freeze: '' },
-      freezes: 1, days: [idag], daily: { [idag]: { done: true, score: 42650, stars: 2, tries: 2 } }, nick: 'Brave Lantern', seen: { first: 1, intro: 1, guide: 1 }, offer: 1, offset: 0 }));
+      freezes: 1, days: [idag], daily: { [idag]: { done: true, score: 42650, stars: 2, tries: 2 } }, nick: 'Brave Lantern', seen: { first: 1, intro: 1, guide: 1, tour: 1, ny12: 1, tip_tap: 1, tip_hold: 1, tip_swipe: 1 }, offer: 1, offset: 0 }));
   });
   await pg.goto(`http://127.0.0.1:${PORT}/?lang=${lang}${enh.startsWith('iphone') || IAP ? '&notch' : ''}`);
   await pg.waitForFunction(() => window.__bb?.ready, null, { timeout: 30000 });
@@ -89,15 +89,18 @@ for (const lang of SPRAK) for (const enh of ENHETER) {
     await pg.waitForFunction(() => window.__bb.currentRun()?.state === 'play', null, { timeout: 20000 });
     await pg.waitForTimeout(sek * 1000);
   };
-  // 1. Sillvisan: combo, skeppet i ljuset
-  await spela('s1_sill', 16); await blixt(); await bild(60);
+  // 1. Sillvisan: combo, skeppet i ljuset och PERFEKT över bojarna (1.3, apprapporten p3)
+  await spela('s1_sill', 16);
+  // låtsasspelaren går förbi spelets tryck, så texten och ringen som en träff ger sätts här (samma som en riktig PERFEKT)
+  await ev(() => { const R = window.__bb.currentRun(), t = window.__bb.G.t; R.pop = { res: 'perfekt', t0: t }; R.fx.push({ t0: t - 0.12, big: true }); });
+  await blixt(); await bild(70);
   // 2. Stormnatten: blixt och regn
   await spela('s3_blixt', 14); await ev(() => { const R = window.__bb.currentRun(); R.lightning = 0.8; R.flash = 1; }); await bild(40);
   // 3. sjökortet (Dimskär); PPO-varianten hoppar över det (högst sex bilder)
   await ev(() => { const b = window.__bb; b.quitRun(); b.goHome(); });
   if (!PPO) await bild(700);
-  // 4. resultatet
-  await ev(() => { const b = window.__bb; b.G.modal = 'result'; b.G.mdata = { song: b.SONGS.find((s) => s.id === 's2_mistlur'), r: { grade: 'S', stars: 3, score: 61840, saved: 10, ships: 10, acc: 0.96, maxCombo: 118 }, res: { newBest: true }, cargo: 100, t0: -9 }; });
+  // 4. resultatet (Mistluren räknas som spelad, så att NÄSTA syns i stället för Försök igen)
+  await ev(() => { const b = window.__bb; b.S.best.s2_mistlur = { score: 61840, stars: 3, acc: 0.96, ships: 10, plays: 1 }; b.G.modal = 'result'; b.G.mdata = { song: b.SONGS.find((s) => s.id === 's2_mistlur'), r: { grade: 'S', stars: 3, score: 61840, saved: 10, ships: 10, acc: 0.96, maxCombo: 118 }, res: { newBest: true }, cargo: 100, t0: -9 }; });
   await bild(500);
   // 5. hamnen
   await ev(() => { const b = window.__bb; b.G.modal = 'harbor'; b.G.mdata = {}; });

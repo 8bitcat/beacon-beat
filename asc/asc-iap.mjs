@@ -59,7 +59,7 @@ const PRODUKTER = [
   { sku: PFX + 'norrsken', typ: 'NON_CONSUMABLE', kr: 22, bild: 'granskning-11.jpg', review: 'New in 1.1. Open the shop with the Shop button at the bottom of the sea chart and scroll down to Northern Lights Lamp (marked NEW). It is cosmetic only: it gives all six lamp glasses (they colour the lighthouse beam, chosen in the Lamp tab) and the shifting northern lights colour. All of them can also be collected by playing. Restore purchases is in the shop and in the settings.', loc: {
     'en-US': ['Northern Lights Lamp', 'All six lamp glasses and the aurora light'], sv: ['Norrskenslampan', 'Alla sex lampglas och norrskensljuset'] } },
   // 1.2 (apprapporten p5, G3): ett stort köp ($19.99) och ett billigt ($0.99), samma priser som spelets butik
-  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', kr: 249, bild: 'granskning-allt.jpg', review: 'New in 1.2. Open the shop with the Shop button at the bottom of the sea chart; Everything in the Lighthouse is near the top (marked Best value). It gives the Lighthouse Master\'s Pass (every island now and later, double cargo), the Northern Lights Lamp (all six lamp glasses, cosmetic) and 3,000 cargo for the harbour once. Everything can also be earned by playing. Restore purchases is in the shop and in the settings.', loc: {
+  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', kr: 289, bild: 'granskning-allt.jpg', review: 'New in 1.2. Open the shop with the Shop button at the bottom of the sea chart; Everything in the Lighthouse is near the top (marked Best value). It gives the Lighthouse Master\'s Pass (every island now and later, double cargo), the Northern Lights Lamp (all six lamp glasses, cosmetic) and 3,000 cargo for the harbour once. Everything can also be earned by playing. Restore purchases is in the shop and in the settings.', loc: {
     'en-US': ['Everything in the Lighthouse', 'Pass, Northern Lights Lamp and 3,000 cargo'], sv: ['Allt i fyren', 'Passet, Norrskenslampan och 3 000 last'] } },
   { sku: PFX + 'glaspaket', typ: 'NON_CONSUMABLE', kr: 12, bild: 'granskning-glas.jpg', review: 'New in 1.2. Open the shop with the Shop button at the bottom of the sea chart and scroll to the bottom: Lamp Glass Pack. It is cosmetic only: it gives the ruby, emerald and sapphire lamp glasses at once (they colour the lighthouse beam, chosen in the Lamp tab). They can also be collected by playing. Restore purchases is in the shop and in the settings.', loc: {
     'en-US': ['Lamp Glass Pack', 'Ruby, emerald and sapphire lamp glass'], sv: ['Lampglaspaketet', 'Lampglas i rubin, smaragd och safir'] } },
@@ -153,7 +153,11 @@ if (cmd === 'pris') {
   if (!filt || !kr) throw new Error('node asc/asc-iap.mjs pris <del av produkt-id> <kr>');
   for (const iap of (await befintliga()).filter((x) => x.attributes.productId.includes(filt))) {
     if (!['MISSING_METADATA', 'READY_TO_SUBMIT', 'DEVELOPER_ACTION_NEEDED'].includes(iap.attributes.state)) { console.log(`${iap.attributes.productId} är ${iap.attributes.state} – priset ändras inte här`); continue; }
-    const { p: pt, sek, usd } = await prispunkt(iap.id, kr);
+    // --usd: exakt USD-pris (samma som spelets butik visar), i stället för närmast kronpriset
+    const exakt = process.argv.includes('--usd');
+    const { p: pt, sek, usd } = exakt
+      ? await (async () => { const p = (await alla(`/v2/inAppPurchases/${iap.id}/pricePoints?filter[territory]=USA&limit=200`)).find((x) => +x.attributes.customerPrice === kr); if (!p) throw new Error(`ingen USD-nivå $${kr}`); return { p, sek: '?', usd: kr }; })()
+      : await prispunkt(iap.id, kr);
     await call('POST', '/v1/inAppPurchasePriceSchedules', { data: { type: 'inAppPurchasePriceSchedules', relationships: { inAppPurchase: { data: { type: 'inAppPurchases', id: iap.id } }, baseTerritory: { data: { type: 'territories', id: 'USA' } }, manualPrices: { data: [{ type: 'inAppPurchasePrices', id: '${p0}' }] } } }, included: [{ type: 'inAppPurchasePrices', id: '${p0}', attributes: { startDate: null }, relationships: { inAppPurchasePricePoint: { data: { type: 'inAppPurchasePricePoints', id: pt.id } } } }] });
     console.log(`✓ ${iap.attributes.productId}: $${usd} = ${sek} kr i Sverige (mål ${kr} kr)`);
   }

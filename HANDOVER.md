@@ -8,10 +8,16 @@ Den här filen är för nästa session som tar över spelet. Den beskriver hur l
 |---|---|
 | App | Beacon Beat, `io.eightbitcat.beaconbeat`, App Store-id 6846888541 (8bitcat) |
 | Repo | `D:\GamesProjects\beacon-beat`, GitHub `8bitcat/beacon-beat` (main = GitHub Pages: webbversionen + self-update-paketen) |
-| Ute i App Store | **1.1 (bygge 3)**, godkänd 16 dec, + självuppdatering **1.1.1 «Nya ljud»** (16 dec 14:35, från 1.1-koden 52e7c41 + 5c97e93 + nya låtar/effekter). 1.0-linjen: 1.0.3 |
-| Hos Apple | inget (1.1 inskick 44982a35 COMPLETE, READY_FOR_DISTRIBUTION) |
-| 1.2 | Bygge 4 VALID i TestFlight (saknar musikrättningen 5c97e93). Bygge 5 = jobb `job-000170` (bygg:124) i byggkön, **PAUSAT** |
+| Ute i App Store | **1.2 (bygge 5)** + självuppdatering **1.2.1 «Stormuppdateringen»** (18 dec, från main: 31 av rapportens 34 förslag) |
+| 1.3 | Version 1.3 i ASC med bygge 6 (VALID, i TestFlight, Carl INSTALLED): namnbytet enligt NAMNVAL, Allt i fyren ($19.99) och Lampglaspaketet ($0.99), Game Center-prestationerna Kronan och Guldlampan, nya skärmbilder. Skickas in AFTER_APPROVAL (se BESLUT.md 18 dec) |
 | Server | `beaconbeat.8bitcat.io` (Cloudflare Worker + Durable Object): kompisar, dagens storm, push. `bash tools/server-deploy.sh`, test `node server/test.mjs` |
+
+## 18 dec: rapportens 34 förslag
+
+Allt ligger på main (VERSION 1.3.0). 1.3-bygget har samma app-skal som 1.2, så `node tools/slapp.mjs 1.3.x` från main når
+både 1.2- och 1.3-appen. Nya köp med `vantaPris` syns i appen först när App Store ger pris. Veckans storm finns på
+servern (vecka/vtips, «gick förbi»-push). Prov: `node tools/prov12.mjs ny|lang` (SPRAK=de m.fl.), `node tools/prov.mjs`.
+Kvar: s7 Sälskären (fem nya låtar via GPU-kön) – se BESLUT.md.
 
 ## 16 dec 14:40: nya ljud (Carls ljudval)
 
