@@ -145,8 +145,8 @@ export function rollNick() { S.nick = NICK_A[Math.floor(Math.random() * NICK_A.l
 export const PRODUCTS = {
   pass: { once: true, usd: '$5.99', icon: 'trophy', badge: ['Most popular', 'Populärast'] },
   // 1.2 (p5, G3): ett billigt köp och ett stort. Allt i fyren = passet + Norrskenslampan + 3 000 last.
-  allt: { once: true, usd: '$19.99', icon: 'chest', nytt: '1.2', badge: ['Best value', 'Bäst värde'] },
-  glaspaket: { once: true, usd: '$0.99', icon: 'lamp', nytt: '1.2' },
+  allt: { once: true, usd: '$19.99', icon: 'chest', nytt: '1.2', vantaPris: true, badge: ['Best value', 'Bäst värde'] },
+  glaspaket: { once: true, usd: '$0.99', icon: 'lamp', nytt: '1.2', vantaPris: true },
   stormnatten: { once: true, usd: '$1.99', icon: 'daily' },
   lotsen: { once: true, usd: '$1.49', icon: 'ship' },
   // 1.1 (E4): paketet för den nya världen och kosmetika (samma prisnivåer som Stormnatten och Lotsen)

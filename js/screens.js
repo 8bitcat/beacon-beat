@@ -14,7 +14,7 @@ import {
   nextBuilding, canBuild, build, cargoMul, streakNow, giftReady, takeGift, GIFTS, nick, rollNick, owns, ORDER, PRODUCTS,
   offerLeft, passPitch, dayShips, played, medal, nivaStars, nivaKey, shopOrder, offerKey, GLASPAKET,
 } from './state.js';
-import { buy, restore, priceText, canBuy } from './shop.js';
+import { buy, restore, priceText, canBuy, synligIButik } from './shop.js';
 import { askOnce, declineAsk, notisOn, setNotis } from './notify.js';
 import { vanner } from './vanner.js';
 import { VERSION, WEB, APP_STORE_ID } from './config.js';
@@ -610,7 +610,7 @@ M.shop = (c, d) => {
   const r = modal(c, 244, 340, L(['Shop', 'Butik']), G.close);
   let y = r.y;
   if (d.pitch || passPitch()) y += para(c, d.pitch || L(['A week at the lamp! The master\'s pass opens every island for good.', 'En vecka vid lampan! Fyrmästarens pass öppnar alla öar för gott.']), r.x + 2, y, r.w - 4, { color: PAL.red2, align: 'c' }) * LINE + 4;
-  const order = shopOrder(), offK = offerLeft() > 0 ? offerKey() : null;
+  const order = shopOrder().filter(synligIButik), offK = offerLeft() > 0 ? offerKey() : null;
   const rader = (k) => wrap(L(PTEXT[k].what), r.w - 48).length;
   const hojd = (k) => 18 + rader(k) * LINE + (k === offK && !owns(k) ? 12 : 0) + 30;
   const y0 = y, listH = r.y + r.h - 50 - y0, hs = order.map((k) => hojd(k) + 6);

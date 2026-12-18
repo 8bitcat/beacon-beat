@@ -14,6 +14,9 @@ const prices = {};
 const st8 = (h) => { try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 let kopPagar = false;                                    // ett köp via buy() pågår (statistiken räknar det där)
 export const priceText = (k) => prices[k] || PRODUCTS[k].usd;
+// Köp som är nya i 1.3 (vantaPris) visas i appen först när App Store ger ett pris, alltså när Apple godkänt dem.
+// Då kan självuppdateringen gå ut till 1.2 innan köpen är granskade. Den som redan äger köpet ser det alltid.
+export const synligIButik = (k) => !PRODUCTS[k]?.vantaPris || !plug() || !!prices[k] || !!kop.own[k];
 
 function book(tx) {
   const id = String(tx?.productIdentifier || '');
