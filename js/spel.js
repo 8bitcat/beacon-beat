@@ -253,6 +253,8 @@ function drawBolt(c, top, horizon) {
 function islandSky(c, top, horizon, ou) {
   const id = R.island.id;
   if (id === 'val') for (let xx = 0; xx < V.W; xx += 2) { const yy = top + 4 + Math.sin(xx * 0.05 + G.t * 0.8) * 5 + Math.sin(xx * 0.013) * 6; rect(c, xx, yy, 2, 8, `hsla(${130 + Math.sin(xx * 0.02 + G.t * 0.5) * 50},80%,60%,${0.28 + ou * 0.2})`); }
+  // Sälskären: en låg kvällssol vid horisonten
+  if (id === 'sal') glow(c, V.cx + V.cw - 44, horizon - 4, 20, PAL.lamp0, 0.55 + ou * 0.3);
   if (id === 'sill') for (let i = 0; i < 3; i++) { const u = (G.t * 0.04 + i * 0.37) % 1, x = -10 + u * (V.W + 20), y = top + 14 + i * 9 + Math.sin(G.t * 2 + i) * 2, w = Math.floor(G.t * 6 + i) % 2; rect(c, x, y, 2, 1, PAL.paper2); rect(c, x + 2, y + 1 - w, 1, 1, PAL.paper2); rect(c, x - 1, y + 1 - w, 1, 1, PAL.paper2); }
 }
 function islandSea(c, horizon, seaBot) {
@@ -261,6 +263,15 @@ function islandSea(c, horizon, seaBot) {
   if (id === 'dim') { const ph = (G.t % 6) / 6; if (ph < 0.3) glow(c, V.cx + 30, horizon + 3, 10, PAL.lamp0, Math.sin(ph / 0.3 * Math.PI) * 1.2); }
   // Valfjärden: en val som dyker upp, blåser och dyker igen
   if (id === 'val') { const ph = (G.t % 14) / 14; if (ph < 0.25) { const u = ph / 0.25, x = V.cx + 40 + u * 40, y = horizon + 14 - Math.sin(u * Math.PI) * 6; c.save(); c.beginPath(); c.rect(0, 0, V.W, horizon + 16); c.clip(); spr(c, 'd_val', x, y); c.restore(); if (u > 0.3 && u < 0.6) for (let i = 0; i < 4; i++) rect(c, x + 6 + (i - 1.5) * 2, y - 4 - i * 2 - (u - 0.3) * 10, 1, 2, PAL.foam); } }
+  // Sälskären: skär vid horisonten med sälar som vilar, och ett sälhuvud som tittar upp ur vattnet
+  if (id === 'sal') {
+    for (const [x, w] of [[V.cx + 14, 22], [V.cx + 52, 14], [V.cx + V.cw - 70, 26]]) {
+      rect(c, x, horizon + 3, w, 4, PAL.ink1); rect(c, x + 3, horizon + 1, w - 6, 2, PAL.ink1); rect(c, x + 4, horizon + 1, w - 10, 1, PAL.ink2);
+      if (w > 18) spr(c, 'd_sal', x + w / 2, horizon - 1, { center: true });
+    }
+    const ph = (G.t % 9) / 9;
+    if (ph < 0.4) { const x = V.cx + 70 + ph * 30, y = horizon + 18 - Math.round(Math.sin(ph / 0.4 * Math.PI) * 3); rect(c, x, y, 5, 4, PAL.ink2); rect(c, x + 1, y - 1, 3, 1, PAL.ink2); rect(c, x + 1, y + 1, 1, 1, PAL.ink0); rect(c, x + 3, y + 1, 1, 1, PAL.ink0); rect(c, x - 1, y + 4, 7, 1, PAL.foam); }
+  }
   // Stormnatten: höga vågkammar med skum
   if (id === 'storm' || R.daily) for (let i = 0; i < 6; i++) { const x = ((i * 47 + G.t * 22) % (V.W + 30)) - 15, y = horizon + 10 + (i % 3) * ((seaBot - horizon) / 3.2); rect(c, x, y, 8, 1, PAL.foam); rect(c, x + 2, y - 1, 4, 1, PAL.foam); }
 }
