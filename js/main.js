@@ -5,7 +5,7 @@ import { G, drawToast, say1 } from './app.js';
 import { L } from './i18n.js';
 import {
   S, isNew, persist, markDay, bumpStreak, saveResult, addCargo, cargoFor, owns, today, streakNow, totalStars, islandDone,
-  canBuild, nextBuilding, addDayShips, startOffer, harborWhileAway,
+  canBuild, nextBuilding, addDayShips, mastareOpen, songOpen, startOffer, harborWhileAway,
 } from './state.js';
 import { kolla, eventEfterLat, sett } from './samling.js';
 import { gcStart, gcRapportera } from './gamecenter.js';
@@ -41,10 +41,20 @@ function visaNytt(lista = kolla()) {
 }
 G.kolla = () => { visaNytt(); gcRapportera(); };
 
+// Fyrmästarnivån har öppnats på en låt till (räddade skepp)
+function nyMastare(fore) {
+  const n = SONGS.filter(mastareOpen).length;
+  if (n <= fore) return;
+  G.st8('mastare_' + n); window.balans8?.niva(n);
+  const s = SONGS.filter((x) => mastareOpen(x) && !S.best[x.id + '@f'] && songOpen(x)).pop();
+  if (s) { play('gava'); G.show('reward', { icon: 'trophy', title: L(['Master: {0}', 'Fyrmästare: {0}'], L(s.name)), body: L(['The master level: more buoys, faster. For the steadiest hands.', 'Fyrmästarnivån: fler bojar, snabbare. För de stadigaste händerna.']) }); }
+}
+
 G.onSongOver = ({ song, r, daily, niva, practice, kort, tut }) => {
   markDay();
   const st = bumpStreak();
   const hadStar = Object.values(S.best).some((b) => b.stars > 0);
+  const mastFore = SONGS.filter(mastareOpen).length;
   let res = { first: false, newBest: false, starsUp: 0, opened: [], done: [], medal: null };
   // övningen (s3) sparar inget och ger ingen last; snabbstormen (s4) ger last men inga stjärnor
   if (practice || kort) {
@@ -54,6 +64,7 @@ G.onSongOver = ({ song, r, daily, niva, practice, kort, tut }) => {
     goHome();
     play(r.stars >= 1 ? 'vinst' : 'forlust', 0.8);
     G.show('result', { song, r, res, cargo, practice, kort, niva, t0: G.t });
+    if (kort) { S.ships += r.saved; nyMastare(mastFore); }
     addDayShips(r.saved);
     return;
   }
@@ -61,14 +72,16 @@ G.onSongOver = ({ song, r, daily, niva, practice, kort, tut }) => {
     const t = today(), prev = S.daily[t];
     const firstToday = !prev?.done;
     S.daily[t] = { done: true, score: Math.max(prev?.score || 0, r.score), stars: Math.max(prev?.stars || 0, r.stars), tries: (prev?.tries || 0) + 1 };
+    S.ships += r.saved;
     res.newBest = !prev || r.score > (prev.score || 0);
     persist();
     if (firstToday) G.st8('dagens_klar');
     vanner.rapportera({ dag: t, stjarnor: S.daily[t].stars, tips: S.daily[t].score, ledtradar: S.daily[t].tries, streak: streakNow(), rang: totalStars() });
   } else res = saveResult(song, r, niva);
   const cargo = cargoFor(r.saved, daily);
-  const couldBuild = canBuild();
+  const couldBuild = canBuild(), husFore = nextBuilding();
   addCargo(cargo);
+  if (husFore && !canBuild()) window.balans8?.valutaSlut(); else if (!husFore) window.balans8?.ingetAttKopa();
   S.plays = S.plays | 0;
   persist();
   G.st8(daily ? 'storm_klar' : 'lat_klar');
@@ -81,14 +94,16 @@ G.onSongOver = ({ song, r, daily, niva, practice, kort, tut }) => {
   for (const ii of res.done || []) { G.st8('berattelse_' + (ii + 1)); G.show('story', { ii }); }
   // en ny ö: sjökortet visar seglatsen dit när rutorna är stängda (a9)
   for (const ii of res.opened) { play('ny_o'); G.st8('o_' + (ii + 1)); G.nyO = { ii, t0: null }; G.show('reward', { island: ii, title: L(['{0} is open!', '{0} är öppen!'], islandName(ii)), body: L(ISLANDS[ii].about) }); }
-  if (!couldBuild && canBuild() && (S.seen.tour || !tut)) G.show('reward', { icon: 'harbor', title: L(['The harbour can grow!', 'Hamnen kan växa!']), body: L(['You have cargo enough for: {0}. Open the harbour to build it.', 'Du har last nog till: {0}. Öppna hamnen och bygg.'], L(nextBuilding().name)) });
+  // en utbyggnad visas med den gröna hamnknappen, bara en ny byggnad får en ruta
+  if (!couldBuild && canBuild() && !nextBuilding().niva && (S.seen.tour || !tut)) G.show('reward', { icon: 'harbor', title: L(['The harbour can grow!', 'Hamnen kan växa!']), body: L(['You have cargo enough for: {0}. Open the harbour to build it.', 'Du har last nog till: {0}. Öppna hamnen och bygg.'], L(nextBuilding().name)) });
+  nyMastare(mastFore);
   // 1.1: Norrskensveckan (dagens mål räddade skepp), nya glas och djur, Game Center
   addDayShips(r.saved);
   const ev = eventEfterLat();
   if (ev) { play('kista'); G.st8('event_dag'); G.show('reward', { icon: 'whale', title: L(EVENT.name), body: L(['Today\'s goal is done: +{0} cargo. Days {1}/{2}.', 'Dagens mål är klart: +{0} last. Dagar {1}/{2}.'], ev.last, Math.min(ev.dagar, EVENT.dagar), EVENT.dagar) }); }
   visaNytt();
   gcRapportera();
-  if (st.milestone) { play('streak'); G.show('reward', { icon: 'flame', title: L(['{0} nights in a row!', '{0} nätter i rad!'], st.milestone), body: L(['The lamp burns bright. Keep it lit!', 'Lampan lyser klart. Håll den tänd!']) }); }
+  if (st.milestone) { play('streak'); G.show('reward', { icon: 'flame', title: L(['{0} nights with the lamp lit!', '{0} nätter med lampan tänd!'], st.milestone), body: L(['The lamp burns bright.', 'Lampan lyser klart.']) }); }
   // rundturen efter första låten (u4, grundregel 1c): Grim pekar på Hamnen, gåvan och SPELA, och spelaren trycker själv.
   // «Så spelar du» i inställningarna förklarar bojarna som förut.
   if (!S.seen.guide && !daily) { S.seen.guide = 1; persist(); G.tour = 'hamn'; G.st8('tour_start'); }
@@ -141,7 +156,7 @@ boot();
 
 let last = performance.now();
 function frame(now) {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now; G.t += dt;
+  const dt = Math.min(0.1, (now - last) / 1000); last = now; G.t += dt; if (!document.hidden) window.balans8?.tick(dt);
   ctx.imageSmoothingEnabled = false;
   try { draw(dt); } catch (e) { console.error(e); }
   requestAnimationFrame(frame);
@@ -160,4 +175,4 @@ function draw(dt) {
 }
 requestAnimationFrame(frame);
 // för proven (tools/*.mjs)
-window.__bb = { G, S, V, SONGS, currentRun, startRun, restartRun, quitRun, persist, playDaily, dailyStorm, goHome, songNow, finishNow, kolla, lage: () => import('./gamecenter.js').then((m) => m.lage()), get ready() { return ready; } };
+window.__bb = { G, S, V, SONGS, nextBuilding, currentRun, startRun, restartRun, quitRun, persist, playDaily, dailyStorm, goHome, songNow, finishNow, kolla, lage: () => import('./gamecenter.js').then((m) => m.lage()), get ready() { return ready; } };

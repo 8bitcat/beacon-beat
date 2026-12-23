@@ -1,6 +1,6 @@
 // Notiserna (grundreglerna: lokala påminnelser + push från vår egen server beaconbeat.8bitcat.io).
 // - Lokalt, schemalagt när appen går i bakgrunden: dagens storm nästa dag vid den tid man brukar spela (texterna
-//   roterar), en räddning för lampsviten på kvällen, och en sista efter 3 och 7 dagar. Högst 2 per dag,
+//   roterar), en vänlig påminnelse om lampsviten på kvällen, och en sista efter 3 och 7 dagar. Högst 2 per dag,
 //   aldrig 21–08, och ingenting efter 14 dagar utan appen.
 // - Frågan ställs efter första låten med stjärnor: först spelets egen ruta (screens.js «notis»), sedan Apples.
 // - Pushkoden går till servern via vanner.reg({ token }) – servern skickar «din kompis har seglat dagens storm».
@@ -41,7 +41,7 @@ export function plan(now = Date.now()) {
   const dayNo = Math.floor(now / DAY);
   // 1.1: så länge spelaren inte har spelat i Valfjärden lockar kom tillbaka-notiserna med den nya världen (E6)
   const valNy = !ISLANDS.find((o) => o.id === 'val')?.songs.some((x) => S.best[x.id]);
-  if (sn >= 2) out.push({ id: IDS.streak, prio: 0, t: at(solved ? 1 : 0, 20, 15), body: L(['Your lamp streak of {0} nights goes out tonight. One song is enough to keep it lit.', 'Din lampsvit på {0} nätter slocknar i kväll. En låt räcker för att hålla den tänd.'], sn) });
+  if (sn >= 2) out.push({ id: IDS.streak, prio: 0, t: at(solved ? 1 : 0, 20, 15), body: L(['Your lamp has been lit for {0} nights. One song tonight makes it one more.', 'Din lampa har lyst i {0} nätter. En låt i kväll gör det till en till.'], sn) });
   out.push({ id: IDS.knock, prio: 1, t: at(1, h, 5), body: L(KNOCKS[(dayNo + 1) % KNOCKS.length]) });
   out.push({ id: IDS.back3, prio: 2, t: at(3, h, 5), body: valNy ? L(['New world open! Whale Fjord waits under the northern lights. Grim is keeping the lamp lit.', 'Ny värld öppen! Valfjärden väntar under norrskenet. Grim håller lampan tänd.']) : L(['Grim has kept the lamp lit for three nights. The ships are asking for you.', 'Grim har hållit lampan tänd i tre nätter. Skeppen frågar efter dig.']) });
   out.push({ id: IDS.back7, prio: 2, t: at(7, h, 5), body: valNy ? L(['New world open! The lighthouse has been dark for a week, and Whale Fjord is waiting.', 'Ny värld öppen! Fyren har varit mörk i en vecka, och Valfjärden väntar.']) : L(['The lighthouse has been dark for a week. One song lights it again.', 'Fyren har varit mörk i en vecka. En låt tänder den igen.']) });

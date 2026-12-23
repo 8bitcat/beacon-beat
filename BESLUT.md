@@ -99,3 +99,14 @@
 - Prover: prov, fel, prov12 (ny, lang), prov131, utan nät, delning, i18n och språkkollen på 15 språk utan fel. 60 bilder i sekunden på iPhone SE-, Pro Max- och iPad-mått på den här datorn, inget fel i Safaris motor (WebKit). Inte provat på en riktig telefon. Likhetskollen: högst 16 % mot något annat spel.
 - Rekommenderade val: fyrarna har olika färg per ö (grön, svart, blå, gul). Fyrmästarens pass heter «Pass maître du phare» på franska, eftersom det gamla namnet inte fick plats. Knappar vars text inte får plats bredvid ikonen visar bara texten.
 - Appikonen och App Store-bilderna visade den gamla grafiken: 1.4 byggs och skickas in direkt, AFTER_APPROVAL. Game Center-bilderna byts efter godkännandet (timkvoten).
+
+## 23 dec – balansen (balansrundan, ska ut som 1.3.4)
+
+- **Problemet (mätt på 1.3.3, vanlig spelare 20 min om dagen):** alla låtar spelade dag 7, hamnen klar dag 9, sedan inget nytt. 24 min mellan köpen och 29 000 last oanvänd dag 24.
+- **Hamnen byggs ut:** varje byggnad har tio nivåer (126 utbyggnader, 130–600 last styck). Varje ger 1 % mer last per låt. Från krogen och framåt kommer utbyggnader mellan byggnaderna (`UPP_FORE`). De sju dyraste byggnaderna kostar mindre (700–1 200 i stället för 780–3 200).
+- **Fyrmästarnivån öppnas en låt i taget** mot räddade skepp (150, sedan 90 till per låt), i låtarnas ordning. SPELA föreslår den när den är ny. Räddade skepp valdes i stället för stjärnor, eftersom även en svag spelare alltid kommer vidare. Passet och öpaketen öppnar den direkt.
+- **Gamla sparfiler** (saknar `ny`) behåller Fyrmästaren öppen på allt och bygger klart hamnen utan utbyggnader emellan.
+- **Sviten släcks aldrig.** En missad natt tar inte bort något. Ett frysskydd räknar natten som tänd. Notisen hotar inte längre med att lampan slocknar.
+- **Bort:** nedräkningen på erbjudandet (köpet ligger kvar till samma pris) och «Populärast» på passet. «Bäst värde» på Allt i fyren är kvar.
+- Mätt efter: nytt 14 av 14 dagar, sista låten på Fyrmästaren dag 21, hamnen klar dag 22–23, 4 min mellan köpen. Med passet från dag 1 är hamnen klar dag 14 (1,6 gånger fortare).
+- Prov: `node tools/prov134.mjs ny|vyer|mastare|spar <mapp>`. Översättningarna på 13 språk är gjorda av Claude och inte lästa av någon som har språket som modersmål.

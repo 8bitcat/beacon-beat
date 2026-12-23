@@ -65,15 +65,24 @@ export const BUILDINGS = [
   { id: 'rokeri', name: ['Smokehouse', 'Rökeri'], cost: 340, about: ['Smoked herring, famous all along the coast.', 'Rökt sill, känd längs hela kusten.'] },
   { id: 'krog', name: ['Harbour Inn', 'Hamnkrogen'], cost: 460, about: ['Sailors sing your songs here at night.', 'Här sjunger sjömännen dina låtar om kvällarna.'] },
   { id: 'varv', name: ['Boatyard', 'Båtvarv'], cost: 600, about: ['New boats for the fishermen.', 'Nya båtar åt fiskarna.'] },
-  { id: 'marknad', name: ['Market', 'Marknad'], cost: 780, about: ['Traders come from every island.', 'Handlare kommer från alla öar.'] },
-  { id: 'kapell', name: ['Chapel', 'Kapell'], cost: 1000, about: ['A white chapel with a bell for foggy days.', 'Ett vitt kapell med en klocka för dimmiga dagar.'] },
-  { id: 'fyrgard', name: ['Keeper\'s House', 'Fyrvaktargården'], cost: 1300, about: ['A proper home for Grim, and for you.', 'Ett riktigt hem åt Grim, och åt dig.'] },
+  { id: 'marknad', name: ['Market', 'Marknad'], cost: 700, about: ['Traders come from every island.', 'Handlare kommer från alla öar.'] },
+  { id: 'kapell', name: ['Chapel', 'Kapell'], cost: 780, about: ['A white chapel with a bell for foggy days.', 'Ett vitt kapell med en klocka för dimmiga dagar.'] },
+  { id: 'fyrgard', name: ['Keeper\'s House', 'Fyrvaktargården'], cost: 860, about: ['A proper home for Grim, and for you.', 'Ett riktigt hem åt Grim, och åt dig.'] },
   // 1.1 (E2): fyra byggnader till, dyrare, för den som har spelat ut ön
-  { id: 'utkik', name: ['Whale Lookout', 'Valutkiken'], cost: 1600, nytt: '1.1', about: ['A tall tower to spot whales in the fjord.', 'Ett högt torn att spana efter valar i fjorden från.'] },
-  { id: 'isbod', name: ['Ice House', 'Isboden'], cost: 2000, nytt: '1.1', about: ['Ice from the fjord keeps the herring fresh all summer.', 'Is från fjorden håller sillen färsk hela sommaren.'] },
-  { id: 'raddning', name: ['Rescue Station', 'Sjöräddningen'], cost: 2500, nytt: '1.1', about: ['A fast boat ready for every storm.', 'En snabb båt redo för varje storm.'] },
-  { id: 'museum', name: ['Lighthouse Museum', 'Fyrmuseet'], cost: 3200, nytt: '1.1', about: ['Old lamps, charts and Grim\'s stories, for every visitor.', 'Gamla lampor, sjökort och Grims historier, för varje besökare.'] },
+  { id: 'utkik', name: ['Whale Lookout', 'Valutkiken'], cost: 940, nytt: '1.1', about: ['A tall tower to spot whales in the fjord.', 'Ett högt torn att spana efter valar i fjorden från.'] },
+  { id: 'isbod', name: ['Ice House', 'Isboden'], cost: 1020, nytt: '1.1', about: ['Ice from the fjord keeps the herring fresh all summer.', 'Is från fjorden håller sillen färsk hela sommaren.'] },
+  { id: 'raddning', name: ['Rescue Station', 'Sjöräddningen'], cost: 1100, nytt: '1.1', about: ['A fast boat ready for every storm.', 'En snabb båt redo för varje storm.'] },
+  { id: 'museum', name: ['Lighthouse Museum', 'Fyrmuseet'], cost: 1200, nytt: '1.1', about: ['Old lamps, charts and Grim\'s stories, for every visitor.', 'Gamla lampor, sjökort och Grims historier, för varje besökare.'] },
 ];
+
+// Balansen (23 dec): varje byggnad kan byggas ut till nivå 10. Bara ett steg i taget erbjuds: nästa byggnad, eller en
+// utbyggnad av den lägsta byggnaden. UPP_FORE[i] = så många utbyggnader ska vara gjorda innan byggnad i kommer (de första
+// fem byggnaderna följer på varandra som förut). Priset växer med antalet gjorda utbyggnader. Varje ger 1 % mer last per låt.
+export const MAX_NIVA = 10;
+export const UPP_FORE = [0, 0, 0, 0, 0, 2, 4, 7, 11, 16, 22, 29, 37, 46];
+export const uppKost = (n) => Math.round((130 + n * 3.8) / 10) * 10;
+// Fyrmästarnivån öppnas en låt i taget, i låtarnas ordning, när spelaren har räddat så här många skepp sammanlagt.
+export const MASTARE = { forst: 150, steg: 90 };
 
 // 1.1 (E3): fyrens lampglas, en samling. Glaset färgar ljuskäglan. Hela samlingen ger norrskensljuset + last.
 // how: vad som ger glaset (kollas i samling.js)
@@ -93,7 +102,7 @@ export const DJUR = [
   { id: 'mas', name: ['Gull', 'Måsen'], how: ['Collect 10 stars.', 'Samla 10 stjärnor.'], about: ['Steals herring, but always comes back.', 'Snor sill, men kommer alltid tillbaka.'] },
   { id: 'katt', name: ['Ship\'s cat', 'Skeppskatten'], how: ['Build the Cottage.', 'Bygg Stugan.'], about: ['Keeps the mice away from the cargo.', 'Håller mössen borta från lasten.'] },
   { id: 'sal', name: ['Seal', 'Sälen'], how: ['Play every song on Mist Skerry.', 'Spela alla låtar på Dimskär.'], about: ['Sleeps on the rock below the lighthouse.', 'Sover på klippan under fyren.'] },
-  { id: 'lunne', name: ['Puffin', 'Lunnefågeln'], how: ['Keep the lamp lit 7 nights in a row.', 'Håll lampan tänd 7 nätter i rad.'], about: ['Small, proud and very orange.', 'Liten, stolt och väldigt orange.'] },
+  { id: 'lunne', name: ['Puffin', 'Lunnefågeln'], how: ['Keep the lamp lit for 7 nights.', 'Håll lampan tänd i 7 nätter.'], about: ['Small, proud and very orange.', 'Liten, stolt och väldigt orange.'] },
   { id: 'val', name: ['Whale', 'Valen'], how: ['Get a star on every song in Whale Fjord.', 'Ta en stjärna på varje låt i Valfjärden.'], about: ['Sings along when the beam sweeps the fjord.', 'Sjunger med när ljuset sveper över fjorden.'] },
 ];
 

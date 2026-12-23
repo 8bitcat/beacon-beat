@@ -15,6 +15,7 @@ import {
   S, persist, today, starsOf, totalStars, maxStars, islandStars, islandOpen, songOpen, nextSong, islandDone,
   nextBuilding, canBuild, build, cargoMul, streakNow, giftReady, takeGift, GIFTS, nick, rollNick, owns, ORDER, PRODUCTS,
   offerLeft, passPitch, dayShips, played, medal, nivaStars, nivaKey, shopOrder, offerKey, GLASPAKET,
+  mastareOpen, mastareSkepp, nivaFor, nextRun, nivaAv, uppAntal, lastPerSkepp,
 } from './state.js';
 import { buy, restore, priceText, canBuy, synligIButik } from './shop.js';
 import { askOnce, declineAsk, notisOn, setNotis } from './notify.js';
@@ -25,7 +26,6 @@ import { dailyStorm } from './daily.js';
 import { shareResult } from './share.js';
 
 const openUrl = (u) => { try { window.open(u, '_blank'); } catch { /* ok */ } };
-const tStr = (ms) => { const s = Math.floor(ms / 1000), p = (n) => String(n).padStart(2, '0'); return `${Math.floor(s / 3600)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
 function bar(c, x, y, w, f, col = PAL.lamp) {
   rect(c, x + 1, y - 1, w - 2, 10, PAL.brass4); rect(c, x, y, w, 8, PAL.brass4); rect(c, x + 1, y, w - 2, 8, PAL.brass2); rect(c, x + 1, y, w - 2, 1, PAL.brass0); rect(c, x + 2, y + 1, w - 4, 6, PAL.ink1);
   const fw = Math.round((w - 4) * Math.max(0, Math.min(1, f))); if (fw < 1) return;
@@ -37,8 +37,9 @@ export const islandName = (ii) => L(ISLANDS[ii].name);
 export const productName = (k) => L(PTEXT[k].name);
 
 // ---------- att starta en låt ----------
-export function playSong(song) { if (!songOpen(song)) { G.show('song', { song }); return; } startRun(song, { niva: S.nivaVal || 'n' }); }
-export function playNext() { playSong(nextSong()); }
+export function playSong(song) { if (!songOpen(song)) { G.show('song', { song }); return; } startRun(song, { niva: nivaFor(song) }); }
+export function playNext() { const n = nextRun(); if (!songOpen(n.song)) return playSong(n.song); startRun(n.song, { niva: n.niva }); }
+const stegNamn = (b) => (b.niva ? L(['{0}, level {1}', '{0}, nivå {1}'], L(b.name), b.niva) : L(b.name));
 export function playDaily() { const d = dailyStorm(today()); startRun(d.song, { daily: true, seed: d.seed }); }
 // krogens jukebox (s6): menymusiken kan vara en låt spelaren har spelat
 export const menyMusik = () => (S.jukebox && S.jukebox !== 'meny' && played(S.jukebox) ? S.jukebox : 'meny');
@@ -184,13 +185,13 @@ export function drawHome(c) {
 
   // ---- spela-knappen ----
   const by = bot - 114, bx = V.cx + 6, bw = V.cw - 12;
-  const s = nextSong();
-  text(c, L(['Next: {0} · {1}', 'Nästa: {0} · {1}'], songName(s), islandName(s.ii)), V.W / 2, by + 2, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
+  const { song: s, mastare } = nextRun();
+  text(c, L(['Next: {0} · {1}', 'Nästa: {0} · {1}'], songName(s), mastare ? L(['Master', 'Fyrmästare']) : islandName(s.ii)), V.W / 2, by + 2, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
   button(c, bx, by + 14, bw, 32, L(['PLAY', 'SPELA']), () => { view = -1; playNext(); }, { kind: 'red', icon: 'play' });
   TOUR.spela = [bx, by + 12, bw, 36];
   // lasten till hamnen: en riktig knapp (u3), grön när något kan byggas
   const nb = nextBuilding();
-  const lab = !nb ? L(['{0} cargo · the harbour is complete', '{0} last · hamnen är klar'], S.cargo) : canBuild() ? L(['{0} cargo · Build: {1}!', '{0} last · Bygg: {1}!'], S.cargo, L(nb.name)) : L(['{0} cargo · {1}: {2}', '{0} last · {1}: {2}'], S.cargo, L(nb.name), nb.cost);
+  const lab = !nb ? L(['{0} cargo · the harbour is complete', '{0} last · hamnen är klar'], S.cargo) : canBuild() ? L(['{0} cargo · Build: {1}!', '{0} last · Bygg: {1}!'], S.cargo, stegNamn(nb)) : L(['{0} cargo · {1}: {2}', '{0} last · {1}: {2}'], S.cargo, stegNamn(nb), nb.cost);
   button(c, bx, by + 50, bw, 20, lab, () => G.show('harbor'), { kind: canBuild() ? 'green' : 'night', icon: 'cargo' });
 
   // ---- flikraden: dagens storm, hamnen, butiken, kompisar ----
@@ -313,7 +314,7 @@ M.pause = (c) => {
 // Under SPELA: snabbstorm på 30 s (s4) och övning i 75 % tempo (s3).
 const NIVAER = [['l', ['Easy', 'Lätt']], ['n', ['Normal', 'Normal']], ['f', ['Master', 'Fyrmästare']]];
 M.song = (c, d) => {
-  const s = d.song, o = songOpen(s), niva = S.nivaVal || 'n', best = S.best[nivaKey(s.id, niva)];
+  const s = d.song, o = songOpen(s), niva = nivaFor(s), best = S.best[nivaKey(s.id, niva)];
   const r = modal(c, 232, o ? 262 : 196, songName(s), G.close);
   text(c, islandName(s.ii) + ' · ' + L(s.style), r.x + r.w / 2, r.y + 2, { align: 'c', color: PAL.ink3 });
   if (!o) {
@@ -330,6 +331,14 @@ M.song = (c, d) => {
   const nw = Math.floor((r.w - 8) / 3);
   NIVAER.forEach(([k, lab], i) => {
     const x = r.x + i * (nw + 4), on = niva === k;
+    // Fyrmästaren öppnas en låt i taget: hänglåset visar hur många räddade skepp som krävs, och ett tryck säger hur många som är kvar
+    if (k === 'f' && !mastareOpen(s)) {
+      const kvar = mastareSkepp(s) - S.ships;
+      button(c, x, r.y + 14, nw, 22, '', () => say1(L(['Save {0} more ships to open the master level here.', 'Rädda {0} skepp till så öppnas Fyrmästarnivån här.'], kvar)), { kind: 'night' });
+      icon(c, 'lock', x + 3, r.y + 16);
+      text(c, `${S.ships}/${mastareSkepp(s)}`, x + 10 + nw / 2, r.y + 20, { align: 'c', color: PAL.paper1 });
+      return;
+    }
     button(c, x, r.y + 14, nw, 22, '', () => { S.nivaVal = k; persist(); }, { kind: on ? 'red' : 'paper' });
     text(c, fit(L(lab), nw - 6), x + nw / 2, r.y + 17, { align: 'c', color: on ? PAL.paper : PAL.ink1 });
     const ns = nivaStars(s.id, k);
@@ -400,7 +409,7 @@ M.result = (c, d) => {
   spr(c, 'grim', r.x - 2, y - 4, { f: Math.floor(G.t * 4) % 2 });
   para(c, '«' + grimLine(song, res, t0) + '»', r.x + 24, y + 2, r.w - 26, { color: PAL.ink2 });
   y = r.y + r.h - 58;
-  const nx = nextSong(), niva = d.niva || 'n';
+  const nr = nextRun(), nx = nr.song, niva = d.niva || 'n';
   const share = () => shareResult(d.daily ? { ...dailyStorm(today()), rec: S.daily[today()] } : { song, rec: { stars: res.stars, score: res.score } });
   if (d.daily) {
     button(c, r.x, y, r.w / 2 - 3, 26, L(['Again', 'Igen']), () => { G.close(); playDaily(); }, { kind: 'red', icon: 'restore' });
@@ -410,7 +419,7 @@ M.result = (c, d) => {
   } else if (d.kort) {
     button(c, r.x, y, r.w, 26, L(['Play the whole song', 'Spela hela låten']), () => { G.close(); startRun(song, { niva }); }, { kind: 'red', icon: 'play' });
   } else if (res.stars >= 1 && nx.id !== song.id) {
-    button(c, r.x, y, r.w, 26, L(['NEXT: {0}', 'NÄSTA: {0}'], songName(nx)), () => { G.close(); startRun(nx, { niva: S.nivaVal || 'n' }); }, { kind: 'red', icon: 'play' });
+    button(c, r.x, y, r.w, 26, L(['NEXT: {0}', 'NÄSTA: {0}'], songName(nx)), () => { G.close(); startRun(nx, { niva: nr.niva }); }, { kind: 'red', icon: 'play' });
   } else button(c, r.x, y, r.w, 26, L(['Try again', 'Försök igen']), () => { G.close(); startRun(song, { niva }); }, { kind: 'red', icon: 'restore' });
   y += 32;
   const tw = (r.w - 8) / 3;
@@ -461,11 +470,13 @@ function harborScene(c, x, y, w, h) {
     if (ny < 1.0) { const u = ny / 1.0, e = 1 - (1 - u) * (1 - u); c.save(); c.beginPath(); c.rect(bx - 8, by - 40, 50, 41); c.clip(); c.translate(0, Math.round((1 - e) * 30)); drawBuilding(c, i, bx, by); c.restore();
       for (let q = 0; q < 10; q++) { const a = q / 10 * Math.PI, rr = 4 + u * 18; rect(c, bx + 8 + Math.cos(a) * rr * (q % 2 ? 1 : -1), by - Math.sin(a) * rr * 0.4, 2, 2, `rgba(220,205,170,${1 - u})`); } }
     else drawBuilding(c, i, bx, by);
+    // en liten lykta per utbyggnad längs husets fot
+    for (let q = 1; q < nivaAv(i); q++) rect(c, bx + (q - 1) * 3, by + 1, 2, 2, PAL.lamp);
     if (ny < 2.5 && ny > 0.8) { const fx = bx + 4, fy = by - 30; rect(c, fx, fy, 1, 12, PAL.ink1); for (let q = 0; q < 5; q++) rect(c, fx + 1, fy + q, 6 + Math.round(Math.sin(G.t * 8 + q) * 1), 1, q < 2 ? PAL.red1 : q === 2 ? PAL.paper : PAL.red1); }
   }
   // nästa plats blinkar
   const nb = S.built;
-  if (nb < BUILDINGS.length && Math.floor(G.t * 2) % 2) { const px = x + SPOTS[nb][0] * sx, py = y + SPOTS[nb][1] * sy; rect(c, px, py - 1, 10, 1, PAL.lamp); rect(c, px, py - 10, 1, 9, PAL.lamp); rect(c, px + 9, py - 10, 1, 9, PAL.lamp); }
+  if (nb < BUILDINGS.length && !nextBuilding()?.niva && Math.floor(G.t * 2) % 2) { const px = x + SPOTS[nb][0] * sx, py = y + SPOTS[nb][1] * sy; rect(c, px, py - 1, 10, 1, PAL.lamp); rect(c, px, py - 10, 1, 9, PAL.lamp); rect(c, px + 9, py - 10, 1, 9, PAL.lamp); }
   c.restore();
 }
 const KROG = BUILDINGS.findIndex((b) => b.id === 'krog');
@@ -485,25 +496,25 @@ M.harbor = (c) => {
   y += 20;
   const nb = nextBuilding();
   if (!nb) { para(c, L(['Every building is up! The island is alive again, and the inn sings your songs every night.', 'Allt är byggt! Ön lever igen, och krogen sjunger dina låtar varje kväll.']), r.x + 2, y, r.w - 4, { color: PAL.ink1, align: 'c' }); return; }
-  text(c, L(['Next: {0}', 'Nästa: {0}'], L(nb.name)), r.x + 2, y, { color: PAL.red2 });
-  para(c, L(nb.about), r.x + 2, y + 12, r.w - 4, { color: PAL.ink2 });
+  text(c, L(['Next: {0}', 'Nästa: {0}'], stegNamn(nb)), r.x + 2, y, { color: PAL.red2 });
+  para(c, nb.niva ? L(['Every upgrade brings 1% more cargo from each song. Now: +{0}%.', 'Varje utbyggnad ger 1 % mer last från varje låt. Nu: +{0} %.'], uppAntal()) : L(nb.about), r.x + 2, y + 12, r.w - 4, { color: PAL.ink2 });
   y += 38;
   bar(c, r.x, y, r.w, S.cargo / nb.cost, PAL.rope0);
   text(c, `${Math.min(S.cargo, nb.cost)}/${nb.cost}`, r.x + r.w / 2, y + 10, { align: 'c', color: PAL.ink2 });
   y += 24;
   // bygget: rutan står kvar så att byggnaden syns resa sig (a9)
   if (canBuild()) {
-    button(c, r.x + 8, y, r.w - 16, 28, L(['BUILD: {0}', 'BYGG: {0}'], L(nb.name)), () => { const b = build(); if (!b) return; play('bygga'); G.st8('bygg_' + (S.built)); G.byggd = { i: S.built - 1, t0: G.t }; say1(L(['Built: {0}! {1}', 'Byggt: {0}! {1}'], L(b.name), L(b.about))); G.kolla?.(); }, { kind: 'green', icon: 'harbor' });
+    button(c, r.x + 8, y, r.w - 16, 28, L(['BUILD: {0}', 'BYGG: {0}'], stegNamn(nb)), () => { const b = build(); if (!b) return; play('bygga'); G.st8(b.niva ? 'utbygg_' + uppAntal() : 'bygg_' + S.built); G.byggd = { i: b.niva ? b.i : S.built - 1, t0: G.t }; say1(L(['Built: {0}! {1}', 'Byggt: {0}! {1}'], stegNamn(b), b.niva ? '' : L(b.about)).trim()); G.kolla?.(); }, { kind: 'green', icon: 'harbor' });
     if (G.tour === 'bygg') drawHandDown(c, r.x + r.w / 2 - 7, y - 26 - Math.round(Math.abs(Math.sin(G.t * 5)) * 4));
   }
-  else para(c, L(['Save {0} more cargo. Every ship you guide home brings {1}.', 'Spara {0} last till. Varje skepp du lotsar hem ger {1}.'], nb.cost - S.cargo, 10 * cargoMul()), r.x + 2, y, r.w - 4, { color: PAL.ink3, align: 'c' });
+  else para(c, L(['Save {0} more cargo. Every ship you guide home brings {1}.', 'Spara {0} last till. Varje skepp du lotsar hem ger {1}.'], nb.cost - S.cargo, Math.round(lastPerSkepp())), r.x + 2, y, r.w - 4, { color: PAL.ink3, align: 'c' });
 };
 
 M.streak = (c) => {
   const r = modal(c, 214, 168, L(['Lamp streak', 'Lampsviten']), G.close);
   icon(c, 'flame', r.x + 2, r.y + 4);
-  text(c, L(['{0} nights in a row', '{0} nätter i rad'], streakNow()), r.x + 22, r.y + 8, { color: PAL.red2 });
-  para(c, L(['Play one song a day to keep the lamp lit. One missed day a week is forgiven, and storm shields from the daily gift cover more.', 'Spela en låt om dagen så hålls lampan tänd. En missad dag i veckan förlåts, och stormskydd från dagens gåva täcker fler.']), r.x + 2, r.y + 26, r.w - 4, { color: PAL.ink1 });
+  text(c, L(['{0} nights with the lamp lit', '{0} nätter med lampan tänd'], streakNow()), r.x + 22, r.y + 8, { color: PAL.red2 });
+  para(c, L(['Every night with a song adds one. A missed night never takes any away. One a week even counts as lit, and storm shields from the daily gift cover more.', 'Varje natt med en låt lägger till en. En missad natt tar aldrig bort någon. En i veckan räknas till och med som tänd, och stormskydd från dagens gåva täcker fler.']), r.x + 2, r.y + 26, r.w - 4, { color: PAL.ink1 });
   icon(c, 'freeze', r.x + 2, r.y + r.h - 30); text(c, L(['Storm shields: {0}', 'Stormskydd: {0}'], S.freezes | 0), r.x + 22, r.y + r.h - 26, { color: PAL.sea2 });
   text(c, L(['Best: {0}', 'Bäst: {0}'], S.streak.best), r.x + 2, r.y + r.h - 10, { color: PAL.ink3 });
 };
@@ -590,15 +601,14 @@ async function doBuy(k) {
   else if (res === 'error') say1(L(['Could not reach the App Store.', 'Kunde inte nå App Store.']), 'bad');
 }
 const restoreSay = (n) => say1(n === 'web' ? L(['Purchases are made in the iPhone app.', 'Köp görs i iPhone-appen.']) : n === 'error' ? L(['Could not reach the App Store.', 'Kunde inte nå App Store.']) : n > 0 ? L(['Purchases restored.', 'Köpen är återställda.']) : L(['Nothing to restore.', 'Inget att återställa.']));
-// butiken (u5): erbjudandet först medan det gäller, passet «Populärast» och Allt i fyren «Bäst värde» (G3),
-// texten och nedräkningen krockar inte längre, och listan tonar ut nertill så att man ser att den fortsätter
+// butiken (u5): erbjudandet först medan det gäller, Allt i fyren «Bäst värde» (G3), och listan tonar ut nertill så att man ser att den fortsätter
 M.shop = (c, d) => {
   const r = modal(c, 244, 340, L(['Shop', 'Butik']), G.close);
   let y = r.y;
   if (d.pitch || passPitch()) y += para(c, d.pitch || L(['A week at the lamp! The master\'s pass opens every island for good.', 'En vecka vid lampan! Fyrmästarens pass öppnar alla öar för gott.']), r.x + 2, y, r.w - 4, { color: PAL.red2, align: 'c' }) * LINE + 4;
   const order = shopOrder().filter(synligIButik), offK = offerLeft() > 0 ? offerKey() : null;
   const rader = (k) => wrap(L(PTEXT[k].what), r.w - 48).length;
-  const hojd = (k) => 18 + rader(k) * LINE + (k === offK && !owns(k) ? 12 : 0) + 30;
+  const hojd = (k) => 18 + rader(k) * LINE + 30;
   const y0 = y, listH = r.y + r.h - 50 - y0, hs = order.map((k) => hojd(k) + 6);
   if (d.mark && !d.rullad) { d.rullad = 1; const i = order.indexOf(d.mark); scrollTo('shop', hs.slice(0, Math.max(0, i)).reduce((a, b) => a + b, 0)); }
   const total = hs.reduce((a, b) => a + b, 0) + 16;
@@ -614,8 +624,7 @@ M.shop = (c, d) => {
     if (badge && !own) { const bs = L(badge), bw = textW(bs) + 6; rect(c, r.x + r.w - bw - 6, y + 3, bw + 2, 11, PAL.ink0); rect(c, r.x + r.w - bw - 5, y + 4, bw, 9, k === 'allt' ? PAL.red1 : PAL.grn1); text(c, bs, r.x + r.w - bw - 2, y + 5, { color: k === 'allt' ? PAL.paper : PAL.ink0 }); }
     else if (PRODUCTS[k].nytt && !own) nyMarke(c, r.x + r.w - 30, y + 4);
     text(c, fit(productName(k), r.w - 48 - (badge ? textW(L(badge)) + 10 : 0)), r.x + 40, y + 6, { color: PAL.lamp });
-    const n = para(c, L(PTEXT[k].what), r.x + 40, y + 18, r.w - 48, { color: PAL.paper });
-    if (offer) text(c, L(['Offer: {0} left', 'Erbjudande: {0} kvar'], tStr(offerLeft())), r.x + 40, y + 18 + n * LINE + 1, { color: PAL.red0 });
+    para(c, L(PTEXT[k].what), r.x + 40, y + 18, r.w - 48, { color: PAL.paper });
     button(c, r.x + 40, y + h - 26, r.w - 48, 22, own ? L(['✓ Unlocked', '✓ Upplåst']) : priceText(k), () => doBuy(k), { kind: own ? 'night' : 'red', disabled: own, onDisabled: () => {} });
     y += h + 6;
   }
@@ -625,7 +634,7 @@ M.shop = (c, d) => {
   para(c, L(['One-time purchases. No ads, no tracking. Every island can be opened with stars, without paying.', 'Engångsköp. Inga annonser, ingen spårning. Alla öar går att öppna med stjärnor, utan att betala.']), r.x + 2, r.y + r.h - 46, r.w - 4, { color: PAL.ink3, align: 'c' });
   button(c, r.x + 30, r.y + r.h - 22, r.w - 60, 20, L(['Restore purchases', 'Återställ köp']), async () => restoreSay(await restore()), { kind: 'paper', icon: 'restore' });
 };
-// erbjudandet, spelets egen ruta i 72 timmar (p2: Lotsen bara medan Dimskär är låst, annars nästa låsta ö)
+// erbjudandet, spelets egen ruta en gång, utan nedräkning (p2: Lotsen bara medan Dimskär är låst, annars nästa låsta ö)
 M.offer = (c, d) => {
   const k = d.k || offerKey();
   const r = modal(c, 222, 206, productName(k), G.close);
@@ -643,7 +652,7 @@ M.offer = (c, d) => {
   else if (k === 'stormnatten' || k === 'valfjarden') { /* scenen räcker */ }
   else kopBild(c, k, r.x + r.w / 2 - 20, r.y + 2);
   para(c, L(OFFER_TEXT[k] || PTEXT[k].what), r.x + 2, r.y + 52, r.w - 4, { color: PAL.ink1, align: 'c' });
-  text(c, L(['Offer ends in {0}', 'Erbjudandet slutar om {0}'], tStr(offerLeft())), r.x + r.w / 2, r.y + r.h - 46, { align: 'c', color: PAL.red2 });
+  text(c, L(['Always in the shop, same price', 'Finns alltid i butiken, samma pris']), r.x + r.w / 2, r.y + r.h - 46, { align: 'c', color: PAL.ink3 });
   button(c, r.x + 10, r.y + r.h - 32, r.w - 20, 26, priceText(k), () => doBuy(k), { kind: 'red' });
 };
 
