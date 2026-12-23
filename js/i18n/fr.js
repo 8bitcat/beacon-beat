@@ -195,7 +195,7 @@ export default {
   "a storm shield": "un pare-tempête",
   " and ": " et ",
   "Come back tomorrow!": "Reviens demain !",
-  "Lighthouse Master's Pass": "Pass du maître du phare",
+  "Lighthouse Master's Pass": "Pass maître du phare",
   "Every island now and every new island later, and double cargo for the harbour.": "Toutes les îles maintenant et chaque nouvelle île à venir, et double cargaison pour le port.",
   "Open Storm Night now: six dark synth songs with thunder and black waves.": "Ouvre la Nuit de tempête : six chansons synthé sombres avec tonnerre et vagues noires.",
   "Pilot's Starter Pack": "Pack de départ du pilote",

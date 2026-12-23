@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { startServer } from './serve.mjs';
 import fs from 'fs';
 const lang = process.argv[2] || 'sv', extra = process.argv[3] || '';
-const PORT0 = 8900 + Math.floor(Math.random() * 80); const srv = await startServer(PORT0);
+const PORT0 = 9400 + Math.floor(Math.random() * 400); const srv = await startServer(PORT0);
 fs.mkdirSync('shots', { recursive: true });
 const b = await chromium.launch();
 const pg = await b.newPage({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 3, hasTouch: true });

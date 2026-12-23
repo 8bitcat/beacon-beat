@@ -109,7 +109,7 @@ export function drawHome(c) {
   if (ev) ikon(xh, 'whale', () => G.show('event'), { kind: 'sea', dot: !eventKlartIdag() && dayShips() === 0 });
   else ikon(xh, 'harbor', () => G.show('harbor'), { dot: canBuild() });
   ikon(xg, 'gift', () => G.show('gift'), { dot: giftReady(), on: giftReady() });
-  const [, h1] = etikett(L(['Streak', 'Svit']), xs + 11, V.cx + 2, xs + 11 + 21);
+  const [, h1] = etikett(L(['Streak', 'Svit']), xs + 11, V.cx + 2, xs + 11 + 26);
   etikett(L(['Menu', 'Meny']), xm + 11, h1 + 4, logoV);
   const [v4] = etikett(L(['Gift', 'Gåva']), xg + 11, xg + 11 - 21, V.cx + V.cw - 2);
   etikett(ev ? L(['Aurora', 'Norrsken']) : L(['Harbour', 'Hamn']), xh + 11, logoH, v4 - 4);
@@ -132,7 +132,7 @@ export function drawHome(c) {
   // ön och låtarna runt den
   const ax = mx + 8, ay = my + 28, aw = mw - 16, ah = mh - 40;
   // sjökortets små tecken: vågor och djupsiffror i sepia
-  for (let i = 0; i < 16; i++) { const h = hash('djup' + ii + ',' + i), X = ax + 6 + h % (aw - 24), Y = ay + 14 + (h >>> 9) % (ah - 34); if (Y < my + 38 || Math.abs(X - ax - aw / 2) < 70 && Math.abs(Y - ay - ah / 2) < 66) continue; if (i % 3) for (let q = 0; q < 9; q++) rect(c, X + q, Y + (q % 4 < 2 ? 0 : 1), 1, 1, PAL.paper3); else text(c, String(4 + h % 37), X, Y, { color: PAL.paper2 }); }
+  for (let i = 0; i < 16; i++) { const h = hash('djup' + ii + ',' + i), X = ax + 6 + h % (aw - 24), Y = ay + 14 + (h >>> 9) % (ah - 34); if (Y < my + 38 || (X > kx - 34 && Y > ky - 40) || (X < ax + 40 && Y > ky - 24) || Math.abs(X - ax - aw / 2) < 70 && Math.abs(Y - ay - ah / 2) < 66) continue; if (i % 3) for (let q = 0; q < 9; q++) rect(c, X + q, Y + (q % 4 < 2 ? 0 : 1), 1, 1, PAL.paper3); else text(c, String(4 + h % 37), X, Y, { color: PAL.paper2 }); }
   islandShape(c, ii, ax + aw / 2, ay + ah / 2 + 6, aw * 0.26, ah * 0.2, open);
   if (ii === 1 && open) fog(c, ax, ay + ah * 0.2, aw, ah * 0.6, t, 0.12);
   if (ii === 4) sett('o_sal');

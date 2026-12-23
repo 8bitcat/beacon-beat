@@ -94,6 +94,7 @@ export function button(c, x, y, w, h, label, fn, o = {}) {
   if (!k) { if (knappar.size > 200) knappar.clear(); k = malaKnapp(w, h, kind); knappar.set(nyckel, k); }
   rect(c, x + 2, y + h - 1, w - 4, 2, 'rgba(4,10,18,0.55)');
   c.drawImage(k, x, y + dy);
+  if (o.icon && label && textW(label) > w - 24) o = { ...o, icon: null };   // hellre hela ordet än ikonen (pt «Compartilhar»)
   if (label) label = fit(label, w - 6 - (o.icon ? 18 : 0));
   const tw = textW(label) + (o.icon ? (label ? 18 : 16) : 0), tx = x + Math.round((w - tw) / 2), ty = y + Math.round((h - 9) / 2) + dy - (K.stripe && h >= 20 ? 2 : 0);
   if (o.icon) icon(c, o.icon, tx, y + Math.round((h - 16) / 2) + dy - (K.stripe && h >= 20 ? 2 : 0));

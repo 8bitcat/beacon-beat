@@ -13,12 +13,11 @@ const stor = (k, Z, storlek, bg) => { ut.width = ut.height = storlek; const g = 
 function scen(S, rep) {
   const [k, c] = ny(S, S), hz = Math.round(S * 0.5);
   himmel(c, S, 0, hz + 2, 3, 0.5, 'natt'); havet(c, S, hz, S, 1.2, 0.25, 'natt');
-  const h = 42, x = S - 38, y = 3;   // tornets mitt och överkant
-  c.drawImage(torn(h, 84), x - TX, y);
-  const ly = y + TT - 9;
-  c.fillStyle = '#fffbe0'; for (const [a, b] of [[-7, 4], [-2, 4], [3, 4]]) c.fillRect(x + a, ly - 5, b, 5), c.fillRect(x + a, ly + 1, b, 6);
-  beam(c, x - 6, ly, 14, 58, 34, 2.2); beam(c, x - 6, ly, 14, 58, 22, 1.6);
-  glow(c, x, ly, 26, PAL.lamp, 2.4); glow(c, x, ly, 13, PAL.lamp0, 2);
+  const h = 42, x = S - 42, y = 3;   // tornets mitt och överkant
+  const ly = y + TT - 9; glow(c, x, ly, 30, PAL.lamp, 2.6);
+  c.drawImage(torn(h, 110), x - TX, y);
+  for (const [a, b] of [[-7, 4], [-2, 4], [3, 4]]) { c.fillStyle = '#ffe27a'; c.fillRect(x + a, ly - 5, b, 5); c.fillRect(x + a, ly + 1, b, 6); c.fillStyle = '#fffbe0'; c.fillRect(x + a, ly - 3, b, 3); c.fillRect(x + a, ly + 1, b, 3); }
+  beam(c, x - 9, ly, 12, 58, 34, 1.9); beam(c, x - 9, ly, 12, 58, 20, 0.9);
   c.drawImage(sprite('skepp', 0), 4, 39);
   c.fillStyle = '#ffffff'; for (const [a, b, w] of [[3, 73, 9], [15, 74, 14], [33, 73, 8]]) c.fillRect(a, b, w, 1);
   if (rep) { const r = S - 16; c.drawImage(repduk(S), 0, r - 4); for (const q of [17, 52, 87]) c.drawImage(sprite('ton'), q - 13, r - 13); }
@@ -44,19 +43,36 @@ function plat(farg) {
 const mitt = (b, q, x = 32, y = 32) => b.lagg(q, Math.round(x - q.w / 2), Math.round(y - q.h / 2));
 const inne = (x, y) => (x - 31.5) ** 2 + (y - 31.5) ** 2 < 22.6 ** 2;
 const vatten = (b, y0, k = T.hav) => { for (let y = y0; y < 64; y++) for (let x = 0; x < 64; x++) if (inne(x, y)) { const v = Math.round(Math.sin(x * 0.42 + Math.floor((y - y0) / 5) * 2) * 1.2), r = (y - y0 + v + 50) % 5; if (y > y0 + 1 || y - y0 + v > 0) b.p(x, y, k[r === 0 ? 4 : r === 1 ? 3 : y > y0 + 12 ? 1 : 2]); } return b; };
+// kronan och guldlampan i plåtens egen storlek (medaljerna i spelet är för små att förstora)
+function storKrona() {
+  const b = new Bild(36, 30), L = T.lampa;
+  b.poly([[3, 23], [2, 8], [10, 15], [18, 3], [26, 15], [34, 8], [33, 23]], (x, y) => { const v = x / 36 * 2.4 + (y - 6) / 30 + (by(x, y) - 0.5) * 0.35; return L[v < 0.7 ? 4 : v < 1.35 ? 3 : v < 2.2 ? 2 : 1]; });
+  b.r(3, 22, 30, 5, L[2]).r(3, 22, 30, 1, L[4]).r(3, 26, 30, 1, L[1]).r(27, 23, 6, 3, L[1]);
+  for (const [x, y] of [[2.5, 7], [18, 3.5], [33.5, 7]]) b.ell(x, y, 2.4, 2.4, L, { lo: 1 });
+  for (const [x, k] of [[9, T.hav], [18, T.rod], [27, T.gron]]) b.ell(x, 24.5, 2.2, 2, k, { lo: 1 });
+  b.ell(18, 15, 2.6, 3.4, T.rod, { lo: 1 }); return b.kontur(0.8);
+}
+function storLampa() {
+  const b = new Bild(30, 38), M = T.massing, L = T.lampa;
+  b.ell(15, 5, 3.6, 3.6, M); b.ell(15, 5, 1.6, 1.6, [T.natt[2], T.natt[2]]);
+  b.ell(15, 14, 10, 7, M, { mask: (x, y) => y < 12 }); b.cyl(4, 11, 22, 3, M);
+  for (let y = 14; y < 29; y++) for (let x = 6; x < 24; x++) { const d = Math.hypot((x + 0.5 - 15) / 9, (y + 0.5 - 22) / 8) + (by(x, y) - 0.5) * 0.25; b.p(x, y, d < 0.38 ? 0xffffff : d < 0.66 ? L[4] : d < 0.95 ? L[3] : L[2]); }
+  for (const x of [5, 11, 18, 24]) b.r(x, 14, 1, 15, x < 12 ? M[3] : M[1]);
+  b.cyl(4, 29, 22, 3, M).cyl(2, 32, 26, 4, M); b.r(4, 29, 22, 1, M[4]).r(2, 32, 26, 1, M[4]).r(2, 35, 26, 1, M[0]); return b.kontur(0.8);
+}
 const GC = {
   forsta_lat: [T.lampa, (b) => { for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; for (let r = 11; r < 21; r++) if (r % 3) b.p(31.5 + Math.cos(a) * r, 21 + Math.sin(a) * r, T.lampa[r < 15 ? 3 : 2]), 0; } for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (!inne(x, y) && (x - 31.5) ** 2 + (y - 31.5) ** 2 < 23.6 ** 2) b.p(x, y, T.kol[1]); vatten(b, 45); mitt(b, bild('fyren'), 32, 32); mitt(b, bild('klippa'), 32, 52); }],
   sillholmen: [T.gron, (b) => { vatten(b, 41); mitt(b, bild('skepp', 0), 32, 31); }],
   dimskar: [T.gra, (b) => { vatten(b, 41, T.gra); mitt(b, bild('skepp', 1), 32, 31); for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (inne(x, y)) for (const [m, h, s] of [[21, 3, 0], [39, 4, 2], [47, 4, 4]]) { const d = Math.abs(y - m - Math.sin(x * 0.2 + s) * 1.6) / h; if (d < 1 && by(x, y) > d * 0.8 + 0.1) b.p(x, y, d < 0.45 ? T.sno[3] : T.sno[2]); } }],
   stormnatten: [T.lila, (b) => mitt(b, dubbel('i_daily'), 32, 32)],
   valfjarden: [T.hav, (b) => { for (let x = 0; x < 64; x++) for (let k = 0; k < 13; k++) { const y = Math.round(19 + Math.sin(x * 0.17) * 4 + k); if (inne(x, y) && by(x, y) < 1.05 - k / 13) b.p(x, y, k < 4 ? T.gron[4] : k < 8 ? T.gron[3] : T.lila[2]); } vatten(b, 46); mitt(b, dubbel('d_val'), 32, 36); }],
-  tre_stjarnor: [T.lampa, (b) => { mitt(b, bild('i_star'), 19, 38); mitt(b, bild('i_star'), 45, 38); mitt(b, dubbel('i_star'), 32, 28); }],
+  tre_stjarnor: [T.lampa, (b) => { mitt(b, dubbel('i_star'), 32, 25); mitt(b, bild('i_star'), 21, 43); mitt(b, bild('i_star'), 43, 43); }],
   lampglas: [T.rod, (b) => { [T.lampa, T.rod, T.gron, T.hav, T.lila, T.vit].forEach((k, i) => { const a = i / 6 * 6.283 - 1.571, x = 32 + Math.cos(a) * 16, y = 32 + Math.sin(a) * 16; b.ell(x, y, 6, 6, T.massing); b.ell(x, y, 4.6, 4.6, [k[1], k[2], k[3], k[4], 0xffffff]); }); mitt(b, bild('i_lamp'), 32, 32); }],
   djur: [T.sand, (b) => { mitt(b, bild('d_mas'), 22, 22); mitt(b, bild('d_katt'), 43, 22); mitt(b, bild('d_lunne'), 22, 43); mitt(b, bild('d_sal'), 43, 43); }],
   svit7: [T.lampa, (b) => mitt(b, dubbel('i_flame'), 32, 32)],
   hamnen: [T.tra, (b) => { vatten(b, 45); mitt(b, dubbel('i_harbor'), 32, 32); }],
-  krona: [T.lampa, (b) => mitt(b, dubbel('krona'), 32, 32)],
-  guldlampa: [T.massing, (b) => mitt(b, dubbel('guldlampa'), 32, 32)],
+  krona: [T.lampa, (b) => mitt(b, storKrona(), 32, 32)],
+  guldlampa: [T.massing, (b) => mitt(b, storLampa(), 32, 32)],
 };
 const gc = (namn) => { const [f, rita] = GC[namn], b = plat(f); rita(b); return stor(b.duk(), 16, 1024); };
 window.__ut = { ikon, splash, gc, namn: Object.keys(GC) };
