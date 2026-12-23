@@ -1,4 +1,4 @@
-# Beacon Beat – överlämning (18 dec 2026, 09:40)
+# Beacon Beat – överlämning (23 dec 2026)
 
 Den här filen är för nästa session som tar över spelet. Den beskriver läget och hur man gör de vanliga sakerna.
 
@@ -6,38 +6,36 @@ Den här filen är för nästa session som tar över spelet. Den beskriver läge
 
 | | |
 |---|---|
-| App | Beacon Beat, `io.eightbitcat.beaconbeat`, App Store-id 6846888541 (8bitcat). Nytt namn i 1.3: «Music Game: Rhythm & Beat Tap» / «Lighthouse songs in a storm» |
+| App | Beacon Beat, `io.eightbitcat.beaconbeat`, App Store-id 6846888541 (8bitcat). I App Store «Music Game: Rhythm & Beat Tap» / «Lighthouse songs in a storm» |
 | Repo | `C:\GamesProjects\beacon-beat` (junction `D:\GamesProjects\beacon-beat`), GitHub `8bitcat/beacon-beat` (main = GitHub Pages: webben + självuppdateringarna) |
-| Ute i App Store | **1.2 (bygge 5)** + självuppdatering **1.3.2** (18 dec: Sälskären i 1.3.1, sedan tyst vid träff och texterna ovanför tummen) |
-| Hos Apple | **1.3 (bygge 6)**, inskick `f8785e4c-ef6e-4228-a6af-b37b8760a614`, WAITING_FOR_REVIEW, AFTER_APPROVAL. Med i inskicket: köpen `allt` ($19.99) och `glaspaket` ($0.99), Game Center-prestationerna krona och guldlampa, skärmbilder på 15 språk. Carl har bygget installerat i TestFlight |
+| Ute i App Store | **1.3 (bygge 6)**, godkänd, + självuppdatering **1.3.3** (23 dec: all grafik omritad) |
+| Hos Apple | **1.4** (omritningen: ny appikon och nya skärmbilder på 15 språk), se BESLUT.md för bygge och inskicks-id |
 | Server | `beaconbeat.8bitcat.io` (Cloudflare Worker + Durable Object, version 0203c893): kompisar, dagens storm, veckans storm, push. `bash tools/server-deploy.sh`, test `node server/test.mjs` (58 OK) |
-| Pågår | **Inget.** Inga bakgrundsskal, inga vakter, inga köjobb. GPU-jobbet job-000232 är klart |
 
-## Klart 18 dec
+## Omritningen 23 dec
 
-- Apprapportens **34 av 34** förslag är byggda (`kontrolltorn/app/rapporter/beacon-beat/`, framsteg 34/34).
-- Självuppdatering 1.2.1 (31 förslag) och 1.3.1 (Sälskären, s7) är ute.
-  - Sälskären har fem låtar s5_*, alla godkända i TAKTKOLL.
-  - Ön öppnas med 42 ★ eller Fyrmästarens pass.
-  - Texterna finns på 15 språk.
-- 1.3 byggd (job-000229) och inskickad. NAMNVAL är genomfört. Likhetskollen gav högst 29 %.
+- Före och efter: https://kingensdator.taildec823.ts.net/rapport/beacon-beat-omritning/
+- All grafik ritas i kod. `js/form.js` är ritverktyget, `js/figurer.js` figurerna, `js/ikoner.js` ikonerna och `js/scen.js`
+  himmel, hav, öar, hamn, fyr och däck. En bildpunkt är lika stor överallt: förstora aldrig en sprite.
+- Granska: `node tools/omritning-bilder.mjs efter` (46 vyer), `node tools/matt.mjs` (andra skärmmått och tid per bild).
+- Appikon: `node tools/ikon.mjs`. Game Center: `node tools/gamecenter-bilder.mjs`. Båda ritas i `tools/ikon.html`.
+- **Bilderna i App Store byts med 1.4 (inskickad 23 dec).** Siffrorna för visningar och hämtningar före och efter det datum
+  då 1.4 går ut går inte att jämföra rakt av.
 
 ## Väntar på
 
-1. **Apple: granskningen av 1.3.** Tornet väcker när läget ändras. När 1.3 är READY_FOR_SALE:
-   - Kolla med `node asc/asc-app.mjs inskick`.
-   - Starta produktsidetestet «Whale Fjord first» med `asc/asc-ppo.mjs`, minst 14 dagar. Det fick 409 när det låg i
-     samma inskick som versionen, och App Store-läget säger att det ska startas efter 1.3.
-   - Kolla i appen att köpen `allt`/`glaspaket` syns i butiken. De har `vantaPris` och syns först när App Store
-     ger ett pris.
-   - Ändra inte priset på `allt` ($19.99). Ett köp som är ute ändras bara med Carls ja.
-2. **Avslås 1.3:** läs avslaget, rätta, bygg 1.3 bygge 7 via byggkön och skicka in igen (se «Bygga och skicka in»).
+1. **Apple: granskningen av 1.4.** Tornet väcker när läget ändras. När 1.4 är READY_FOR_SALE:
+   - **Byt Game Center-bilderna** (de nya ligger i `app/store/gamecenter/`) i ett eget inskick. De togs inte med i 1.4 för
+     timkvotens skull. Läs `node asc/asc-app.mjs kvot --minst 1500` först.
+   - **Produktsidetestet «Whale Fjord first»:** varianten i App Store Connect har de gamla bilderna. Ladda upp de nya
+     (`app/store/ppo/en` och `sv`) med `asc/asc-ppo.mjs` innan det startas, minst 14 dagar.
+2. **Avslås 1.4:** läs avslaget, rätta, bygg nästa bygge via byggkön och kör `bash tools/skicka-14.sh` igen.
+3. **App Store-händelsen Norrskensveckan** (till 6 jan) har kvar sina gamla bilder. Rita om dem i `tools/event-bilder.mjs`
+   innan nästa händelse.
 
 ## Öppna frågor
 
 - Inga till Carl just nu.
-- Förslag till en egen session: andra låsverktyg kan hänga sig i jobbkön på samma sätt som `santa_las.py` gjorde, se
-  «Fällor». Det gäller `santa_kor.py` acquire och `santa-rost*/las.py`.
 
 ## Bevis
 
@@ -47,11 +45,11 @@ Den här filen är för nästa session som tar över spelet. Den beskriver läge
   - `shots/131/{sv,de,ar}/`: Sälskären.
   - `app/store/`: butiksbilderna.
 - Taktkollen: `ai-ljud/bb_takt.py spel s5_…` → TAKTKOLL: GODKÄND. Loggar i `ai-ljud/ut-bb-musik-s5_*.log`.
-- Pages: `https://8bitcat.github.io/beacon-beat/version.json` visar 1.3.1.
+- Pages: `https://8bitcat.github.io/beacon-beat/version.json` visar 1.3.3.
 
 ## Kodlinjerna
 
-- **main** = 1.3-koden (VERSION 1.3.1). 1.3-bygget har samma app-skal som 1.2, eftersom inget har ändrats i
+- **main** = 1.3-koden (VERSION 1.3.3). 1.3-bygget har samma app-skal som 1.2, eftersom inget har ändrats i
   `app/` sedan 5c97e93.
 - Därför når `node tools/slapp.mjs 1.3.x "titel"` från main både 1.2- och 1.3-appen.
 - `slapp` pushar till Pages. Det kräver gh på 8bitcat (`gh auth switch -u 8bitcat`, och sedan tillbaka till

@@ -26,7 +26,7 @@ const PIXELCITY = '6818844405';
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : d; };
 const BUNDLE = opt('bundle', 'io.eightbitcat.beaconbeat');
-const cmd = args.find((a) => !a.startsWith('--') && a !== opt('bundle', '') && a !== opt('sprak', '') && a !== opt('version', '')) || 'koll';
+const cmd = args.find((a) => !a.startsWith('--') && a !== opt('bundle', '') && a !== opt('sprak', '') && a !== opt('version', '') && a !== opt('minst', '')) || 'koll';
 
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
@@ -193,13 +193,7 @@ async function laddaUppBild(setId, fil) {
     if (!u.ok) throw new Error(`uppladdningen av ${fileName}: ${u.status} ${await u.text()}`);
   }
   await call('PATCH', `/v1/appScreenshots/${r.data.id}`, { data: { type: 'appScreenshots', id: r.data.id, attributes: { uploaded: true, sourceFileChecksum: crypto.createHash('md5').update(buf).digest('hex') } } });
-  for (let i = 0; i < 30; i++) {
-    await new Promise((res) => setTimeout(res, 3000));
-    const st = (await call('GET', `/v1/appScreenshots/${r.data.id}`)).data.attributes.assetDeliveryState;
-    if (st?.state === 'COMPLETE') return 'COMPLETE';
-    if (st?.state === 'FAILED') return `FAILED ${JSON.stringify(st.errors)}`;
-  }
-  return 'väntar fortfarande';
+  return 'uppladdad';   // Apples bearbetning kollas för hela satsen på en gång (färre anrop på timkvoten)
 }
 async function bilder() {
   const app = await appen(), v = await versionAv(app);
@@ -228,7 +222,10 @@ async function bilderFor(sv, mapp) {
     if (gamla.length && !args.includes('--om')) { console.log(`- ${B.typ}: ${gamla.length} bilder finns redan (--om byter ut dem)`); continue; }
     for (const g of gamla) await call('DELETE', `/v1/appScreenshots/${g.id}`);
     for (const f of filer) console.log(`  ${B.typ} ${f}: ${await laddaUppBild(set.id, path.join(mapp, f))}`);
-    console.log(`✓ ${B.typ}: ${filer.length} bilder`);
+    let st = [];
+    for (let i = 0; i < 20; i++) { await new Promise((res) => setTimeout(res, 5000)); st = (await alla(`/v1/appScreenshotSets/${set.id}/appScreenshots`)).map((x) => x.attributes.assetDeliveryState?.state); if (st.length === filer.length && st.every((x) => x === 'COMPLETE') || st.includes('FAILED')) break; }
+    if (st.length !== filer.length || !st.every((x) => x === 'COMPLETE')) throw new Error(`${B.typ}: bilderna blev ${st.join(' ')}`);
+    console.log(`✓ ${B.typ}: ${filer.length} bilder COMPLETE`);
   }
 }
 
@@ -321,7 +318,7 @@ async function skicka() {
   }
   // 3c. produktsidetest (PPO, 1.2: asc/asc-ppo.mjs) som väntar på granskning: samma inskick. Ett fel stoppar inte versionen.
   const iPpo = new Set(items.map((i) => i.relationships?.appStoreVersionExperimentV2?.data?.id).filter(Boolean));
-  for (const ex of await tyst404(alla(`/v1/apps/${app.id}/appStoreVersionExperimentsV2?limit=50`)) || []) {
+  if (!args.includes('--utan-ppo')) for (const ex of await tyst404(alla(`/v1/apps/${app.id}/appStoreVersionExperimentsV2?limit=50`)) || []) {
     if (!['PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'REJECTED'].includes(ex.attributes.state) || iPpo.has(ex.id)) continue;
     try { await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', rs.id), appStoreVersionExperimentV2: rel('appStoreVersionExperiments', ex.id) } } }); console.log(`✓ produktsidetest med i inskicket: ${ex.attributes.name}`); }
     catch (e) { console.log(`! produktsidetestet ${ex.attributes.name} kom inte med (${e.message.replace(/\s+/g, ' ').slice(0, 200)})`); }
@@ -419,6 +416,13 @@ async function inskick() {
   }
 }
 
-const K = { inskick, push, film, koll, info, version, bilder, granskning, pris, bygge, skicka, slapp, autoslapp, nyversion, bytversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Klart för inskick (kräver Carls ja): node asc/asc-app.mjs skicka'); } };
+// hur många anrop som är kvar av nyckelns timkvot (delas av alla spel); slutkod 3 om färre än --minst
+async function kvot() {
+  await kvotVanta();
+  const r = await fetch(API + '/v1/apps?limit=1', { headers: { Authorization: `Bearer ${jwt()}` } });
+  const h = r.headers.get('x-rate-limit') || '', kvar = r.status === 429 ? 0 : +(h.match(/user-hour-rem:(\d+)/)?.[1] ?? 0);
+  console.log(`kvot kvar: ${kvar} (${h || r.status})`); if (kvar < +opt('minst', '0')) process.exitCode = 3;
+}
+const K = { kvot, inskick, push, film, koll, info, version, bilder, granskning, pris, bygge, skicka, slapp, autoslapp, nyversion, bytversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Klart för inskick (kräver Carls ja): node asc/asc-app.mjs skicka'); } };
 if (!K[cmd]) { console.log('okänt kommando', cmd); process.exit(1); }
 await K[cmd]();
