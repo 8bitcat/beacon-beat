@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startServer } from './serve.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = 9100 + Math.floor(Math.random() * 300);
+const PORT = 20000 + Math.floor(Math.random() * 9000);
 const PPO = process.argv.includes('--ppo'), ARG = process.argv.filter((a) => a !== '--ppo');
 const IAP = ARG[2] === 'iap';
 const SPRAK = IAP ? ['en'] : ARG[2] ? [ARG[2]] : ['en', 'sv'];

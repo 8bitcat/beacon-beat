@@ -15,18 +15,12 @@ Lighthouse songs in a storm
 
 **What's New** (max 4000, visas från 1.1)
 ```
-Den stora stormuppdateringen!
-• En lugnare första låt: Grim pratar medan du spelar, och en hand visar var du ska trycka.
-• Större bojar och rep, och skepp som syns, med tända lanternor.
-• Lätt, Normal och Fyrmästare på varje låt, med egna stjärnor.
-• Kronor för full combo och guldlampor för alla perfekta.
-• Snabbstorm (30 s) och övning i 75 % tempo.
-• Veckans storm: en veckoliga med dina kompisar.
-• Riktiga blixtar, mistlurar, norrsken och valar på öarna.
-• Grim berättar om varje ö du klarar.
-• Båtar kommer in med last till hamnen medan du är borta.
-• Nytt: Allt i fyren och Lampglaspaketet.
-• Spela på 15 språk.
+Helt ny grafik!
+• Varje ö, skepp, våg och moln är omritat i skarp pixelgrafik.
+• Varje ö har egen himmel, eget hav och eget väder, från grön dimma till röd solnedgång.
+• Hamnen växer till en målad by när du bygger.
+• Nya knappar, ikoner och appikon.
+• Allt du har samlat finns kvar.
 ```
 
 **Promotional Text** (max 170)

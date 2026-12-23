@@ -226,7 +226,7 @@ export default {
   "The lamp room": "Lamperommet",
   "Lamp glass {0}/{1}": "Lampeglass {0}/{1}",
   "Complete!": "Komplett!",
-  "All six: northern lights + {0} cargo": "Alle seks: nordlys + {0} last",
+  "All six: aurora + {0} cargo": "Alle seks: nordlys + {0} last",
   "The lamp now shines with {0}.": "Lampen lyser nå med {0}.",
   "Collect all six glasses, or get the Northern Lights Lamp in the shop.": "Samle alle seks glassene, eller hent Nordlyslampen i butikken.",
   "Friends at the lighthouse {0}/{1}": "Dyrene ved fyret {0}/{1}",

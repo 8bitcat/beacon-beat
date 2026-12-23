@@ -226,7 +226,7 @@ export default {
   "The lamp room": "La lanterna",
   "Lamp glass {0}/{1}": "Vetri lampada {0}/{1}",
   "Complete!": "Completo!",
-  "All six: northern lights + {0} cargo": "Tutti e sei: aurora + {0} di carico",
+  "All six: aurora + {0} cargo": "Tutti e sei: aurora + {0} di carico",
   "The lamp now shines with {0}.": "Nuova luce nella lampada: {0}.",
   "Collect all six glasses, or get the Northern Lights Lamp in the shop.": "Raccogli tutti e sei i vetri, o prendi la Lampada aurora boreale nel negozio.",
   "Friends at the lighthouse {0}/{1}": "Amici del faro {0}/{1}",

@@ -232,7 +232,7 @@ export default {
   "The lamp room": "Fener odası",
   "Lamp glass {0}/{1}": "Lamba camı {0}/{1}",
   "Complete!": "Tamamlandı!",
-  "All six: northern lights + {0} cargo": "Altısı da: kuzey ışığı + {0} yük",
+  "All six: aurora + {0} cargo": "Altısı da: kuzey ışığı + {0} yük",
   "The lamp now shines with {0}.": "Lamba artık şununla parlıyor: {0}.",
   "Collect all six glasses, or get the Northern Lights Lamp in the shop.": "Altı camın hepsini topla ya da mağazadan Kuzey Işıkları Lambası'nı al.",
   "Friends at the lighthouse {0}/{1}": "Fener dostları {0}/{1}",

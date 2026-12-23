@@ -1130,7 +1130,7 @@
   "ctx": "screens.js:453 text(c, samlingKlar() ? L("
  },
  {
-  "k": "All six: northern lights + {0} cargo",
+  "k": "All six: aurora + {0} cargo",
   "sv": "Alla sex: norrsken + {0} last",
   "ctx": "screens.js:453 text(c, samlingKlar() ? L(['Complete!', 'Komplett!']) : L("
  },

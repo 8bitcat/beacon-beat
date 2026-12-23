@@ -226,7 +226,7 @@ export default {
   "The lamp room": "Phòng đèn",
   "Lamp glass {0}/{1}": "Kính đèn {0}/{1}",
   "Complete!": "Hoàn tất!",
-  "All six: northern lights + {0} cargo": "Đủ sáu: cực quang + {0} hàng",
+  "All six: aurora + {0} cargo": "Đủ sáu: cực quang + {0} hàng",
   "The lamp now shines with {0}.": "Đèn giờ chiếu qua {0}.",
   "Collect all six glasses, or get the Northern Lights Lamp in the shop.": "Thu đủ sáu kính, hoặc mua Đèn Cực Quang trong cửa hàng.",
   "Friends at the lighthouse {0}/{1}": "Bạn thú ở hải đăng {0}/{1}",

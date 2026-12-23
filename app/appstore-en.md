@@ -15,18 +15,12 @@ Lighthouse songs in a storm
 
 **What's New** (max 4000, shown from 1.1)
 ```
-The big storm update!
-• A calmer first song: Grim talks while you play, and a hand shows where to tap.
-• Bigger buoys and rope, and ships you can actually see, with lanterns.
-• Easy, Normal and Lighthouse Master on every song, each with its own stars.
-• Crowns for full combo and gold lamps for all perfect.
-• Quick storm (30 s) and practice at 75 % speed.
-• This week's storm: a weekly league with your friends.
-• Real lightning, fog horns, northern lights and whales on each island.
-• Grim tells the story of every island you finish.
-• Boats bring cargo to the harbour while you're away.
-• New: Everything in the Lighthouse, and the Lamp Glass Pack.
-• Play in 15 languages.
+A brand new look!
+• Every island, ship, wave and cloud has been redrawn in crisp pixel art.
+• Each island has its own sky, sea and weather, from green mist to a red sunset.
+• The harbour grows into a painted village as you build it.
+• New buttons, icons and app icon.
+• Everything you've earned is still there.
 ```
 
 **Promotional Text** (max 170)

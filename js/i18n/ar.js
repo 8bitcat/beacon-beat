@@ -226,7 +226,7 @@ export default {
   "The lamp room": "غرفة المصباح",
   "Lamp glass {0}/{1}": "زجاج المصباح {0}/{1}",
   "Complete!": "اكتملت!",
-  "All six: northern lights + {0} cargo": "الستة: الشفق + {0} حمولة",
+  "All six: aurora + {0} cargo": "الستة: الشفق + {0} حمولة",
   "The lamp now shines with {0}.": "المصباح يضيء الآن عبر {0}.",
   "Collect all six glasses, or get the Northern Lights Lamp in the shop.": "اجمع الزجاجات الست، أو احصل على مصباح الشفق القطبي من المتجر.",
   "Friends at the lighthouse {0}/{1}": "رفاق المنارة {0}/{1}",

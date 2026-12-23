@@ -668,7 +668,7 @@ M.fyren = (c) => {
   let y = r.y;
   // lampglasen: samlingen
   text(c, L(['Lamp glass {0}/{1}', 'Lampglas {0}/{1}'], glasCount(), GLAS.length), r.x + 2, y, { color: PAL.red2 });
-  text(c, fit(samlingKlar() ? L(['Complete!', 'Komplett!']) : L(['All six: northern lights + {0} cargo', 'Alla sex: norrsken + {0} last'], SAMLING_LAST), r.w - 8 - textW(L(['Lamp glass {0}/{1}', 'Lampglas {0}/{1}'], glasCount(), GLAS.length))), r.x + r.w - 2, y, { align: 'r', color: samlingKlar() ? PAL.grn2 : PAL.ink3 });
+  text(c, fit(samlingKlar() ? L(['Complete!', 'Komplett!']) : L(['All six: aurora + {0} cargo', 'Alla sex: norrsken + {0} last'], SAMLING_LAST), r.w - 8 - textW(L(['Lamp glass {0}/{1}', 'Lampglas {0}/{1}'], glasCount(), GLAS.length))), r.x + r.w - 2, y, { align: 'r', color: samlingKlar() ? PAL.grn2 : PAL.ink3 });
   y += 14;
   const items = [...GLAS.map((g) => g.id), NORRSKEN.id], cw = Math.floor(r.w / 4);
   items.forEach((id, i) => {

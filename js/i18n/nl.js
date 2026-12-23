@@ -232,7 +232,7 @@ export default {
   "The lamp room": "De lampenkamer",
   "Lamp glass {0}/{1}": "Lampglas {0}/{1}",
   "Complete!": "Compleet!",
-  "All six: northern lights + {0} cargo": "Alle zes: noorderlicht + {0} vracht",
+  "All six: aurora + {0} cargo": "Alle zes: noorderlicht + {0} vracht",
   "The lamp now shines with {0}.": "De lamp schijnt nu met {0}.",
   "Collect all six glasses, or get the Northern Lights Lamp in the shop.": "Verzamel alle zes glazen, of haal de Noorderlichtlamp in de winkel.",
   "Friends at the lighthouse {0}/{1}": "Dieren bij de vuurtoren {0}/{1}",
