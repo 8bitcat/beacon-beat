@@ -1,6 +1,7 @@
 // Delningsbilden för dagens storm: fyren, stjärnorna och poängen.
 // I appen delas bilden med iOS delningsruta (Filesystem + Share) om de finns, annars med webbvyns navigator.share.
-import { PAL, spr, sky, sea, beam, glow } from './gfx.js';
+import { PAL, rect, spr, sky, sea, beam, glow } from './gfx.js';
+import { torn, TX, TT } from './scen.js';
 import { text } from './font.js';
 import { L } from './i18n.js';
 import { streakNow } from './state.js';
@@ -17,11 +18,12 @@ export function shareCanvas(r) {
   const c = k.getContext('2d'); c.imageSmoothingEnabled = false;
   const rec = r.rec || {};
   sky(c, 0, 110, 1.3, 0.8);
-  sea(c, 110, H, 1.3, 0.8);
-  beam(c, 170, 72, 40, 96, 30, 1.1);
-  spr(c, 'fyren', 160, 60);
-  glow(c, 168, 66, 16, PAL.lamp, 1.6);
-  spr(c, 'skepp', 30, 100);
+  sea(c, 110, H + 4, 1.3, 0.8);
+  beam(c, 176, 78, 48, 112, 34, 1.4);
+  c.drawImage(torn(80, 70), 176 - TX, 86 - TT);
+  rect(c, 170, 72, 12, 12, PAL.lamp0); c.drawImage(torn(80, 70), 176 - TX, 86 - TT);
+  glow(c, 176, 78, 24, PAL.lamp, 2);
+  spr(c, 'skepp', 34, 92);
   text(c, 'BEACON BEAT', W / 2, 10, { align: 'c', scale: 2, color: PAL.lamp, outline: PAL.ink0 });
   text(c, r.n == null ? L(['Lighthouse songs in a storm', 'Fyrlåtar i stormen']) : L(["Today's storm #{0}", 'Dagens storm #{0}'], r.n), W / 2, 32, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
   text(c, L(r.song.name), W / 2, 44, { align: 'c', color: PAL.sea4, outline: PAL.ink0 });

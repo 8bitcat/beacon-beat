@@ -1,69 +1,63 @@
 <!doctype html><html><body style="margin:0;background:#000"><canvas id="game"></canvas><canvas id="ut"></canvas>
 <script type="module">
-// Appikonen och startbilden ritas med spelets egna färger och sprites (tools/ikon.mjs sparar dem).
-import { PAL, rect, disc, sprite, rnd, beam, glow, bayer } from '../js/gfx.js';
+// Appikonen, startbilden (tools/ikon.mjs) och Game Center-bilderna (tools/gamecenter-bilder.mjs) ritas med spelets egna
+// figurer och miljöer (js/figurer.js, js/ikoner.js, js/scen.js). Varje bild är ett eget litet rutnät som förstoras med
+// ett heltal, så en bildpunkt är lika stor överallt i bilden.
+import { PAL, sprite, beam, glow } from '../js/gfx.js';
+import { SPR } from '../js/figurer.js';
+import { Bild, T, by, slump } from '../js/form.js';
+import { himmel, havet, torn, repduk, TX, TT } from '../js/scen.js';
 const ut = document.getElementById('ut');
-// fyren i ikonstorlek: röda och vita band, galleri, lanternin och tak
-function fyr(c, x, top, base, lw) {
-  const h = base - top;
-  for (let yy = 0; yy < h; yy++) {
-    const u = yy / h, w = Math.round(lw * (0.62 + u * 0.38)), band = Math.floor(yy / (h / 5)) % 2;
-    const y = top + yy;
-    rect(c, x - w - 1, y, w * 2 + 2, 1, PAL.ink0);
-    rect(c, x - w, y, w * 2, 1, band ? PAL.red1 : PAL.paper);
-    rect(c, x + w - Math.max(2, w >> 2), y, Math.max(2, w >> 2), 1, band ? PAL.red2 : PAL.paper2);
-  }
-  rect(c, x - 2, base - 9, 5, 9, PAL.ink1);
-  const gw = Math.round(lw * 0.95), gy = top - 3;
-  rect(c, x - gw, gy, gw * 2, 3, PAL.ink0);
-  for (let i = -gw + 1; i < gw; i += 3) rect(c, x + i, gy - 5, 1, 5, PAL.ink0);
-  rect(c, x - gw, gy - 6, gw * 2, 1, PAL.ink0);
-  const lw2 = Math.round(lw * 0.62), ly = gy - 16;
-  rect(c, x - lw2 - 1, ly - 1, lw2 * 2 + 2, 12, PAL.ink0);
-  rect(c, x - lw2, ly, lw2 * 2, 10, PAL.lamp0);
-  rect(c, x - 3, ly + 2, 7, 6, PAL.white);
-  for (let i = 0; i < lw2 + 2; i++) rect(c, x - lw2 - 1 + i, ly - 2 - i, (lw2 + 1 - i) * 2 + 1, 1, i % 2 ? PAL.red2 : PAL.red1);
-  rect(c, x - 1, ly - lw2 - 5, 2, 3, PAL.ink0);
-  return { lx: x, ly: ly + 5 };
+const ny = (w, h) => { const k = document.createElement('canvas'); k.width = w; k.height = h; const c = k.getContext('2d'); c.imageSmoothingEnabled = false; return [k, c]; };
+const stor = (k, Z, storlek, bg) => { ut.width = ut.height = storlek; const g = ut.getContext('2d'); g.imageSmoothingEnabled = false; if (bg) { g.fillStyle = bg; g.fillRect(0, 0, storlek, storlek); } const w = k.width * Z, x = Math.round((storlek - w) / 2); g.drawImage(k, x, x, w, w); return ut.toDataURL('image/png'); };
+function scen(S, rep) {
+  const [k, c] = ny(S, S), hz = Math.round(S * 0.5);
+  himmel(c, S, 0, hz + 2, 3, 0.5, 'natt'); havet(c, S, hz, S, 1.2, 0.25, 'natt');
+  const h = 42, x = S - 38, y = 3;   // tornets mitt och överkant
+  c.drawImage(torn(h, 84), x - TX, y);
+  const ly = y + TT - 9;
+  c.fillStyle = '#fffbe0'; for (const [a, b] of [[-7, 4], [-2, 4], [3, 4]]) c.fillRect(x + a, ly - 5, b, 5), c.fillRect(x + a, ly + 1, b, 6);
+  beam(c, x - 6, ly, 14, 58, 34, 2.2); beam(c, x - 6, ly, 14, 58, 22, 1.6);
+  glow(c, x, ly, 26, PAL.lamp, 2.4); glow(c, x, ly, 13, PAL.lamp0, 2);
+  c.drawImage(sprite('skepp', 0), 4, 39);
+  c.fillStyle = '#ffffff'; for (const [a, b, w] of [[3, 73, 9], [15, 74, 14], [33, 73, 8]]) c.fillRect(a, b, w, 1);
+  if (rep) { const r = S - 16; c.drawImage(repduk(S), 0, r - 4); for (const q of [17, 52, 87]) c.drawImage(sprite('ton'), q - 13, r - 13); }
+  return k;
 }
-function scene(c, S, o = {}) {
-  // stormhimmel i band med rastrering
-  const cols = [PAL.ink0, PAL.ink1, PAL.ink2, PAL.ink3];
-  const hz = Math.round(S * 0.62);
-  for (let y = 0; y < hz; y++) for (let x = 0; x < S; x++) { const u = y / hz * 3.2, i = Math.min(3, Math.floor(u + bayer(x, y) / 16)); rect(c, x, y, 1, 1, cols[i]); }
-  for (let i = 0; i < 40; i++) rect(c, Math.floor(rnd(i * 5 + 1) * S), Math.floor(rnd(i * 9 + 2) * hz * 0.6), 1, 1, PAL.ink4);
-  // havet
-  for (let y = hz; y < S; y++) { const u = (y - hz) / (S - hz); rect(c, 0, y, S, 1, u < 0.25 ? PAL.sea0 : u < 0.55 ? PAL.sea1 : PAL.sea2); }
-  for (let i = 0; i < 26; i++) { const y = hz + 3 + Math.floor(rnd(i * 3 + 7) * (S - hz - 6)), x = Math.floor(rnd(i * 11) * S), w = 6 + Math.floor(rnd(i * 13) * 14); rect(c, x, y, w, 1, PAL.sea3); rect(c, x + 2, y - 1, w - 4, 1, PAL.foam); }
-  // klippan och fyren
-  const fx = Math.round(S * 0.7);
-  for (let i = 0; i < 5; i++) disc(c, fx - 18 + i * 9, S * 0.86 - (i === 2 ? 4 : 0), 13 - Math.abs(i - 2) * 2, i % 2 ? PAL.rock1 : PAL.rock0);
-  const L = fyr(c, fx, Math.round(S * 0.36), Math.round(S * 0.84), Math.round(S * 0.085));
-  // ljuskäglan mot skeppet
-  beam(c, L.lx, L.ly, Math.round(S * 0.12), Math.round(S * 0.6), Math.round(S * 0.3), 2.6);
-  glow(c, L.lx, L.ly, Math.round(S * 0.16), PAL.lamp, 2.2);
-  // skeppet i ljuset
-  const sk = sprite('skepp', 0); c.imageSmoothingEnabled = false;
-  const sw = Math.round(S * 0.26); c.drawImage(sk, Math.round(S * 0.04), Math.round(S * 0.55), sw, Math.round(sw * sk.height / sk.width));
-  // repet med bojar längst ner (spelets notband)
-  if (o.rope) {
-    const ry = Math.round(S * 0.93);
-    for (let x = 0; x < S; x++) { rect(c, x, ry, 1, 1, x % 4 < 2 ? PAL.rope0 : PAL.rope1); rect(c, x, ry + 1, 1, 1, PAL.rope2); }
-    for (const bx of [0.22, 0.44, 0.62]) { disc(c, S * bx, ry + 0.5, 3.5, PAL.ink0); disc(c, S * bx, ry + 0.5, 2.6, PAL.lamp); rect(c, S * bx - 1, ry - 1, 1, 1, PAL.lamp0); }
-  }
+const ikon = () => stor(scen(103, true), 10, 1024);
+const splash = () => stor(scen(103, false), 8, 2732, PAL.ink1);
+
+// ---------- Game Center: mässingsplåt mot natthimmel, 64 × 64 som förstoras 16 gånger ----------
+const bild = (namn, f = 0) => { const s = SPR[namn], b = new Bild(s.w, s.h); s.rita(b, f); return b; };
+const dubbel = (namn) => bild(namn).dubbel();
+function plat(farg) {
+  const b = new Bild(64, 64);
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) b.p(x, y, T.natt[y / 64 * 2 + by(x, y) > 1.4 ? 2 : 1]);
+  for (let i = 0; i < 26; i++) b.p(slump(i * 3) * 64, slump(i * 7) * 64, i % 3 ? T.hav[2] : 0xffffff);
+  const ring = (r, fn) => { for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const dx = x - 31.5, dy = y - 31.5; if (dx * dx + dy * dy <= r * r) b.p(x, y, fn(dx / r, dy / r, x, y)); } };
+  const ton = (k, s) => (nx, ny, x, y) => k[Math.max(0, Math.min(4, Math.floor(2.5 + (-nx * 0.7 - ny * 0.8) * s + (by(x, y) - 0.5) * 0.5)))];
+  ring(31, () => T.kol[0]); ring(30, ton(T.massing, 2)); ring(27.6, () => T.massing[0]); ring(27, ton(farg, 1.6)); ring(25, ton(farg, -1.6)); ring(24, () => T.kol[1]);
+  ring(23, (nx, ny, x, y) => T.natt[ny + by(x, y) * 0.5 > 0.55 ? 4 : ny + by(x, y) * 0.5 > 0 ? 3 : 2]);
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + 0.39, x = Math.round(31.5 + Math.cos(a) * 28.6), y = Math.round(31.5 + Math.sin(a) * 28.6); b.p(x, y, T.massing[0]); }
+  return b;
 }
-function ikon() {
-  const S = 128, k = document.createElement('canvas'); k.width = k.height = S; const c = k.getContext('2d');
-  scene(c, S, { rope: true });
-  ut.width = ut.height = 1024; const g = ut.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(k, 0, 0, 1024, 1024);
-  return ut.toDataURL('image/png');
-}
-function splash() {
-  const S = 2732; ut.width = ut.height = S; const g = ut.getContext('2d'); g.imageSmoothingEnabled = false;
-  g.fillStyle = PAL.ink1; g.fillRect(0, 0, S, S);
-  const k = document.createElement('canvas'); k.width = k.height = 128; scene(k.getContext('2d'), 128);
-  g.drawImage(k, S / 2 - 384, S / 2 - 384, 768, 768);
-  return ut.toDataURL('image/png');
-}
-window.__ut = { ikon, splash };
+const mitt = (b, q, x = 32, y = 32) => b.lagg(q, Math.round(x - q.w / 2), Math.round(y - q.h / 2));
+const inne = (x, y) => (x - 31.5) ** 2 + (y - 31.5) ** 2 < 22.6 ** 2;
+const vatten = (b, y0, k = T.hav) => { for (let y = y0; y < 64; y++) for (let x = 0; x < 64; x++) if (inne(x, y)) { const v = Math.round(Math.sin(x * 0.42 + Math.floor((y - y0) / 5) * 2) * 1.2), r = (y - y0 + v + 50) % 5; if (y > y0 + 1 || y - y0 + v > 0) b.p(x, y, k[r === 0 ? 4 : r === 1 ? 3 : y > y0 + 12 ? 1 : 2]); } return b; };
+const GC = {
+  forsta_lat: [T.lampa, (b) => { for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; for (let r = 11; r < 21; r++) if (r % 3) b.p(31.5 + Math.cos(a) * r, 21 + Math.sin(a) * r, T.lampa[r < 15 ? 3 : 2]), 0; } for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (!inne(x, y) && (x - 31.5) ** 2 + (y - 31.5) ** 2 < 23.6 ** 2) b.p(x, y, T.kol[1]); vatten(b, 45); mitt(b, bild('fyren'), 32, 32); mitt(b, bild('klippa'), 32, 52); }],
+  sillholmen: [T.gron, (b) => { vatten(b, 41); mitt(b, bild('skepp', 0), 32, 31); }],
+  dimskar: [T.gra, (b) => { vatten(b, 41, T.gra); mitt(b, bild('skepp', 1), 32, 31); for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (inne(x, y)) for (const [m, h, s] of [[21, 3, 0], [39, 4, 2], [47, 4, 4]]) { const d = Math.abs(y - m - Math.sin(x * 0.2 + s) * 1.6) / h; if (d < 1 && by(x, y) > d * 0.8 + 0.1) b.p(x, y, d < 0.45 ? T.sno[3] : T.sno[2]); } }],
+  stormnatten: [T.lila, (b) => mitt(b, dubbel('i_daily'), 32, 32)],
+  valfjarden: [T.hav, (b) => { for (let x = 0; x < 64; x++) for (let k = 0; k < 13; k++) { const y = Math.round(19 + Math.sin(x * 0.17) * 4 + k); if (inne(x, y) && by(x, y) < 1.05 - k / 13) b.p(x, y, k < 4 ? T.gron[4] : k < 8 ? T.gron[3] : T.lila[2]); } vatten(b, 46); mitt(b, dubbel('d_val'), 32, 36); }],
+  tre_stjarnor: [T.lampa, (b) => { mitt(b, bild('i_star'), 19, 38); mitt(b, bild('i_star'), 45, 38); mitt(b, dubbel('i_star'), 32, 28); }],
+  lampglas: [T.rod, (b) => { [T.lampa, T.rod, T.gron, T.hav, T.lila, T.vit].forEach((k, i) => { const a = i / 6 * 6.283 - 1.571, x = 32 + Math.cos(a) * 16, y = 32 + Math.sin(a) * 16; b.ell(x, y, 6, 6, T.massing); b.ell(x, y, 4.6, 4.6, [k[1], k[2], k[3], k[4], 0xffffff]); }); mitt(b, bild('i_lamp'), 32, 32); }],
+  djur: [T.sand, (b) => { mitt(b, bild('d_mas'), 22, 22); mitt(b, bild('d_katt'), 43, 22); mitt(b, bild('d_lunne'), 22, 43); mitt(b, bild('d_sal'), 43, 43); }],
+  svit7: [T.lampa, (b) => mitt(b, dubbel('i_flame'), 32, 32)],
+  hamnen: [T.tra, (b) => { vatten(b, 45); mitt(b, dubbel('i_harbor'), 32, 32); }],
+  krona: [T.lampa, (b) => mitt(b, dubbel('krona'), 32, 32)],
+  guldlampa: [T.massing, (b) => mitt(b, dubbel('guldlampa'), 32, 32)],
+};
+const gc = (namn) => { const [f, rita] = GC[namn], b = plat(f); rita(b); return stor(b.duk(), 16, 1024); };
+window.__ut = { ikon, splash, gc, namn: Object.keys(GC) };
 </script></body></html>

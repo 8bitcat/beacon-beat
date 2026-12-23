@@ -107,13 +107,30 @@ for (const [a, b] of [[0xC0, 0x24F], [0x1EA0, 0x1EF9]]) for (let cp = a; cp <= b
 }
 const SPACE = 3;
 const atlases = new Map();
-function atlas(color) {
-  let a = atlases.get(color);
+// stora tecken: hörnen rundas med Scale2x/Scale3x, så att bildpunkten är lika stor som i resten av spelet
+function skala(rows, n) {
+  const p = (x, y) => rows[y]?.[x] === '#', H = rows.length, W = Math.max(...rows.map((r) => r.length)), ut = Array.from({ length: H * n }, () => Array(W * n).fill(false));
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const e = p(x, y), B = p(x, y - 1), D = p(x - 1, y), R = p(x + 1, y), N = p(x, y + 1), dif = B !== N && D !== R;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      let v = e;
+      if (dif) { if (i === 0 && j === 0 && D === B) v = D; else if (i === n - 1 && j === 0 && B === R) v = R; else if (i === 0 && j === n - 1 && D === N) v = D; else if (i === n - 1 && j === n - 1 && N === R) v = R; }
+      ut[y * n + j][x * n + i] = v;
+    }
+  }
+  return ut;
+}
+function atlas(color, n = 1) {
+  const key = color + '|' + n;
+  let a = atlases.get(key);
   if (a) return a;
-  a = document.createElement('canvas'); a.width = atlasW; a.height = ROWS;
+  a = document.createElement('canvas'); a.width = atlasW * n; a.height = ROWS * n;
   const c = a.getContext('2d'); c.fillStyle = color;
-  for (const g of Object.values(glyphs)) g.rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '#') c.fillRect(g.x + x, TOP - g.up + y, 1, 1); });
-  atlases.set(color, a);
+  for (const g of Object.values(glyphs)) {
+    if (n === 1) g.rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '#') c.fillRect(g.x + x, TOP - g.up + y, 1, 1); });
+    else skala(g.rows, n).forEach((r, y) => r.forEach((v, x) => { if (v) c.fillRect(g.x * n + x, (TOP - g.up) * n + y, 1, 1); }));
+  }
+  atlases.set(key, a);
   return a;
 }
 // Arabiska (högerifrån, sammanbundna tecken) ritas med systemets typsnitt och görs om till hela pixlar (1 bit), så att den
@@ -146,6 +163,7 @@ function arBitmap(s, color) {
   return b;
 }
 export const LINE = 11;
+const KONT1 = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]], KONT2 = [...KONT1, [-2, 0], [2, 0], [0, -2], [0, 2], [-2, 1], [2, 1], [-1, 2], [1, 2], [0, 3], [-1, 3], [1, 3]];
 // finns alla tecken i typsnittet? (priser från App Store kan ha valutatecken vi inte ritat)
 export const known = (s) => [...String(s)].every((ch) => ch === ' ' || glyphs[ch]);
 export function textW(s, scale = 1) {
@@ -158,11 +176,11 @@ export function textW(s, scale = 1) {
 function raw(c, s, x, y, color, scale) {
   s = String(s);
   if (AR.test(s)) { const b = arBitmap(s, color); c.drawImage(b.cv, 0, 0, b.w, ROWS, x, y - TOP * scale, b.w * scale, ROWS * scale); return; }
-  const a = atlas(color);
+  const n = Number.isInteger(scale) ? scale : 1, a = atlas(color, n);
   for (const ch of s) {
     if (ch === ' ') { x += SPACE * scale; continue; }
     const g = glyphs[ch] || glyphs['?'];
-    c.drawImage(a, g.x, 0, g.w, ROWS, x, y - TOP * scale, g.w * scale, ROWS * scale);
+    c.drawImage(a, g.x * n, 0, g.w * n, ROWS * n, x, y - TOP * scale, g.w * scale, ROWS * scale);
     x += (g.w + 1) * scale;
   }
 }
@@ -174,7 +192,7 @@ export function text(c, s, x, y, o = {}) {
   x = Math.round(x); y = Math.round(y);
   // arabiskan blir en klump med åtta konturer: bara skugga och kontur åt höger/nedåt
   if (o.outline && AR.test(s)) { raw(c, s, x + scale, y + scale, o.outline, scale); raw(c, s, x, y + scale, o.outline, scale); }
-  else if (o.outline) for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) raw(c, s, x + dx * scale, y + dy * scale, o.outline, scale);
+  else if (o.outline) for (const [dx, dy] of scale > 1 ? KONT2 : KONT1) raw(c, s, x + dx, y + dy, o.outline, scale);
   if (o.shadow) raw(c, s, x, y + scale, o.shadow, scale);
   raw(c, s, x, y, color, scale);
 }

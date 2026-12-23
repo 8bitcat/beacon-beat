@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#213a54"><canvas id="game" style="display:none"></canvas><canvas id="ut" width="330" height="330" style="image-rendering:pixelated"></canvas>
+<script type="module">
+import { SPR } from '../js/figurer.js'; import { sprite } from '../js/gfx.js';
+const c = ut.getContext('2d'); let x = 3, y = 3, rad = 0; const F = new URLSearchParams(location.search).get('f');
+c.fillStyle = '#213a54'; c.fillRect(0, 0, 330, 330); c.fillStyle = '#f6f4e8'; c.fillRect(0, 165, 330, 165);
+const alla = []; for (const [n, s] of Object.entries(SPR)) if (!F || n.startsWith(F)) for (let i = 0; i < s.n; i++) alla.push([n, i]);
+for (const y0 of [3, 168]) { x = 3; y = y0; rad = 0; for (const [n, i] of alla) { const k = sprite(n, i); if (x + k.width > 328) { x = 3; y += rad + 3; rad = 0; } c.drawImage(k, x, y); x += k.width + 3; rad = Math.max(rad, k.height); } }
+window.klar = 1;
+</script>

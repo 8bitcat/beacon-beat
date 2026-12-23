@@ -1,6 +1,6 @@
 // Bygger app/www/ – Beacon Beat som det ligger i iPhone-appen (Capacitor). Spelet har inga byggsteg, så det här
 // kopierar bara filerna och kontrollerar att index.html inte hämtar något utifrån (allt ska ligga lokalt, så att
-// appen startar utan nät). Grafiken ritas i koden (js/sprites.js), ikonen och startbilden ligger i assets/ui/ och ljuden i audio/.
+// appen startar utan nät). Grafiken ritas i koden (js/figurer.js, js/ikoner.js och js/scen.js), ikonen och startbilden ligger i assets/ui/ och ljuden i audio/.
 //   node build.mjs       (körs av "npm run sync", av app/paket.mjs och i codemagic.yaml)
 import fs from 'fs';
 import path from 'path';

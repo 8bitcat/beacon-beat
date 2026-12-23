@@ -1,6 +1,7 @@
 // Gränssnittets grund: tryck, rullning och knappar. Allt ritas om varje bildruta; varje knapp anmäler sin yta
 // med hit(), och ett tryck går till den yta som anmäldes sist (överst). block() spärrar allt under en ruta.
-import { V, PAL, rect, panel, icon, disc } from './gfx.js';
+import { V, PAL, rect, panel, icon } from './gfx.js';
+import { Bild, T, by, bland } from './form.js';
 import { text, textW, fit } from './font.js';
 import { play } from './sound.js';
 import { G } from './app.js';
@@ -65,43 +66,57 @@ export function scrollTo(id, off) { const s = scrolls.get(id) || { off: 0, v: 0 
 // havsblå eller sjökortspapper. Ikonknapparna är runda ventiler (skeppsfönster) i mässing.
 // o: { kind: 'red' | 'brass' | 'sea' | 'paper' | 'night' | 'green', icon, disabled, dot }
 const KINDS = {
-  red: { top: PAL.red0, mid: PAL.red1, low: PAL.red2, edge: PAL.red3, ink: PAL.paper, stripe: PAL.paper },
-  brass: { top: PAL.brass0, mid: PAL.brass1, low: PAL.brass2, edge: PAL.brass4, ink: PAL.ink1 },
-  sea: { top: PAL.sea4, mid: PAL.sea2, low: PAL.sea1, edge: PAL.ink0, ink: PAL.paper },
-  paper: { top: PAL.white, mid: PAL.paper, low: PAL.paper2, edge: PAL.ink1, ink: PAL.ink1 },
-  green: { top: PAL.grn0, mid: PAL.grn1, low: PAL.grn2, edge: PAL.ink0, ink: PAL.ink0 },
-  night: { top: PAL.ink4, mid: PAL.ink3, low: PAL.ink2, edge: PAL.ink0, ink: PAL.sea4 },
+  red: { k: T.rod, ink: PAL.paper, stripe: 1 }, brass: { k: T.massing, ink: PAL.ink1 }, sea: { k: T.hav, ink: PAL.paper },
+  paper: { k: [0x2b2430, 0xb9a878, 0xe6dcba, 0xf6f0dc, 0xffffff], ink: PAL.ink1 }, green: { k: T.gron, ink: PAL.ink0 }, night: { k: T.natt, ink: PAL.sea4 },
 };
+const knappar = new Map();
+function malaKnapp(w, h, kind) {
+  const K = KINDS[kind], k = K.k, b = new Bild(w, h + 1), rod = kind === 'red', natt = kind === 'night';
+  const kropp = natt ? [k[1], k[2], bland(k[2], k[3], 0.6), k[4]] : kind === 'paper' ? [k[1], k[2], k[3], k[4]] : [k[1], k[2], k[3], k[4]];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const dx = Math.min(x, w - 1 - x), dy = Math.min(y, h - 1 - y);
+    if (dx + dy < 2) continue;
+    if (dx === 0 || dy === 0 || dx + dy === 2) { b.p(x, y, k[0]); continue; }
+    const v = (y - 1) / (h - 5);
+    b.p(x, y, y >= h - 4 ? kropp[0] : y === 1 || (x === 1 && y < h - 4) ? kropp[3] : by(x, y) < (v - 0.38) * 2.2 ? kropp[1] : kropp[2]);
+  }
+  if (rod && h >= 20) { const y = Math.round(h * 0.62); b.r(1, y, w - 2, 2, T.vit[3]).r(1, y, w - 2, 1, T.vit[4]).r(1, y + 2, w - 2, 1, k[1]); }
+  if (kind === 'brass' && w > 30 && h >= 18) for (const x of [4, w - 6]) for (const y of h > 30 ? [4] : [4, h - 8]) b.r(x, y, 2, 2, k[0]).p(x, y, k[4]);
+  if (kind === 'sea' && h >= 18) b.r(3, h - 6, w - 6, 1, bland(k[2], k[3], 0.5));
+  return b.duk();
+}
 export function button(c, x, y, w, h, label, fn, o = {}) {
   x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
-  const K = KINDS[o.disabled ? 'night' : o.kind || 'brass'];
+  const kind = o.disabled ? 'night' : o.kind || 'brass', K = KINDS[kind];
   const down = hit(x, y - 2, w, h + 2, o.disabled ? o.onDisabled || null : fn, { quiet: o.quiet || (o.disabled && !o.onDisabled) }) && !o.disabled;
-  const dy = down ? 1 : 0;
-  rect(c, x + 2, y + h - 1, w - 2, 2, 'rgba(4,10,18,0.55)');
-  rect(c, x + 1, y + dy, w - 2, h - 1, K.edge); rect(c, x, y + 1 + dy, w, h - 3, K.edge);
-  rect(c, x + 1, y + 1 + dy, w - 2, h - 3, K.mid);
-  // fyrens vita rand på huvudknappen, annars en pressad linje i plåten
-  if (K.stripe && h >= 20) { rect(c, x + 1, y + Math.round(h * 0.62) + dy, w - 2, 2, K.stripe); rect(c, x + 1, y + Math.round(h * 0.62) + 2 + dy, w - 2, 1, K.low); }
-  else rect(c, x + 3, y + Math.round(h / 2) + dy, Math.max(0, w - 6), 1, K.low);
-  rect(c, x + 2, y + 1 + dy, w - 4, 1, K.top); rect(c, x + 1, y + 2 + dy, 1, h - 6, K.top);
-  rect(c, x + 1, y + h - 4 + dy, w - 2, 2, K.low);
-  if ((o.kind || 'brass') === 'brass' && !o.disabled && w > 30 && h >= 18) { rect(c, x + 3, y + 3 + dy, 1, 1, PAL.brass3); rect(c, x + w - 4, y + 3 + dy, 1, 1, PAL.brass3); }
+  const dy = down ? 1 : 0, nyckel = w + '|' + h + '|' + kind;
+  let k = knappar.get(nyckel);
+  if (!k) { if (knappar.size > 200) knappar.clear(); k = malaKnapp(w, h, kind); knappar.set(nyckel, k); }
+  rect(c, x + 2, y + h - 1, w - 4, 2, 'rgba(4,10,18,0.55)');
+  c.drawImage(k, x, y + dy);
   if (label) label = fit(label, w - 6 - (o.icon ? 18 : 0));
   const tw = textW(label) + (o.icon ? (label ? 18 : 16) : 0), tx = x + Math.round((w - tw) / 2), ty = y + Math.round((h - 9) / 2) + dy - (K.stripe && h >= 20 ? 2 : 0);
   if (o.icon) icon(c, o.icon, tx, y + Math.round((h - 16) / 2) + dy - (K.stripe && h >= 20 ? 2 : 0));
-  text(c, label, tx + (o.icon ? 18 : 0), ty, { color: o.disabled ? PAL.ink4 : K.ink, shadow: K.stripe ? PAL.red3 : null });
+  text(c, label, tx + (o.icon ? 18 : 0), ty, { color: o.disabled ? PAL.ink4 : K.ink, shadow: K.stripe && !o.disabled ? PAL.red3 : null });
   if (o.dot) dot(c, x + w - 5, y - 2);
 }
-export function dot(c, x, y) { rect(c, x, y, 6, 6, PAL.ink0); rect(c, x + 1, y + 1, 4, 4, PAL.red1); rect(c, x + 1, y + 1, 2, 1, PAL.red0); }
+const PRICK = (() => { const b = new Bild(8, 8); b.ell(4, 4, 3, 3, T.rod, { lo: 1 }); b.kontur(0.85); return b.duk(); })();
+export function dot(c, x, y) { c.drawImage(PRICK, Math.round(x) - 1, Math.round(y) - 1); }
+// ventilen: en rund mässingsring med nitar runt mörkt glas (eller rött när något väntar)
+const ventiler = new Map();
+function ventil(s, on, sea) {
+  const key = s + '|' + on + '|' + sea; let k = ventiler.get(key); if (k) return k;
+  const b = new Bild(s + 2, s + 2), m = (s + 2) / 2, R = s / 2, ring = on ? T.rod : T.massing, glas = on ? [T.rod[0], T.rod[1], T.rod[1], T.rod[2]] : sea ? [T.hav[0], T.hav[1], T.hav[1], T.hav[2]] : [T.natt[1], T.natt[2], T.natt[2], T.natt[3]];
+  b.ell(m, m, R, R, ring, { lo: 1 });
+  for (let y = 0; y < s + 2; y++) for (let x = 0; x < s + 2; x++) { const d = Math.hypot(x + 0.5 - m, y + 0.5 - m); if (d < R - 2.4) b.p(x, y, d > R - 3.4 ? ring[0] : glas[x + y < s * 0.62 ? 3 : x + y < s * 1.3 ? 2 : 0]); }
+  if (!on) for (let i = 0; i < 4; i++) { const a = (i + 0.5) / 4 * Math.PI * 2; b.p(m - 0.5 + Math.cos(a) * (R - 1.3), m - 0.5 + Math.sin(a) * (R - 1.3), ring[0]); }
+  b.kontur(0.85); k = b.duk(); ventiler.set(key, k); return k;
+}
 // rund ikonknapp: ett skeppsfönster i mässing
 export function iconButton(c, x, y, name, fn, o = {}) {
   x = Math.round(x); y = Math.round(y);
-  const s = o.size || 22, down = hit(x - 3, y - 3, s + 6, s + 6, fn), dy = down ? 1 : 0, r = s / 2;
-  disc(c, x + r, y + r + 1, r, 'rgba(4,10,18,0.55)');
-  disc(c, x + r, y + r + dy, r, PAL.ink0);
-  disc(c, x + r, y + r + dy, r - 1, o.on ? PAL.red1 : PAL.brass2);
-  disc(c, x + r - 0.5, y + r - 0.5 + dy, r - 2, o.on ? PAL.red0 : PAL.brass1);
-  disc(c, x + r, y + r + dy, r - 3, o.on ? PAL.red2 : o.kind === 'sea' ? PAL.sea1 : PAL.ink2);
+  const s = o.size || 22, down = hit(x - 3, y - 3, s + 6, s + 6, fn), dy = down ? 1 : 0;
+  c.drawImage(ventil(s, !!o.on, o.kind === 'sea'), x - 1, y - 1 + dy);
   icon(c, name, x + ((s - 16) >> 1), y + ((s - 16) >> 1) + dy);
   if (o.dot) dot(c, x + s - 5, y - 2);
   if (o.badge != null) { const tw = textW(String(o.badge)); rect(c, x + s - tw - 3, y + s - 9, tw + 4, 9, PAL.ink0); text(c, String(o.badge), x + s - tw - 1, y + s - 8, { color: PAL.lamp }); }
@@ -121,8 +136,8 @@ export function modal(c, w, h, title, onClose, kind = 'chart') {
   if (title) {
     // rubriken på ett band med fyrens ränder i ändarna
     const tw = textW(title) + 22, tx = Math.round(V.W / 2 - tw / 2);
-    rect(c, tx, y - 7, tw, 16, PAL.ink0); rect(c, tx + 1, y - 6, tw - 2, 14, PAL.ink2); rect(c, tx + 1, y - 6, tw - 2, 1, PAL.ink4);
-    for (const ex of [tx + 1, tx + tw - 6]) for (let i = 0; i < 5; i++) rect(c, ex + i, y - 6, 1, 14, i % 2 ? PAL.paper : PAL.red1);
+    panel(c, tx, y - 8, tw, 18, 'night', false);
+    for (const ex of [tx + 2, tx + tw - 7]) for (let i = 0; i < 5; i++) for (const [q, l] of [[0, 3], [3, 7], [10, 4]]) rect(c, ex + i, y - 6 + q, 1, l, i % 2 ? [PAL.white, PAL.paper, PAL.paper2][q ? (q > 5 ? 2 : 1) : 0] : [PAL.red0, PAL.red1, PAL.red2][q ? (q > 5 ? 2 : 1) : 0]);
     text(c, title, V.W / 2, y - 3, { align: 'c', color: PAL.lamp });
   }
   if (onClose) iconButton(c, x + w - 16, y - 8, 'close', onClose, { size: 18, on: true });

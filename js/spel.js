@@ -5,7 +5,9 @@
 // varje sorts boj kommer (m2), skeppen glider mot klipporna vid missar (m4), riktig blixt (a1), ett slut på låten (a2),
 // skepp som syns (a3), combon firas (a4), varje ö sin egen storm (a5), seglatsen in i stormen (a6),
 // svårighetsval (s1), övningsläge i 75 % tempo (s3) och snabbstorm på 30 s (s4).
-import { V, PAL, rect, spr, glow, beam, sea, sky, rain, fog, disc, rnd, panel, hash } from './gfx.js';
+import { V, PAL, rect, spr, glow, beam, sea, sky, rain, fog, rnd, panel, hash } from './gfx.js';
+import { torn, TX, TT, dack, repduk, oduk, OW, FYRPLATS, kompassros } from './scen.js';
+import { LANTERNOR } from './figurer.js';
 import { text, para, textW, wrap, LINE } from './font.js';
 import { iconButton } from './ui.js';
 import { G } from './app.js';
@@ -132,25 +134,26 @@ export function drawPlay(c, dt) {
   const storm = R.storm * (1 - ou * 0.8);
   c.save(); c.translate(sx, 0);
 
-  // himmel, ö-stämning, hav, regn, dimma
-  sky(c, top - 20, horizon + 2, G.t, storm);
+  // himmel, ö-stämning, hav, regn, dimma. Dagens storm är alltid stormnattens himmel.
+  const mil = R.daily ? 'storm' : R.island.id;
+  sky(c, 0, horizon + 2, G.t, storm, mil);
   if (ou > 0) for (let i = 0; i < 14; i++) { const x = rnd(i * 7 + 1) * V.W, y = top + rnd(i * 13 + 5) * (horizon - top - 6); if (rnd(i + Math.floor(G.t * 3)) < ou) rect(c, x, y, 1, 1, PAL.paper); }
   islandSky(c, top, horizon, ou);
   drawBolt(c, top, horizon, seaBot);
-  sea(c, horizon, seaBot + 30, G.t, storm);
+  sea(c, horizon, seaBot + 12, G.t, storm, mil);
   islandSea(c, horizon, seaBot, ou);
   // klipporna där skeppen driver vid missar
-  spr(c, 'klippa', LX - 60, seaBot - 10); spr(c, 'klippa', LX - 44, seaBot - 4, { flip: true });
+  spr(c, 'klippa', LX - 84, seaBot - 12); spr(c, 'klippa', LX - 68, seaBot - 5, { flip: true });
 
   // skeppen
   drawShips(c, st, horizon, seaBot, LX, ou);
-  fog(c, 0, horizon - 4, V.W, (seaBot - horizon) * 0.7, G.t, (0.16 + storm * 0.1) * (R.island.id === 'dim' ? 1.8 : 1));
+  fog(c, 0, horizon - 4, V.W, (seaBot - horizon) * 0.7, G.t, R.island.id === 'dim' ? 0.4 : 0.1 + storm * 0.08);
   if (R.island.id === 'dim') fog(c, 0, horizon + (seaBot - horizon) * 0.3, V.W, (seaBot - horizon) * 0.5, G.t * 0.7 + 3, 0.18 * (1 - ou));
 
   // fyren och ljuskäglan
   const tgt = R.run && R.state === 'play' ? shipPos(currentShip(), st, horizon, seaBot, LX) : null;
   const idle = Math.sin(G.t * 0.7) * 0.5 + 0.5;
-  const bx = R.flash > 0.05 && tgt ? tgt.x + 16 : V.cx + 10 + idle * (V.cw * 0.5), by = R.flash > 0.05 && tgt ? tgt.y + 14 : horizon + 6 + idle * 10;
+  const bx = R.flash > 0.05 && tgt ? tgt.x + 17 : V.cx + 10 + idle * (V.cw * 0.5), by = R.flash > 0.05 && tgt ? tgt.y + 14 : horizon + 6 + idle * 10;
   const combo = R.run ? R.run.combo : 0;
   const cf = R.comboFx && G.t - R.comboFx.t0 < 1.2 ? 1 - (G.t - R.comboFx.t0) / 1.2 : 0;
   const lc = lampa();
@@ -159,13 +162,11 @@ export function drawPlay(c, dt) {
   glow(c, LX, lampY, 16 + R.flash * 10 + Math.min(10, combo * 0.3) + cf * 12 + ou * 10, lc[0], 1 + R.flash * 2 + cf * 2);
   rain(c, 0, top - 20, V.W, seaBot - top + 20, G.t, storm, 0.3);
 
-  // bandet nedanför havet: fyrens galleri med plankgolv och räcke
-  rect(c, 0, seaBot + 6, V.W, bot - seaBot + V.bot, PAL.ink1);
-  for (let x = 0; x < V.W; x += 2) rect(c, x, seaBot + 6 + Math.round(Math.sin(x * 0.2 + G.t * 2) * 1.5), 2, 2, PAL.sea0);
-  const deck = ropeY + 34;
-  for (let yy = deck, k = 0; yy < V.H; yy += 7, k++) { rect(c, 0, yy, V.W, 6, k % 2 ? PAL.ink2 : PAL.ink3); rect(c, 0, yy + 6, V.W, 1, PAL.ink0); for (let x = (k * 23) % 37; x < V.W; x += 37) rect(c, x, yy, 1, 6, PAL.ink0); }
-  rect(c, 0, deck - 2, V.W, 2, PAL.ink4);
-  for (let x = 4; x < V.W; x += 18) rect(c, x, ropeY + 14, 2, deck - ropeY - 14, PAL.ink3);
+  // bandet nedanför havet: räcket bakom repet och däckets plankor
+  const y0 = seaBot + 9, deck = ropeY + 34;
+  c.drawImage(dack(V.W, V.H - y0, deck - y0, ropeY - y0), 0, y0);
+  for (let x = 0; x < V.W; x += 4) { const v = Math.sin(x * 0.11 + G.t * 1.7) + Math.sin(x * 0.043 - G.t * 1.1); rect(c, x, y0 - 1 + Math.round(v), 4, 1, v > 0.4 ? PAL.foam : PAL.sea3); rect(c, x, y0 + Math.round(v), 4, 2, PAL.sea0); }
+  glow(c, ringX, deck + 10, 46, PAL.lamp2, 0.5 + R.flash * 0.5);
   drawRope(c, st, ropeX0, ringX, ropeY);
   drawPopups(c, ringX, ropeY);
   drawHud(c, st, top, bot, ropeY);
@@ -249,11 +250,20 @@ function drawBolt(c, top, horizon) {
 }
 
 // ---------- varje ö sin egen storm (a5) ----------
+// norrskenet: band som vajar, ljusast nertill och utsuddade uppåt
+export function norrsken(c, x, y, w, t, a = 1) {
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (const [off, fas, hue, amp] of [[0, 0, 150, 7], [11, 2.4, 172, 5], [-9, 4.4, 285, 6]]) for (let i = 0; i < w; i += 2) {
+    const u = i / w, styrka = Math.max(0, Math.sin(u * 5.2 + fas + t * 0.22) * 0.6 + 0.45) * a; if (styrka < 0.05) continue;
+    const yy = Math.round(y + off + Math.sin(i * 0.035 + t * 0.5 + fas) * amp + Math.sin(i * 0.09 - t * 0.3) * 2), h = 12 + Math.round(Math.sin(i * 0.21 + fas) * 3 + Math.sin(i * 0.67) * 2);
+    for (const [q, l, al] of [[0, 2, 0.5], [2, 5, 0.3], [7, h - 4, 0.13]]) { c.fillStyle = `hsla(${hue + Math.sin(i * 0.02 + t * 0.3) * 18},75%,58%,${al * styrka})`; c.fillRect(Math.round(x + i), yy - q - l, 2, l); }
+  }
+  c.restore();
+}
 function islandSky(c, top, horizon, ou) {
   const id = R.island.id;
-  if (id === 'val') for (let xx = 0; xx < V.W; xx += 2) { const yy = top + 4 + Math.sin(xx * 0.05 + G.t * 0.8) * 5 + Math.sin(xx * 0.013) * 6; rect(c, xx, yy, 2, 8, `hsla(${130 + Math.sin(xx * 0.02 + G.t * 0.5) * 50},80%,60%,${0.28 + ou * 0.2})`); }
-  // Sälskären: en låg kvällssol vid horisonten
-  if (id === 'sal') glow(c, V.cx + V.cw - 44, horizon - 4, 20, PAL.lamp0, 0.55 + ou * 0.3);
+  // Valfjärden: norrskenet som draperier i tre toner
+  if (id === 'val') norrsken(c, 0, horizon - 26, V.W, G.t, 1.1 + ou * 0.3);
   if (id === 'sill') for (let i = 0; i < 3; i++) { const u = (G.t * 0.04 + i * 0.37) % 1, x = -10 + u * (V.W + 20), y = top + 14 + i * 9 + Math.sin(G.t * 2 + i) * 2, w = Math.floor(G.t * 6 + i) % 2; rect(c, x, y, 2, 1, PAL.paper2); rect(c, x + 2, y + 1 - w, 1, 1, PAL.paper2); rect(c, x - 1, y + 1 - w, 1, 1, PAL.paper2); }
 }
 function islandSea(c, horizon, seaBot) {
@@ -264,31 +274,28 @@ function islandSea(c, horizon, seaBot) {
   if (id === 'val') { const ph = (G.t % 14) / 14; if (ph < 0.25) { const u = ph / 0.25, x = V.cx + 40 + u * 40, y = horizon + 14 - Math.sin(u * Math.PI) * 6; c.save(); c.beginPath(); c.rect(0, 0, V.W, horizon + 16); c.clip(); spr(c, 'd_val', x, y); c.restore(); if (u > 0.3 && u < 0.6) for (let i = 0; i < 4; i++) rect(c, x + 6 + (i - 1.5) * 2, y - 4 - i * 2 - (u - 0.3) * 10, 1, 2, PAL.foam); } }
   // Sälskären: skär vid horisonten med sälar som vilar, och ett sälhuvud som tittar upp ur vattnet
   if (id === 'sal') {
-    for (const [x, w] of [[V.cx + 14, 22], [V.cx + 52, 14], [V.cx + V.cw - 70, 26]]) {
-      rect(c, x, horizon + 3, w, 4, PAL.ink1); rect(c, x + 3, horizon + 1, w - 6, 2, PAL.ink1); rect(c, x + 4, horizon + 1, w - 10, 1, PAL.ink2);
-      if (w > 18) spr(c, 'd_sal', x + w / 2, horizon - 1, { center: true });
-    }
+    spr(c, 'skar', V.cx + 8, horizon - 6); spr(c, 'skar', V.cx + V.cw - 104, horizon - 5, { flip: true });
     const ph = (G.t % 9) / 9;
-    if (ph < 0.4) { const x = V.cx + 70 + ph * 30, y = horizon + 18 - Math.round(Math.sin(ph / 0.4 * Math.PI) * 3); rect(c, x, y, 5, 4, PAL.ink2); rect(c, x + 1, y - 1, 3, 1, PAL.ink2); rect(c, x + 1, y + 1, 1, 1, PAL.ink0); rect(c, x + 3, y + 1, 1, 1, PAL.ink0); rect(c, x - 1, y + 4, 7, 1, PAL.foam); }
+    if (ph < 0.4) spr(c, 'salhuvud', V.cx + 70 + ph * 30, horizon + 22 - Math.round(Math.sin(ph / 0.4 * Math.PI) * 3));
   }
   // Stormnatten: höga vågkammar med skum
-  if (id === 'storm' || R.daily) for (let i = 0; i < 6; i++) { const x = ((i * 47 + G.t * 22) % (V.W + 30)) - 15, y = horizon + 10 + (i % 3) * ((seaBot - horizon) / 3.2); rect(c, x, y, 8, 1, PAL.foam); rect(c, x + 2, y - 1, 4, 1, PAL.foam); }
+  if (id === 'storm' || R.daily) for (let i = 0; i < 9; i++) { const u = (G.t * 1.3 + i * 0.37) % 1, x = (i * 61 + Math.floor(G.t * 1.3 + i * 0.37) * 47) % V.W, y = horizon + 14 + (i % 4) * ((seaBot - horizon) / 4.4); for (let q = 0; q < 6; q++) rect(c, x + (q - 2.5) * (2 + u * 7), y - Math.sin(u * Math.PI) * (4 + (q % 3) * 4), 1 + (q % 2), 1, q % 2 ? PAL.white : PAL.foam); }
 }
 
 // ---------- seglatsen in i stormen (a6): sjökortet rullas upp och båten seglar ut ----------
 function drawSail(c) {
   const u = R.state === 'load' ? 0 : Math.min(1, (G.t - R.playT0) / 0.7), y = -Math.round(u * u * V.H);
-  rect(c, 0, y, V.W, V.H, PAL.paper);
-  for (let gx = 0; gx < V.W; gx += 12) rect(c, gx, y, 1, V.H, PAL.paper2);
-  for (let gy = 0; gy < V.H; gy += 12) rect(c, 0, y + gy, V.W, 1, PAL.paper2);
-  rect(c, 0, y + V.H - 3, V.W, 3, PAL.brass2);
+  panel(c, 0, y, V.W, V.H, 'chart');
   const k = Math.min(1, (G.t - R.loadT0) / 0.9), cy = y + V.H * 0.48;
-  // den streckade kursen ut mot fyren
-  for (let i = 0; i < 20; i++) if (i % 2 === 0 && i / 20 < k) rect(c, V.W * 0.15 + i * (V.W * 0.7 / 20), cy + Math.sin(i * 0.6) * 6, 4, 1, PAL.red2);
-  spr(c, 'fyren', V.W * 0.85 - 6, cy - 26);
-  spr(c, 'skepp', V.W * 0.15 + k * V.W * 0.62 - 8, cy - 10 + Math.sin(G.t * 3));
-  text(c, L(R.island.name), V.W / 2, cy - 44, { align: 'c', color: PAL.ink1, scale: 2 });
-  text(c, L(['Sailing into the storm …', 'Seglar in i stormen …']), V.W / 2, cy + 24, { align: 'c', color: PAL.ink3 });
+  // ön vi seglar till, den streckade kursen dit och skeppet
+  const ox = Math.round(V.W * 0.66), kx = V.cx + 30;
+  c.drawImage(oduk(R.song.ii, R.song.ii === 0 ? S.built : 0, null), ox - OW / 2, Math.round(cy) - 76);
+  spr(c, 'fyr_' + R.island.id, ox + FYRPLATS.x - 8, cy + FYRPLATS.y - 15); glow(c, ox, cy + FYRPLATS.y - 25, 16, PAL.lamp, 1, 1);
+  for (let i = 0; i < 12; i++) if (i / 12 < k) rect(c, kx - 14 + i * 7, cy + 34 + Math.sin(i * 0.7) * 5, 4, 2, PAL.red2);
+  spr(c, 'skepp', kx - 30 + k * V.W * 0.24, cy + 6 + Math.sin(G.t * 3), { f: R.song.ii });
+  c.drawImage(kompassros(), V.W - V.cx - 44, Math.round(y + V.H - V.bot - 52));
+  text(c, L(R.island.name), V.W / 2, cy - 104, { align: 'c', color: PAL.ink1, scale: 2 });
+  text(c, L(['Sailing into the storm …', 'Seglar in i stormen …']), V.W / 2, cy + 82, { align: 'c', color: PAL.ink3 });
 }
 
 // ---------- skeppen (a3: dubbelt så stora med tända lanternor, m4: de glider mot klipporna vid missar) ----------
@@ -309,30 +316,28 @@ function shipPos(k, st, horizon, seaBot, LX) {
   shipPosCache[k] = p;
   return p;
 }
-// mörkare siluett när fyren inte lyser på skeppet, men ljusare än förr så att det syns mot havet
-const SIL = { k: PAL.ink0, B: PAL.ink3, s: PAL.ink3, p: PAL.ink4, y: PAL.ink4, r: PAL.ink4, w: PAL.ink4 };
-function lanterns(c, x, y, flip) {
-  const blink = Math.floor(G.t * 3) % 4 ? 1 : 0.7;
-  const bow = flip ? x + 2 : x + 28, stern = flip ? x + 28 : x + 2;
-  rect(c, bow, y + 16, 2, 2, PAL.grn0); rect(c, stern, y + 16, 2, 2, PAL.red0);
-  rect(c, x + 15, y + 2, 2, 2, PAL.lamp);
-  glow(c, x + 16, y + 3, 5, PAL.lamp, 0.5 * blink);
+// lanternorna: grön i fören, röd i aktern och ljus i masttoppen (platserna står i figurer.js)
+function lanterns(c, x, y, f, flip) {
+  const [mast, bow, stern] = LANTERNOR[f].map(([a, b]) => [flip ? 31 - a : a, b]);
+  rect(c, x + bow[0], y + bow[1], 2, 2, PAL.grn0); rect(c, x + stern[0], y + stern[1], 2, 2, PAL.red0);
+  rect(c, x + mast[0], y + mast[1], 2, 2, PAL.lamp0);
+  glow(c, x + mast[0] + 1, y + mast[1] + 1, 7, PAL.lamp, Math.floor(G.t * 3) % 4 ? 1 : 0.6);
 }
-function drawShip(c, x, y, o = {}) {
-  spr(c, 'skepp', x, y, { scale: 2, ...o });
-  if (o.alpha == null || o.alpha > 0.5) lanterns(c, x, y, o.flip);
+function drawShip(c, x, y, k, o = {}) {
+  x = Math.round(x); y = Math.round(y);
+  spr(c, 'skepp', x, y, { f: k % 3, ...o });
+  // bogsvall och kölvatten
+  if (o.alpha == null || o.alpha > 0.5) { const s = Math.sin(G.t * 6 + k) > 0 ? 1 : 0, r = o.flip ? -1 : 1, m = x + 16; for (const [dx, w, dy] of [[17, 5, 0], [12, 7, 1], [-4, 8, 1], [-19 - s, 7, 0], [-26 - s, 4, 1]]) rect(c, m + (r > 0 ? dx : -dx - w), y + 31 + dy, w, 1, dx > 10 ? PAL.white : PAL.foam); lanterns(c, x, y, k % 3, o.flip); }
 }
 function drawShips(c, st, horizon, seaBot, LX, ou) {
   if (!R.run) return;
   const k = currentShip();
   // nästa skepp skymtar i dimman
-  if (k + 1 < R.run.ships && R.state === 'play') spr(c, 'skepp', V.cx + 2, horizon - 6 + Math.sin(G.t * 1.6) * 1, { swap: SIL, alpha: 0.5, scale: 2 });
+  if (k + 1 < R.run.ships && R.state === 'play') spr(c, 'skepp', V.cx + 2, horizon - 12 + Math.sin(G.t * 1.6) * 1, { f: (k + 1) % 3, lage: 'sil', alpha: 0.5 });
   if (R.run.shipDone[k] == null && R.state === 'play') {
     const p = shipPos(k, st, horizon, seaBot, LX);
     const lit = R.flash > 0.25 || G.t - R.lit < 0.35;
-    drawShip(c, p.x, p.y, lit ? {} : { swap: SIL });
-    // svallvåg
-    rect(c, p.x - 3, p.y + 31, 10, 1, PAL.foam); rect(c, p.x + 26, p.y + 31, 5, 1, PAL.foam);
+    drawShip(c, p.x, p.y, k, lit ? {} : { lage: 'sil' });
     // i fara: ett rött utropstecken som blinkar
     if (R.drift > 0.45 && Math.floor(G.t * 4) % 2) text(c, '!', p.x + 16, p.y - 10, { align: 'c', color: PAL.red0, outline: PAL.ink0, scale: 2 });
   }
@@ -340,10 +345,10 @@ function drawShips(c, st, horizon, seaBot, LX, ou) {
   R.gone = R.gone.filter((g) => G.t - g.t0 < 3);
   for (const g of R.gone) {
     const u = (G.t - g.t0) / 3, f = g.from || { x: V.cx + 40, y: horizon + 20 };
-    if (g.fate === 'saved') { drawShip(c, f.x - u * 80, f.y + u * 30, { alpha: 1 - u * 0.8, flip: true }); if (u < 0.5) text(c, L(['SAVED!', 'RÄDDAT!']), f.x + 16, f.y - 12 - u * 12, { align: 'c', color: PAL.lamp, outline: PAL.ink0, scale: 2 }); }
+    if (g.fate === 'saved') { drawShip(c, f.x - u * 80, f.y + u * 30, g.k | 0, { alpha: 1 - u * 0.8, flip: true }); if (u < 0.5) text(c, L(['SAVED!', 'RÄDDAT!']), f.x + 16, f.y - 12 - u * 12, { align: 'c', color: PAL.lamp, outline: PAL.ink0, scale: 2 }); }
     else {
       const x = f.x + (LX - 70 - f.x) * Math.min(1, u * 1.6), y = f.y + (seaBot - 30 - f.y) * Math.min(1, u * 1.6) + Math.max(0, u - 0.6) * 40;
-      c.save(); c.beginPath(); c.rect(0, 0, V.W, seaBot - 4); c.clip(); spr(c, 'skepp', x, y, { swap: SIL, alpha: 1 - u * 0.6, scale: 2 }); c.restore();
+      c.save(); c.beginPath(); c.rect(0, 0, V.W, seaBot - 4); c.clip(); spr(c, 'skepp', x, y, { f: (g.k | 0) % 3, lage: 'sil', alpha: 1 - u * 0.6 }); c.restore();
       if (u > 0.55 && u < 0.8) for (let i = 0; i < 7; i++) rect(c, x + 6 + i * 3, seaBot - 10 - Math.abs(Math.sin(i + G.t * 9)) * 8, 1, 2, PAL.foam);
     }
   }
@@ -353,7 +358,7 @@ function drawShips(c, st, horizon, seaBot, LX, ou) {
     for (let i = 0; i < Math.min(saved, 6); i++) {
       const u = Math.min(1, ou * 1.2 - i * 0.08);
       if (u <= 0) continue;
-      drawShip(c, V.cx + V.cw * 0.5 - u * V.cw * 0.55 + i * 22, horizon + 12 + (i % 2) * 10 + u * 14, { flip: true });
+      drawShip(c, V.cx + V.cw * 0.5 - u * V.cw * 0.5 + i * 24, horizon + 12 + (i % 2) * 12 + u * 14, i, { flip: true });
     }
   }
 }
@@ -361,57 +366,37 @@ function drawShips(c, st, horizon, seaBot, LX, ou) {
 // lampans färg: guldglaset ser ut som förut, de andra glasen färgar ljuset (1.1)
 const lampa = () => (S.lampa && S.lampa !== 'guld' ? lampCol(G.t) : [PAL.lamp, PAL.lamp0]);
 
-// ---------- fyren (ritad i kod: röda och vita band, galleri, lanternin och tak) ----------
+// ---------- fyren (målad i js/scen.js): glaset lyser bakom ramen, och lärlingen i gul regnrock sköter lampan ----------
 function drawLighthouse(c, x, lampY, seaBot, lc = [PAL.lamp, PAL.lamp0]) {
-  const baseY = seaBot + 2, towerTop = lampY + 9, h = baseY - towerTop;
-  // klippan under fyren
-  for (let i = 0; i < 4; i++) disc(c, x - 10 + i * 7, baseY + 2, 10 - i, i % 2 ? PAL.rock1 : PAL.rock0);
-  rect(c, x - 22, baseY + 2, 44, 6, PAL.rock1);
-  for (let yy = 0; yy < h; yy++) {
-    const u = yy / h, w = Math.round(8 + u * 6), band = Math.floor((yy) / 10) % 2;
-    const y = towerTop + yy;
-    rect(c, x - w - 1, y, 1, 1, PAL.ink0); rect(c, x + w, y, 1, 1, PAL.ink0);
-    rect(c, x - w, y, w * 2, 1, band ? PAL.red1 : PAL.paper);
-    rect(c, x + w - 3, y, 3, 1, band ? PAL.red2 : PAL.paper2);
-    rect(c, x - w, y, 1, 1, band ? PAL.red0 : PAL.white);
-  }
-  // djuret spelaren valt sitter på en sten vid fyren och hoppar till när lampan blinkar (1.1)
-  if (S.djurVal && hasDjur(S.djurVal)) { disc(c, x - 24, baseY + 3, 7, PAL.rock1); disc(c, x - 25, baseY + 2, 5, PAL.rock0); spr(c, 'd_' + S.djurVal, x - 33, baseY - 13 - (R.flash > 0.3 ? 2 : 0)); }
-  // fönster och dörr
-  rect(c, x - 1, towerTop + Math.round(h * 0.35), 3, 4, PAL.ink1); rect(c, x - 1, towerTop + Math.round(h * 0.62), 3, 4, PAL.ink1);
-  rect(c, x - 3, baseY - 8, 6, 8, PAL.ink1); rect(c, x - 2, baseY - 7, 4, 7, PAL.wood1);
-  // galleriet
-  rect(c, x - 13, towerTop - 2, 26, 3, PAL.ink0); rect(c, x - 12, towerTop - 1, 24, 1, PAL.ink3);
-  for (let i = -11; i <= 11; i += 3) rect(c, x + i, towerTop - 6, 1, 4, PAL.ink0);
-  rect(c, x - 12, towerTop - 7, 24, 1, PAL.ink0);
-  // lanterninen med lampan och lärlingen
-  rect(c, x - 8, lampY - 6, 16, 11, PAL.ink0);
-  rect(c, x - 7, lampY - 5, 14, 9, R.flash > 0.3 ? lc[1] : lc[0]);
-  rect(c, x - 2, lampY - 3, 5, 5, PAL.white);
-  rect(c, x - 7, lampY - 5, 1, 9, PAL.ink1); rect(c, x + 6, lampY - 5, 1, 9, PAL.ink1); rect(c, x - 1, lampY - 5, 1, 9, PAL.ink2);
-  // lärlingen i gul regnrock vid lampan
-  rect(c, x + 3, lampY - 1, 3, 4, PAL.lamp2); rect(c, x + 3, lampY - 3, 3, 2, PAL.wood0);
-  // taket
-  for (let i = 0; i < 6; i++) rect(c, x - 8 + i, lampY - 7 - i, 16 - i * 2, 1, i % 2 ? PAL.red2 : PAL.red1);
-  rect(c, x - 1, lampY - 15, 2, 3, PAL.ink0);
+  const towerTop = lampY + 9, h = seaBot + 2 - towerTop, bas = seaBot + 2;
+  rect(c, x - 8, lampY - 6, 16, 13, R.flash > 0.3 ? lc[1] : lc[0]);
+  rect(c, x - 7, lampY - 5, 14, 5, lc[1]); rect(c, x - 3, lampY - 4, 7, 9, PAL.white);
+  rect(c, x + 3, lampY - 1, 4, 2, PAL.lamp2); rect(c, x + 4, lampY + 1, 2, 2, PAL.wood0); rect(c, x + 3, lampY + 3, 4, 4, PAL.lamp); rect(c, x + 6, lampY + 3, 1, 4, PAL.lamp2);
+  c.drawImage(torn(h, V.W - x + TX), x - TX, towerTop - TT);
+  // ljuset som faller över galleriet och stugans fönster
+  glow(c, x, towerTop + 2, 14, lc[0], 0.8 + R.flash);
+  glow(c, x + 32, bas - 8, 14, PAL.lamp, 0.7);
+  // skummet mot klippan
+  for (let i = 0; i < 16; i++) { const v = Math.sin(G.t * 2 + i * 1.7); rect(c, x - 52 + i * 3, bas + 11 - Math.max(0, i - 2) * 1.5 + Math.round(v), 3, 1, v > 0 ? PAL.white : PAL.foam); if (i * 3 > 26) break; }
+  // djuret spelaren valt sitter på klippan och hoppar till när lampan blinkar (1.1)
+  if (S.djurVal && hasDjur(S.djurVal)) spr(c, 'd_' + S.djurVal, x - 34, bas - 12 - (R.flash > 0.3 ? 2 : 0));
 }
 
 // ---------- repet och bojarna (u2: dubbelt så stora) ----------
 function drawRope(c, st, x0, ringX, y) {
-  // repet: tvinnat i två färger, fyra punkter tjockt
-  for (let x = x0; x < ringX + 20; x++) { const k = (x + Math.floor(x / 3)) % 4; rect(c, x, y - 2, 1, 1, PAL.rope0); rect(c, x, y - 1, 1, 1, k < 2 ? PAL.rope0 : PAL.rope1); rect(c, x, y, 1, 1, k < 2 ? PAL.rope1 : PAL.rope2); rect(c, x, y + 1, 1, 1, PAL.rope2); rect(c, x, y + 2, 1, 1, PAL.ink0); }
+  c.drawImage(repduk(Math.ceil(ringX + 20 - x0)), Math.round(x0), y - 4);
   // takten: små märken på repet där slagen ligger
   if (R.map) {
     for (let i = 0; i < R.map.beats.length; i++) {
       const d = R.map.beats[i] - st; if (d < 0) continue; if (d > R.travel) break;
       const bx = Math.round(ringX - d / R.travel * (ringX - x0));
-      rect(c, bx, y + 4, 1, 3, PAL.ink4);
+      rect(c, bx, y + 5, 1, 4, PAL.paper3);
     }
   }
   // livbojen där tonerna ska träffas, med ett sken som pulserar i takt
   const beatPulse = R.map ? beatPhase(st) : 0;
   glow(c, ringX, y, 26, PAL.lamp, 0.6 + (1 - beatPulse) * 0.8 + R.flash);
-  spr(c, 'ring', ringX, y, { center: true, scale: 2 });
+  spr(c, 'ring', ringX, y, { center: true });
   if (!R.run) return;
   const span = ringX - x0;
   const xOf = (t) => Math.round(ringX - (t - st) / R.travel * span);
@@ -424,16 +409,16 @@ function drawRope(c, st, x0, ringX, y) {
     const hx = held ? ringX : xOf(nt.t);
     if (nt.type === 'hold') {
       const ex = Math.max(x0, xOf(nt.end));
-      if (ex < hx) { rect(c, ex, y - 5, hx - ex, 10, PAL.ink0); rect(c, ex, y - 4, hx - ex, 8, held ? PAL.sea4 : PAL.sea2); rect(c, ex, y - 4, hx - ex, 2, PAL.foam); }
-      spr(c, 'ton_hall', ex, y, { center: true, scale: 2 });
+      if (ex < hx) { const q = held ? [PAL.white, PAL.foam, PAL.sea4, PAL.sea3] : [PAL.foam, PAL.sea4, PAL.sea3, PAL.sea2]; rect(c, ex, y - 6, hx - ex, 12, PAL.ink0); q.forEach((k, j) => rect(c, ex, y - 5 + [0, 2, 5, 8][j], hx - ex, [2, 3, 3, 2][j], k)); for (let v = hx - 16; v > ex + 8; v -= 12) { rect(c, v, y - 5, 1, 10, PAL.sea1); rect(c, v + 1, y - 5, 1, 10, q[0]); } }
+      spr(c, 'ton_hall', ex, y, { center: true });
       if (held) glow(c, ringX, y, 20, PAL.foam, 1.5);
-      spr(c, 'ton_hall', hx, y, { center: true, scale: 2 });
+      spr(c, 'ton_hall', hx, y, { center: true });
     } else if (nt.type === 'swipe') {
-      spr(c, 'ton_svep', hx, y, { center: true, scale: 2 });
+      spr(c, 'ton_svep', hx, y, { center: true });
       // pilen
       const ay = y - 24 - Math.round(Math.abs(Math.sin(G.t * 6)) * 3);
-      rect(c, hx - 1, ay, 3, 8, PAL.red1); rect(c, hx - 4, ay + 2, 9, 2, PAL.red1); rect(c, hx - 2, ay, 5, 2, PAL.red0); rect(c, hx - 1, ay - 1, 3, 1, PAL.red0);
-    } else spr(c, 'ton', hx, y, { center: true, scale: 2 });
+      for (const [d, k] of [[1, PAL.ink0], [0, PAL.red1]]) { for (let j = 0; j < 5; j++) rect(c, hx - j - d, ay + j - d, j * 2 + 1 + d * 2, 1 + d * 2, k); rect(c, hx - 1 - d, ay + 5 - d, 3 + d * 2, 5 + d * 2, k); } rect(c, hx - 1, ay + 1, 1, 8, PAL.red0);
+    } else spr(c, 'ton', hx, y, { center: true });
   }
 }
 function beatPhase(st) {
@@ -452,7 +437,7 @@ const POP = {
 function drawPopups(c, ringX, ropeY) {
   // ringar som sprider sig från livbojen
   R.fx = R.fx.filter((f) => G.t - f.t0 < 0.35);
-  for (const f of R.fx) { const u = (G.t - f.t0) / 0.35, r = 16 + u * (f.big ? 22 : 14); for (let a = 0; a < 24; a++) { const an = a / 24 * Math.PI * 2; rect(c, ringX + Math.cos(an) * r, ropeY + Math.sin(an) * r, 1, 1, f.big ? PAL.lamp0 : PAL.paper); } }
+  for (const f of R.fx) { const u = (G.t - f.t0) / 0.35, r = 16 + u * (f.big ? 22 : 14); for (let a = 0; a < 24; a++) { const an = a / 24 * Math.PI * 2; const s2 = f.big && a % 3 === 0 ? 2 : 1; rect(c, ringX + Math.cos(an) * r, ropeY + Math.sin(an) * r, s2, s2, f.big ? (a % 2 ? PAL.lamp0 : PAL.lamp) : PAL.paper); } }
   const p = R.pop;
   if (p && G.t - p.t0 < 0.6) {
     const [lab, col] = POP[p.res] || POP.bra, u = (G.t - p.t0) / 0.6;
@@ -507,7 +492,8 @@ function drawHud(c, st, top, bot, ropeY) {
   // räddade skepp och hur långt låten kommit
   const saved = run.shipDone.filter((x) => x === 'saved').length, done = run.shipDone.filter((x) => x != null).length;
   const by = bot - 20;
-  spr(c, 'i_ship', V.cx + 6, by - 4);
+  panel(c, V.cx + 2, by - 8, V.cw - 4, 28, 'night', false);
+  spr(c, 'i_ship', V.cx + 6, by - 5);
   text(c, L(['Saved {0}/{1} ships', 'Räddade {0}/{1} skepp'], saved, run.ships), V.cx + 24, by + 1, { color: PAL.paper });
   if (done > saved) text(c, L(['{0} on the rocks', '{0} på klipporna'], done - saved), V.cx + V.cw - 6, by + 1, { align: 'r', color: PAL.red0 });
   const a = R.off, len = Math.max(1, (R.kort || R.tut ? R.lastT + 1 : R.dur) - a);
@@ -517,12 +503,8 @@ function drawHud(c, st, top, bot, ropeY) {
 
 // litet skepp (9 × 8) i raden överst: väntar (mörkt), seglar nu (konturen lyser), räddat (tänt), förlorat (rött kryss)
 function miniShip(c, x, y, k) {
-  const hull = k === 'saved' ? PAL.wood1 : k === 'lost' ? PAL.ink2 : PAL.ink3, sail = k === 'saved' ? PAL.paper : k === 'lost' ? PAL.ink3 : PAL.ink4;
-  if (k === 'now') { rect(c, x - 1, y - 1, 11, 10, PAL.lamp0); }
-  rect(c, x + 4, y, 1, 6, PAL.ink0); rect(c, x + 1, y + 1, 3, 4, sail); rect(c, x + 5, y + 2, 2, 3, sail);
-  rect(c, x, y + 5, 9, 2, PAL.ink0); rect(c, x + 1, y + 5, 7, 1, hull);
-  if (k === 'saved') rect(c, x + 4, y - 1, 1, 1, PAL.lamp);
-  if (k === 'lost') { for (let i = 0; i < 6; i++) { rect(c, x + 1 + i, y + 1 + i, 1, 1, PAL.red0); rect(c, x + 6 - i, y + 1 + i, 1, 1, PAL.red0); } }
+  if (k === 'now') glow(c, x + 4, y + 3, 9, PAL.lamp, 1.4);
+  spr(c, 'mini_' + k, x, y);
 }
 
 // ---------- guiden (u1): Grim pratar uppe i himlen medan låten går, en hand pekar på livbojen ----------
@@ -534,7 +516,7 @@ function drawGrim(c, top, ringX, ropeY) {
     const h = Math.max(36, rows * LINE + 18);
     panel(c, x, y, w, h, 'chart', false);
     rect(c, x + 4, y + 4, 30, 28, PAL.ink0); rect(c, x + 5, y + 5, 28, 26, PAL.sea1);
-    spr(c, 'grim', x + 11, y + 9, { f: Math.floor(G.t * 6) % 2 });
+    spr(c, 'grim', x + 7, y + 7, { f: Math.floor(G.t * 6) % 2 });
     text(c, 'Grim', x + 40, y + 4, { color: PAL.red2 });
     para(c, s, x + 40, y + 14, w - 46, { color: PAL.ink1 });
   }
@@ -543,17 +525,13 @@ function drawGrim(c, top, ringX, ropeY) {
     const run = R.run, st = songT(performance.now()), nt = run.notes[run.next];
     const near = nt && nt.t - st < 0.45 && nt.t - st > -0.12;
     const bob = Math.round(Math.abs(Math.sin(G.t * 5)) * 4);
-    c.save(); c.translate(ringX - 14, ropeY + 22 + bob); c.scale(2, 2); drawHand(c, 0, 0); c.restore();
+    spr(c, 'hand_stor', ringX - 14, ropeY + 20 + bob);
     if (near) text(c, L(['Tap now!', 'Tryck nu!']), ringX - 40, ropeY + 30, { align: 'c', color: PAL.lamp, outline: PAL.ink0, scale: 2 });
   }
 }
 // en pekande hand i pixlar (pekfingret uppåt)
 export function drawHand(c, x, y) {
-  const K = PAL.ink0, H = PAL.paper, Sh = PAL.paper3;
-  rect(c, x + 4, y, 4, 10, K); rect(c, x + 5, y + 1, 2, 9, H);
-  rect(c, x, y + 8, 14, 10, K); rect(c, x + 1, y + 9, 12, 8, H); rect(c, x + 1, y + 15, 12, 2, Sh);
-  rect(c, x + 8, y + 9, 1, 3, Sh); rect(c, x + 11, y + 9, 1, 3, Sh);
-  rect(c, x + 2, y + 18, 10, 3, K); rect(c, x + 3, y + 18, 8, 2, PAL.sea2);
+  spr(c, 'hand', x, y);
 }
 const TIPS = {
   tap: ['Tap when the buoy reaches the lifebuoy.', 'Tryck när bojen når livbojen.'],
