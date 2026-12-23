@@ -30,7 +30,7 @@ export function shareCanvas(r) {
   for (let i = 0; i < 3; i++) text(c, i < (rec.stars | 0) ? '★' : '☆', W / 2 - 30 + i * 22, 140, { color: i < (rec.stars | 0) ? PAL.lamp : PAL.paper3, scale: 2, outline: PAL.ink0 });
   text(c, L(['{0} points', '{0} poäng'], rec.score | 0), W / 2, 166, { align: 'c', color: PAL.paper, outline: PAL.ink0 });
   const sn = streakNow();
-  if (sn > 1) text(c, L(['{0} nights in a row', '{0} nätter i rad'], sn), W / 2, 180, { align: 'c', color: PAL.red0, outline: PAL.ink0 });
+  if (sn > 1) text(c, L(['{0} nights with the lamp lit', '{0} nätter med lampan tänd'], sn), W / 2, 180, { align: 'c', color: PAL.red0, outline: PAL.ink0 });
   text(c, L(['Can you guide more ships home?', 'Kan du lotsa hem fler skepp?']), W / 2, 196, { align: 'c', color: PAL.lamp, outline: PAL.ink0 });
   const big = document.createElement('canvas'); big.width = W * 5; big.height = H * 5;
   const b = big.getContext('2d'); b.imageSmoothingEnabled = false; b.drawImage(k, 0, 0, W * 5, H * 5);

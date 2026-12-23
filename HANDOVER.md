@@ -8,9 +8,16 @@ Den här filen är för nästa session som tar över spelet. Den beskriver läge
 |---|---|
 | App | Beacon Beat, `io.eightbitcat.beaconbeat`, App Store-id 6846888541 (8bitcat). I App Store «Music Game: Rhythm & Beat Tap» / «Lighthouse songs in a storm» |
 | Repo | `C:\GamesProjects\beacon-beat` (junction `D:\GamesProjects\beacon-beat`), GitHub `8bitcat/beacon-beat` (main = GitHub Pages: webben + självuppdateringarna) |
-| Ute i App Store | **1.3 (bygge 6)**, godkänd, + självuppdatering **1.3.3** (23 dec: all grafik omritad) |
+| Ute i App Store | **1.3 (bygge 6)**, godkänd, + självuppdatering **1.3.4** (23 dec: 1.3.3 all grafik omritad, 1.3.4 balansen) |
 | Hos Apple | **1.4 (bygge 7)**, omritningen: ny appikon och nya skärmbilder på 15 språk. Inskick `32dc167f-b9d3-4ef8-8bdc-5ba9b0b90ecd`, WAITING_FOR_REVIEW 23 dec 12:14, AFTER_APPROVAL. Medan den granskas går ingen självuppdatering ut |
 | Server | `beaconbeat.8bitcat.io` (Cloudflare Worker + Durable Object, version 0203c893): kompisar, dagens storm, veckans storm, push. `bash tools/server-deploy.sh`, test `node server/test.mjs` (58 OK) |
+
+## Balansen 23 dec (grenen `balans`, släppt som 1.3.4)
+
+- Klar i worktreen `C:\GamesProjects\_balans\beaconbeat`, bygger på 1.3.3 och släpps som 1.3.4. Se BESLUT.md «balansen».
+- Siffrorna att ändra ligger i `js/data.js`: `BUILDINGS.cost`, `MAX_NIVA`, `UPP_FORE`, `uppKost` och `MASTARE`.
+- Mätningen: `node adaptrar/beaconbeat.mjs regular 1 --kopia beaconbeat-balans --dagar 30` i `C:\GamesProjects\balansagenten`.
+- Appen 1.4 (bygge 7) innehåller spelversion 1.3.3 och hämtar därför 1.3.4 som vanligt.
 
 ## Omritningen 23 dec
 
