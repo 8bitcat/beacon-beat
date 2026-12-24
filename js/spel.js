@@ -12,7 +12,7 @@ import { text, para, textW, wrap, LINE } from './font.js';
 import { iconButton } from './ui.js';
 import { G } from './app.js';
 import { L } from './i18n.js';
-import { S, persist } from './state.js';
+import { forstaLasten, S, persist } from './state.js';
 import { lampCol, hasDjur } from './samling.js';
 import { ISLANDS, GRIM } from './data.js';
 import { loadMap, synthMap, buildChart, windowChart, newRun, press, swipe, release, tick, summary, mult } from './rytm.js';
@@ -189,7 +189,9 @@ function step(st) {
   for (const r of tick(run, st)) feedback(r);
   if (run.shipEvent) {
     const e = run.shipEvent; run.shipEvent = null;
-    R.gone.push({ ...e, t0: G.t, from: shipPosCache[e.k] });
+    // guidens första räddade skepp lämnar 10 last direkt (visas över skeppet, dras av från låtens last i main.js)
+    const last = R.tut && e.fate === 'saved' && !R.forstaLast ? forstaLasten() : 0; if (last) { R.forstaLast = last; play('gava', 0.5); }
+    R.gone.push({ ...e, last, t0: G.t, from: shipPosCache[e.k] });
     play(e.fate === 'saved' ? 'skepp_raddat' : 'skepp_kras', 0.5);
   }
   // reservklick på slagen när låten inte finns (bara under utveckling)
@@ -220,7 +222,7 @@ function finish() {
   if (R.state === 'play') stopSong(0.8);
   R.state = 'end';
   const res = summary(R.run);
-  G.onSongOver?.({ song: R.song, r: res, daily: R.daily, o: R.o, niva: R.niva, practice: R.practice, kort: R.kort, tut: R.tut });
+  G.onSongOver?.({ song: R.song, r: res, daily: R.daily, o: R.o, niva: R.niva, practice: R.practice, kort: R.kort, tut: R.tut, forstaLast: R.forstaLast || 0 });
 }
 
 // ---------- blixten (a1): en taggig blixt från molnen ner i havet, en vit blink och åskan ----------
@@ -345,7 +347,7 @@ function drawShips(c, st, horizon, seaBot, LX, ou) {
   R.gone = R.gone.filter((g) => G.t - g.t0 < 3);
   for (const g of R.gone) {
     const u = (G.t - g.t0) / 3, f = g.from || { x: V.cx + 40, y: horizon + 20 };
-    if (g.fate === 'saved') { drawShip(c, f.x - u * 80, f.y + u * 30, g.k | 0, { alpha: 1 - u * 0.8, flip: true }); if (u < 0.5) text(c, L(['SAVED!', 'RÄDDAT!']), f.x + 16, f.y - 12 - u * 12, { align: 'c', color: PAL.lamp, outline: PAL.ink0, scale: 2 }); }
+    if (g.fate === 'saved') { drawShip(c, f.x - u * 80, f.y + u * 30, g.k | 0, { alpha: 1 - u * 0.8, flip: true }); if (u < 0.5) text(c, L(['SAVED!', 'RÄDDAT!']), f.x + 16, f.y - 12 - u * 12, { align: 'c', color: PAL.lamp, outline: PAL.ink0, scale: 2 }); if (g.last && u < 0.8) { const y = f.y - 32 - u * 12; spr(c, 'i_cargo', f.x + 2, y - 4); text(c, '+' + g.last, f.x + 20, y, { color: PAL.lamp, outline: PAL.ink0, scale: 2 }); } }
     else {
       const x = f.x + (LX - 70 - f.x) * Math.min(1, u * 1.6), y = f.y + (seaBot - 30 - f.y) * Math.min(1, u * 1.6) + Math.max(0, u - 0.6) * 40;
       c.save(); c.beginPath(); c.rect(0, 0, V.W, seaBot - 4); c.clip(); spr(c, 'skepp', x, y, { f: (g.k | 0) % 3, lage: 'sil', alpha: 1 - u * 0.6 }); c.restore();

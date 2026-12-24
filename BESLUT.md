@@ -112,3 +112,10 @@
 - **Bort:** nedräkningen på erbjudandet (köpet ligger kvar till samma pris) och «Populärast» på passet. «Bäst värde» på Allt i fyren är kvar.
 - Mätt efter: nytt 14 av 14 dagar, sista låten på Fyrmästaren dag 21, hamnen klar dag 22–23, 4 min mellan köpen. Med passet från dag 1 är hamnen klar dag 14 (1,6 gånger fortare).
 - Prov: `node tools/prov134.mjs ny|vyer|mastare|spar <mapp>`. Översättningarna på 13 språk är gjorda av Claude och inte lästa av någon som har språket som modersmål.
+
+## 24 dec: första belöningen och första utbyggnaden kommer tidigare
+
+- **Första räddade skeppet i guiden ger 10 last direkt** (`FORSTA_LAST`, `forstaLasten` i js/state.js, visas över skeppet i js/spel.js). De dras av från låtens last, så summan är densamma. Första belöningen: 49 s → 21 s (mål 30 s).
+- **Första utbyggnaden kommer direkt efter bryggan och kostar 60** (förut 130, `uppKost` och `UPP_FORE_NY` i js/data.js). Första uppgraderingen: 17,1 min → 3,1 min (mål 5 min).
+- Båda gäller den som börjar från och med nu (`ny: 2`). Den som började tidigare behåller sin ordning i hamnen. Det lägre priset gäller alla.
+- Balanskravet: «I BALANS: Music Game: Rhythm & Beat Tap – 12 av 19 mål klaras (mätt 2026-12-24 00:41 UTC)». Sju mål passar inte spelet.

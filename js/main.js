@@ -50,7 +50,7 @@ function nyMastare(fore) {
   if (s) { play('gava'); G.show('reward', { icon: 'trophy', title: L(['Master: {0}', 'Fyrmästare: {0}'], L(s.name)), body: L(['The master level: more buoys, faster. For the steadiest hands.', 'Fyrmästarnivån: fler bojar, snabbare. För de stadigaste händerna.']) }); }
 }
 
-G.onSongOver = ({ song, r, daily, niva, practice, kort, tut }) => {
+G.onSongOver = ({ song, r, daily, niva, practice, kort, tut, forstaLast }) => {
   markDay();
   const st = bumpStreak();
   const hadStar = Object.values(S.best).some((b) => b.stars > 0);
@@ -80,7 +80,7 @@ G.onSongOver = ({ song, r, daily, niva, practice, kort, tut }) => {
   } else res = saveResult(song, r, niva);
   const cargo = cargoFor(r.saved, daily);
   const couldBuild = canBuild(), husFore = nextBuilding();
-  addCargo(cargo);
+  addCargo(Math.max(0, cargo - (forstaLast || 0)));   // guidens första skepp har redan lämnat sin last (spel.js)
   if (husFore && !canBuild()) window.balans8?.valutaSlut(); else if (!husFore) window.balans8?.ingetAttKopa();
   S.plays = S.plays | 0;
   persist();

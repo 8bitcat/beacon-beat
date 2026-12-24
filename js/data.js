@@ -80,7 +80,11 @@ export const BUILDINGS = [
 // fem byggnaderna följer på varandra som förut). Priset växer med antalet gjorda utbyggnader. Varje ger 1 % mer last per låt.
 export const MAX_NIVA = 10;
 export const UPP_FORE = [0, 0, 0, 0, 0, 2, 4, 7, 11, 16, 22, 29, 37, 46];
-export const uppKost = (n) => Math.round((130 + n * 3.8) / 10) * 10;
+// Den som börjar från 1.3.6 (ny = 2) får sin första utbyggnad direkt efter bryggan. Den kostar 60, för alla.
+export const UPP_FORE_NY = [0, 1, 1, 1, 1, 2, 4, 7, 11, 16, 22, 29, 37, 46];
+export const uppKost = (n) => (n < 1 ? 60 : Math.round((130 + n * 3.8) / 10) * 10);
+// Det första räddade skeppet i guiden ger 10 last direkt. De räknas av från låtens last, så summan är densamma.
+export const FORSTA_LAST = 10;
 // Fyrmästarnivån öppnas en låt i taget, i låtarnas ordning, när spelaren har räddat så här många skepp sammanlagt.
 export const MASTARE = { forst: 150, steg: 90 };
 

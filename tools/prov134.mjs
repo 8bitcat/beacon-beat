@@ -56,7 +56,7 @@ if (DEL === 'vyer') {
 if (DEL === 'spar') for (const f of fs.readdirSync(process.argv[3]).filter((x) => /^s\w+\.json$/.test(x))) {
   const lag = JSON.parse(fs.readFileSync(path.join(process.argv[3], f), 'utf8')), P = await ny(lag), fore = JSON.parse(lag['beacon.save']);
   await P.modal(null); await P.shot('spar-' + f.replace('.json', ''), 900); await P.modal('harbor'); await P.shot('spar-' + f.replace('.json', '') + '-hamn');
-  const e = await P.ev(() => ({ last: window.__bb.S.cargo, built: window.__bb.S.built, ny: window.__bb.S.ny, best: Object.keys(window.__bb.S.best).length })); const ok = e.last >= fore.cargo && e.built === fore.built && e.ny === 0 && e.best === Object.keys(fore.best).length; if (!ok) errs.push(f + ' ' + JSON.stringify(e));
+  const e = await P.ev(() => ({ last: window.__bb.S.cargo, built: window.__bb.S.built, ny: window.__bb.S.ny, nasta: window.__bb.nextBuilding()?.id, best: Object.keys(window.__bb.S.best).length })); const ok = e.last >= fore.cargo && e.built === fore.built && e.ny === (fore.ny || 0) && e.nasta === "stuga" && e.best === Object.keys(fore.best).length; if (!ok) errs.push(f + ' ' + JSON.stringify(e));
   console.log(ok ? 'OK ' : 'FEL', f, JSON.stringify(e)); await P.stang();
 }
 if (DEL === 'mastare') {   // 149 skepp: nästa räddade skepp öppnar Fyrmästaren på första låten, SPELA startar den, och en låst låt faller tillbaka på Normal

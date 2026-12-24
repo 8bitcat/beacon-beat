@@ -1,5 +1,5 @@
 // Sparläget (beacon.save) och köpen (beacon.kop, för sig så att inget i spelet kan ta bort ett köp).
-import { ISLANDS, SONGS, BUILDINGS, NICK_A, NICK_B, CARGO_PER_SHIP, MAX_NIVA, UPP_FORE, uppKost, MASTARE } from './data.js';
+import { ISLANDS, SONGS, BUILDINGS, NICK_A, NICK_B, CARGO_PER_SHIP, MAX_NIVA, UPP_FORE, UPP_FORE_NY, uppKost, MASTARE, FORSTA_LAST } from './data.js';
 export { SONGS };
 
 const KEY = 'beacon.save', KOP_KEY = 'beacon.kop';
@@ -10,7 +10,8 @@ const fresh = () => ({
   // 1.1: lampglasen, valt glas, djuren vid fyren, valt djur, händelsen och dagens räddade skepp
   glas: { guld: 1 }, lampa: 'guld', djur: {}, djurVal: '', event: {}, dag: { d: '', ships: 0 },
   // balansen (23 dec): byggnadernas nivåer, och ny = 1 för den som började efter den (gamla sparfiler får 0 i read)
-  niva: {}, ny: 1,
+  // ny = 2 (24 dec): den första utbyggnaden kommer direkt efter bryggan. Den som började med ny = 1 behåller sin ordning
+  niva: {}, ny: 2,
 });
 // En sparfil från före balansen saknar ny: då är Fyrmästarnivån öppen på alla låtar som förut, och de byggnader som är
 // kvar kommer direkt efter varandra utan utbyggnader emellan. Inget som var öppet låses och inget blir dyrare.
@@ -85,6 +86,8 @@ export const uppAntal = () => Object.values(S.niva).reduce((n, v) => n + Math.ma
 export const lastPerSkepp = () => CARGO_PER_SHIP * cargoMul() * (1 + uppAntal() / 100);
 export const cargoFor = (ships, daily = false) => Math.round(ships * lastPerSkepp() * (daily ? 1.5 : 1));
 export function addCargo(n) { S.cargo += n; S.cargoTotal += n; persist(); }
+// guidens första räddade skepp: 10 last på en gång, en enda gång och bara för en ny spelare. → last som gavs, eller 0
+export function forstaLasten() { if (S.ny < 2 || S.seen.guide || S.seen.forstaLast) return 0; S.seen.forstaLast = 1; addCargo(FORSTA_LAST); return FORSTA_LAST; }
 // dagens räddade skepp (Norrskensveckans uppdrag)
 export function addDayShips(n) { const t = today(); if (S.dag.d !== t) S.dag = { d: t, ships: 0 }; S.dag.ships += n; persist(); return S.dag.ships; }
 export const dayShips = () => (S.dag.d === today() ? S.dag.ships : 0);
@@ -92,7 +95,7 @@ export const dayShips = () => (S.dag.d === today() ? S.dag.ships : 0);
 export const nivaAv = (i) => (i < S.built ? S.niva[BUILDINGS[i].id] || 1 : 0);
 export function nextBuilding() {
   const n = uppAntal(), hus = BUILDINGS[S.built];
-  if (hus && (!S.ny || n >= UPP_FORE[S.built])) return hus;
+  if (hus && (!S.ny || n >= (S.ny >= 2 ? UPP_FORE_NY : UPP_FORE)[S.built])) return hus;
   let i = -1;
   for (let k = 0; k < Math.min(S.built, BUILDINGS.length); k++) if (nivaAv(k) < MAX_NIVA && (i < 0 || nivaAv(k) < nivaAv(i))) i = k;
   return i < 0 ? hus || null : { ...BUILDINGS[i], i, niva: nivaAv(i) + 1, cost: uppKost(n) };

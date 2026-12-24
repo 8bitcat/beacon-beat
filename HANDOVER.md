@@ -15,7 +15,7 @@ Den här filen är för nästa session som tar över spelet. Den beskriver läge
 ## Balansen 23 dec (grenen `balans`, släppt som 1.3.4)
 
 - Klar i worktreen `C:\GamesProjects\_balans\beaconbeat`, bygger på 1.3.3 och släpps som 1.3.4. Se BESLUT.md «balansen».
-- Siffrorna att ändra ligger i `js/data.js`: `BUILDINGS.cost`, `MAX_NIVA`, `UPP_FORE`, `uppKost` och `MASTARE`.
+- Siffrorna att ändra ligger i `js/data.js`: `BUILDINGS.cost`, `MAX_NIVA`, `UPP_FORE` (`UPP_FORE_NY` för nya spelare från 24 dec), `uppKost`, `FORSTA_LAST` och `MASTARE`.
 - Mätningen: `node adaptrar/beaconbeat.mjs regular 1 --kopia beaconbeat-balans --dagar 30` i `C:\GamesProjects\balansagenten`.
 - Appen 1.4 (bygge 7) innehåller spelversion 1.3.3 och hämtar därför 1.3.4 som vanligt.
 
